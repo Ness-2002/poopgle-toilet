@@ -367,6 +367,12 @@
                     <i class="fa-solid fa-user-gear text-[#2A348C]"></i>
                     <span>會員與點數管理</span>
                 </button>
+                <button type="button" data-admin-tab="bugs"
+                        class="poogle-tab-btn rounded-2xl px-4 py-2.5 bg-white text-xs sm:text-sm font-black flex items-center gap-2">
+                    <i class="fa-solid fa-bug text-[#F26559]"></i>
+                    <span>Bug 回報管理</span>
+                    <span id="tabBadgeBugReports" class="px-2 py-0.5 rounded-full bg-[#FF99D3] text-[#2A348C] text-[11px]">0</span>
+                </button>
                 <button type="button" data-admin-tab="settings"
                         class="poogle-tab-btn rounded-2xl px-4 py-2.5 bg-white text-xs sm:text-sm font-black flex items-center gap-2">
                     <i class="fa-solid fa-sliders text-[#2A348C]"></i>
@@ -510,6 +516,30 @@
                         <div class="py-6 text-center font-bold text-[#2A348C]/60">尚無兌換紀錄</div>
                     </div>
                 </div>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- TAB 5: Bug 回報管理 (bug_reports)                               -->
+        <!-- =============================================================== -->
+        <section id="adminTab_bugs" class="hidden poogle-card rounded-[26px] p-5 sm:p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b-[1.8px] border-[#2A348C]/15">
+                <div>
+                    <h2 class="text-base sm:text-lg font-black flex items-center gap-2">
+                        <i class="fa-solid fa-bug text-[#F26559]"></i>
+                        <span>使用者 Bug 回報管理</span>
+                    </h2>
+                    <p class="text-xs font-bold text-[#2A348C]/70 mt-0.5">即時同步主頁使用者送出的 Bug 回報（每人上限 5 筆、限 50 字），可檢視或刪除紀錄</p>
+                </div>
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-xs text-[#2A348C]/60"></i>
+                    <input id="bugSearchInput" type="text" placeholder="搜尋回報內容、暱稱、Email..."
+                           class="pl-9 pr-4 py-2 rounded-xl bg-[#FFF9EC] border-[1.8px] border-[#2A348C] text-xs sm:text-sm font-bold w-60 sm:w-72 focus:outline-none" />
+                </div>
+            </div>
+
+            <div id="bugReportsListContainer" class="space-y-3 max-h-[580px] overflow-y-auto poogle-scroll pr-1">
+                <div class="py-12 text-center text-sm font-bold text-[#2A348C]/60">載入 Bug 回報紀錄中...</div>
             </div>
         </section>
 
@@ -712,6 +742,7 @@
             evaluations: [],
             users: [],
             redemptions: [],
+            bugReports: [],
             editingUserTarget: null,
             editingEvalTarget: null,
             confirmCallback: null,
@@ -857,7 +888,25 @@
                 renderRecentRedemptions();
             }, (err) => console.warn('Redemptions listener warning:', err));
 
-            adminState.unsubscribers.push(unsubReports, unsubEvals, unsubUsers, unsubRedeems);
+            // 5. 監聽 Bug 回報紀錄 bug_reports
+            const unsubBugs = db.collection('bug_reports').onSnapshot((snap) => {
+                const arr = [];
+                snap.forEach((doc) => arr.push({ docId: doc.id, ...doc.data() }));
+                arr.sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+                adminState.bugReports = arr;
+                renderBugReportsTab();
+            }, (err) => {
+                console.warn('Bug reports listener warning:', err);
+                try {
+                    const localList = JSON.parse(localStorage.getItem('poogle_local_bug_reports_v1') || '[]');
+                    if (Array.isArray(localList)) {
+                        adminState.bugReports = localList;
+                        renderBugReportsTab();
+                    }
+                } catch (e) {}
+            });
+
+            adminState.unsubscribers.push(unsubReports, unsubEvals, unsubUsers, unsubRedeems, unsubBugs);
         }
 
         function refreshAuthGateUI() {
@@ -1409,6 +1458,93 @@
             }).join('');
         }
 
+        function renderBugReportsTab() {
+            const container = document.getElementById('bugReportsListContainer');
+            const badge = document.getElementById('tabBadgeBugReports');
+            if (badge) badge.textContent = String(adminState.bugReports.length);
+            if (!container) return;
+
+            const q = (document.getElementById('bugSearchInput')?.value || '').trim().toLowerCase();
+            const list = adminState.bugReports.filter((item) => {
+                if (!q) return true;
+                return (
+                    String(item.message || '').toLowerCase().includes(q) ||
+                    String(item.userName || '').toLowerCase().includes(q) ||
+                    String(item.userEmail || '').toLowerCase().includes(q) ||
+                    String(item.userId || '').toLowerCase().includes(q)
+                );
+            });
+
+            if (list.length === 0) {
+                container.innerHTML = `<div class="py-12 text-center text-sm font-bold text-[#2A348C]/60">${q ? '找不到符合關鍵字的 Bug 回報' : '目前尚無使用者回報 Bug'}</div>`;
+                return;
+            }
+
+            container.innerHTML = list.map((item) => {
+                const dateStr = item.createdAt ? new Date(item.createdAt).toLocaleString('zh-TW') : '剛剛';
+                const userName = item.userName || '有所味評鑑員';
+                const userEmail = item.userEmail || '未提供 Email';
+                const uidShort = (item.userId || '').slice(0, 12);
+                return `
+                    <div class="rounded-2xl bg-[#FFF9EC] border-[1.8px] border-[#2A348C] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="min-w-0 flex-1 space-y-1.5">
+                            <div class="flex flex-wrap items-center gap-2 text-xs font-extrabold text-[#2A348C]">
+                                <span class="px-2.5 py-0.5 rounded-full bg-[#FF99D3] border border-[#2A348C] text-[11px]">
+                                    <i class="fa-solid fa-bug mr-1"></i>Bug 回報
+                                </span>
+                                <span>${escapeHtml(userName)}</span>
+                                <span class="text-[#2A348C]/65 font-bold">${escapeHtml(userEmail)}</span>
+                                <span class="text-[11px] text-[#2A348C]/55">(${escapeHtml(uidShort || 'unknown')} · ${escapeHtml(dateStr)})</span>
+                            </div>
+                            <div class="rounded-xl bg-white border border-[#2A348C]/35 px-3.5 py-2.5 text-sm font-bold text-[#2A348C] break-words leading-relaxed">
+                                ${escapeHtml(item.message || '')}
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button type="button" data-delete-bug-id="${escapeHtml(item.docId)}"
+                                    class="poogle-pill-btn px-3.5 py-1.5 bg-[#F26559] hover:bg-[#e15044] text-white text-xs font-black flex items-center gap-1.5">
+                                <i class="fa-solid fa-trash-can"></i>
+                                <span>刪除</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            container.querySelectorAll('[data-delete-bug-id]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const docId = btn.getAttribute('data-delete-bug-id');
+                    const target = adminState.bugReports.find(b => b.docId === docId);
+                    if (!target) return;
+                    openAdminConfirm({
+                        title: '確定刪除此筆 Bug 回報？',
+                        message: `回報者：${target.userName || '匿名'}\n內容：「${target.message || ''}」\n刪除後無法復原，並會釋放該使用者的 1 次回報額度。`,
+                        confirmLabel: '確定刪除',
+                        onConfirm: async () => {
+                            if (db && docId && !String(docId).startsWith('local_bug_')) {
+                                await db.collection('bug_reports').doc(docId).delete();
+                            }
+                            try {
+                                const raw = localStorage.getItem('poogle_local_bug_reports_v1');
+                                if (raw) {
+                                    const arr = JSON.parse(raw);
+                                    if (Array.isArray(arr)) {
+                                        localStorage.setItem(
+                                            'poogle_local_bug_reports_v1',
+                                            JSON.stringify(arr.filter(x => x && x.docId !== docId))
+                                        );
+                                    }
+                                }
+                            } catch (e) {}
+                            adminState.bugReports = adminState.bugReports.filter(b => b.docId !== docId);
+                            renderBugReportsTab();
+                            showAdminToast('已刪除該筆 Bug 回報！', '#45E5AC');
+                        }
+                    });
+                });
+            });
+        }
+
         function exportEvaluationsToCsv() {
             if (adminState.evaluations.length === 0) {
                 showAdminToast('目前沒有可匯出的評鑑資料', '#FF99D3');
@@ -1542,7 +1678,7 @@
                     document.querySelectorAll('[data-admin-tab]').forEach((b) => {
                         b.classList.toggle('is-active', b.getAttribute('data-admin-tab') === tab);
                     });
-                    ['reports', 'evaluations', 'users', 'settings'].forEach((t) => {
+                    ['reports', 'evaluations', 'users', 'bugs', 'settings'].forEach((t) => {
                         document.getElementById(`adminTab_${t}`)?.classList.toggle('hidden', t !== tab);
                     });
                 });
@@ -1553,6 +1689,7 @@
             document.getElementById('evalSearchInput')?.addEventListener('input', renderEvaluationsTab);
             document.getElementById('evalSceneFilter')?.addEventListener('change', renderEvaluationsTab);
             document.getElementById('userSearchInput')?.addEventListener('input', renderUsersTab);
+            document.getElementById('bugSearchInput')?.addEventListener('input', renderBugReportsTab);
             document.getElementById('exportEvaluationsCsvBtn')?.addEventListener('click', exportEvaluationsToCsv);
 
             // 編輯會員點數彈窗

@@ -965,12 +965,14 @@
         /* 3) 左側 Logo 與四層選單由畫面下方依序彈出                     */
         /* ========================================================= */
         body:not(.home-ui-ready) #topRightNavContainer,
-        body:not(.home-ui-ready) #openAdminPortalBtn {
+        body:not(.home-ui-ready) #openAdminPortalBtn,
+        body:not(.home-ui-ready) #openBugReportBtn {
             opacity: 0;
             visibility: hidden;
         }
         body.home-ui-ready #topRightNavContainer,
-        body.home-ui-ready #openAdminPortalBtn {
+        body.home-ui-ready #openAdminPortalBtn,
+        body.home-ui-ready #openBugReportBtn {
             opacity: 1;
             visibility: visible;
             transition: opacity 0.45s ease;
@@ -1324,13 +1326,21 @@
         </div>
     </div>
 
-    <!-- 3. BOTTOM-RIGHT SMALL ADMIN PORTAL ENTRANCE -->
-    <button id="openAdminPortalBtn" type="button"
-            class="fixed bottom-3 right-4 z-30 poogle-pill-btn px-3 py-1 rounded-full bg-[#FFF9EC]/85 hover:bg-[#F3EF84] text-[#2A348C] text-xs font-extrabold flex items-center gap-1.5 opacity-65 hover:opacity-100 transition-all focus:outline-none"
-            title="管理員專用後台入口">
-        <i class="fa-solid fa-user-shield text-[11px]"></i>
-        <span>管理員</span>
-    </button>
+    <!-- 3. BOTTOM-RIGHT FLOATING BUTTONS: BUG REPORT & ADMIN PORTAL ENTRANCE -->
+    <div class="fixed bottom-3 right-4 z-30 flex flex-col items-end gap-2">
+        <button id="openBugReportBtn" type="button"
+                class="poogle-pill-btn px-3 py-1 rounded-full bg-[#FFF9EC]/90 hover:bg-[#FF99D3] text-[#2A348C] text-xs font-extrabold flex items-center gap-1.5 opacity-80 hover:opacity-100 transition-all focus:outline-none"
+                title="回報網頁問題或 Bug">
+            <i class="fa-solid fa-bug text-[11px]"></i>
+            <span>Bug回報</span>
+        </button>
+        <button id="openAdminPortalBtn" type="button"
+                class="poogle-pill-btn px-3 py-1 rounded-full bg-[#FFF9EC]/85 hover:bg-[#F3EF84] text-[#2A348C] text-xs font-extrabold flex items-center gap-1.5 opacity-65 hover:opacity-100 transition-all focus:outline-none"
+                title="管理員專用後台入口">
+            <i class="fa-solid fa-user-shield text-[11px]"></i>
+            <span>管理員</span>
+        </button>
+    </div>
 
     <!-- 4. FULL-WIDTH HALFTONE DOTS BACKGROUND (整個畫面寬度滿版漸變網點) -->
     <svg id="fullScreenHalftoneSvg" class="fixed inset-0 w-screen h-screen pointer-events-none z-0" preserveAspectRatio="none">
@@ -2717,6 +2727,70 @@
                             <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
                         </svg>
                         <span id="adminGoogleLoginBtnText">使用管理員 Google 帳號登入</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bug Report Popup Modal -->
+    <div id="bugReportModal" class="hidden fixed inset-0 z-50 bg-[#2A348C]/55 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-[#FFF9EC] rounded-[28px] max-w-sm w-full border-[1.8px] border-[#2A348C] shadow-[0_8px_0_#2A348C] overflow-hidden">
+            <div class="bg-[#FF99D3] border-b-[1.8px] border-[#2A348C] px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-bug text-[#2A348C]"></i>
+                    <h3 class="font-extrabold text-base text-[#2A348C]">你發現了什麼bug?</h3>
+                </div>
+                <button id="closeBugReportModalBtn" type="button" aria-label="關閉"
+                        class="poogle-pill-btn w-8 h-8 rounded-full bg-[#FFF9EC] text-[#2A348C] flex items-center justify-center focus:outline-none">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-6">
+                <!-- 狀態 A：未登入提示 -->
+                <div id="bugReportLoginGate" class="hidden space-y-4 text-center py-2">
+                    <p class="text-sm text-[#2A348C] font-extrabold leading-relaxed">
+                        請先登入 Google 帳號才能留言回報 Bug 喔！
+                    </p>
+                    <button id="bugReportGoLoginBtn" type="button"
+                            class="poogle-pill-btn w-full py-2.5 rounded-full bg-[#F3EF84] hover:bg-[#FAF8BE] text-[#2A348C] font-extrabold text-sm flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                        <span>前往登入</span>
+                    </button>
+                </div>
+
+                <!-- 狀態 B：已登入留言表單 -->
+                <div id="bugReportFormView" class="space-y-3.5">
+                    <div class="flex items-center justify-between text-xs font-extrabold text-[#2A348C]/80">
+                        <span id="bugReportQuotaText">剩餘回報次數：5 / 5</span>
+                        <span id="bugReportCharCount">0 / 50</span>
+                    </div>
+
+                    <textarea id="bugReportTextarea"
+                              maxlength="50"
+                              rows="3"
+                              placeholder="請輸入您發現的問題（限50字內）..."
+                              class="w-full rounded-2xl bg-white border-[1.8px] border-[#2A348C] p-3.5 text-sm font-bold text-[#2A348C] placeholder-[#2A348C]/40 resize-none focus:outline-none"
+                              style="user-select: text; -webkit-user-select: text; cursor: text;"></textarea>
+
+                    <div id="bugReportErrorMsg" class="hidden text-xs font-extrabold text-[#F26559] px-1"></div>
+
+                    <button id="submitBugReportBtn" type="button"
+                            class="poogle-pill-btn w-full py-2.5 rounded-full bg-[#F3EF84] hover:bg-[#FAF8BE] disabled:opacity-45 disabled:pointer-events-none text-[#2A348C] font-extrabold text-sm tracking-widest flex items-center justify-center gap-2">
+                        <span>送出</span>
+                    </button>
+                </div>
+
+                <!-- 狀態 C：送出成功提示 -->
+                <div id="bugReportSuccessView" class="hidden space-y-4 text-center py-4">
+                    <div class="text-2xl font-black text-[#2A348C] tracking-wider">
+                        謝謝您的回饋!
+                    </div>
+                    <p id="bugReportSuccessSub" class="text-xs font-bold text-[#2A348C]/75"></p>
+                    <button id="closeBugReportSuccessBtn" type="button"
+                            class="poogle-pill-btn w-full py-2.5 rounded-full bg-[#45E5AC] hover:bg-[#72F0C2] text-[#2A348C] font-extrabold text-sm tracking-widest">
+                        關閉
                     </button>
                 </div>
             </div>
@@ -6279,6 +6353,233 @@
                         }
                     }
                 } catch (err) {}
+            });
+
+            // ===================================================================
+            // Bug 回報彈窗邏輯 (需登入、每人最多 5 次、字數上限 50、同步至 admin)
+            // ===================================================================
+            const BUG_REPORT_MAX_COUNT = 5;
+            const BUG_REPORT_MAX_CHARS = 50;
+            const BUG_REPORT_LOCAL_KEY = 'poogle_local_bug_reports_v1';
+
+            const bugReportModalEl = document.getElementById('bugReportModal');
+            const bugReportLoginGateEl = document.getElementById('bugReportLoginGate');
+            const bugReportFormViewEl = document.getElementById('bugReportFormView');
+            const bugReportSuccessViewEl = document.getElementById('bugReportSuccessView');
+            const bugReportQuotaTextEl = document.getElementById('bugReportQuotaText');
+            const bugReportCharCountEl = document.getElementById('bugReportCharCount');
+            const bugReportTextareaEl = document.getElementById('bugReportTextarea');
+            const bugReportErrorMsgEl = document.getElementById('bugReportErrorMsg');
+            const submitBugReportBtnEl = document.getElementById('submitBugReportBtn');
+            const bugReportSuccessSubEl = document.getElementById('bugReportSuccessSub');
+
+            let currentBugUserCount = 0;
+            let isSubmittingBugReport = false;
+
+            function getActiveBugReportUser() {
+                if (auth && auth.currentUser && auth.currentUser.uid) {
+                    return {
+                        uid: auth.currentUser.uid,
+                        displayName: auth.currentUser.displayName || '有所味評鑑員',
+                        email: auth.currentUser.email || ''
+                    };
+                }
+                try {
+                    const cached = JSON.parse(localStorage.getItem('poogle_auth_user') || 'null');
+                    if (cached && cached.uid) {
+                        return {
+                            uid: cached.uid,
+                            displayName: cached.displayName || '有所味評鑑員',
+                            email: cached.email || ''
+                        };
+                    }
+                } catch (e) {}
+                return null;
+            }
+
+            function readLocalBugReports() {
+                try {
+                    const raw = localStorage.getItem(BUG_REPORT_LOCAL_KEY);
+                    const arr = raw ? JSON.parse(raw) : [];
+                    return Array.isArray(arr) ? arr : [];
+                } catch (e) {
+                    return [];
+                }
+            }
+
+            function appendLocalBugReport(record) {
+                try {
+                    const list = readLocalBugReports();
+                    list.unshift(record);
+                    localStorage.setItem(BUG_REPORT_LOCAL_KEY, JSON.stringify(list));
+                } catch (e) {}
+            }
+
+            async function fetchUserBugReportCount(uid) {
+                if (!uid) return 0;
+                if (db) {
+                    try {
+                        const snap = await db.collection('bug_reports').where('userId', '==', uid).get();
+                        return snap.size;
+                    } catch (e) {}
+                }
+                return readLocalBugReports().filter((item) => item && item.userId === uid).length;
+            }
+
+            function updateBugReportFormState() {
+                const rawVal = bugReportTextareaEl ? bugReportTextareaEl.value : '';
+                const chars = Array.from(rawVal);
+                if (chars.length > BUG_REPORT_MAX_CHARS && bugReportTextareaEl) {
+                    bugReportTextareaEl.value = chars.slice(0, BUG_REPORT_MAX_CHARS).join('');
+                }
+                const len = Math.min(chars.length, BUG_REPORT_MAX_CHARS);
+                if (bugReportCharCountEl) {
+                    bugReportCharCountEl.textContent = `${len} / ${BUG_REPORT_MAX_CHARS}`;
+                }
+                const remaining = Math.max(0, BUG_REPORT_MAX_COUNT - currentBugUserCount);
+                if (bugReportQuotaTextEl) {
+                    if (remaining <= 0) {
+                        bugReportQuotaTextEl.textContent = `已達回報上限 (${BUG_REPORT_MAX_COUNT} / ${BUG_REPORT_MAX_COUNT})`;
+                        bugReportQuotaTextEl.classList.add('text-[#F26559]');
+                    } else {
+                        bugReportQuotaTextEl.textContent = `剩餘回報次數：${remaining} / ${BUG_REPORT_MAX_COUNT}`;
+                        bugReportQuotaTextEl.classList.remove('text-[#F26559]');
+                    }
+                }
+                if (bugReportTextareaEl) {
+                    bugReportTextareaEl.disabled = (remaining <= 0 || isSubmittingBugReport);
+                }
+                if (submitBugReportBtnEl) {
+                    const trimmed = (bugReportTextareaEl?.value || '').trim();
+                    submitBugReportBtnEl.disabled = (remaining <= 0 || trimmed.length === 0 || isSubmittingBugReport);
+                }
+            }
+
+            async function openBugReportModal() {
+                if (bugReportErrorMsgEl) {
+                    bugReportErrorMsgEl.textContent = '';
+                    bugReportErrorMsgEl.classList.add('hidden');
+                }
+                bugReportSuccessViewEl?.classList.add('hidden');
+
+                const activeUser = getActiveBugReportUser();
+                if (!activeUser) {
+                    bugReportFormViewEl?.classList.add('hidden');
+                    bugReportLoginGateEl?.classList.remove('hidden');
+                    bugReportModalEl?.classList.remove('hidden');
+                    return;
+                }
+
+                bugReportLoginGateEl?.classList.add('hidden');
+                bugReportFormViewEl?.classList.remove('hidden');
+                if (bugReportTextareaEl) bugReportTextareaEl.value = '';
+                if (bugReportQuotaTextEl) {
+                    bugReportQuotaTextEl.textContent = '檢查剩餘次數中...';
+                    bugReportQuotaTextEl.classList.remove('text-[#F26559]');
+                }
+                if (submitBugReportBtnEl) submitBugReportBtnEl.disabled = true;
+                bugReportModalEl?.classList.remove('hidden');
+
+                currentBugUserCount = await fetchUserBugReportCount(activeUser.uid);
+                updateBugReportFormState();
+                if (currentBugUserCount < BUG_REPORT_MAX_COUNT) {
+                    setTimeout(() => bugReportTextareaEl?.focus(), 60);
+                }
+            }
+
+            function closeBugReportModal() {
+                bugReportModalEl?.classList.add('hidden');
+            }
+
+            document.getElementById('openBugReportBtn')?.addEventListener('click', (e) => {
+                e.stopPropagation();
+                openBugReportModal();
+            });
+            document.getElementById('closeBugReportModalBtn')?.addEventListener('click', closeBugReportModal);
+            document.getElementById('closeBugReportSuccessBtn')?.addEventListener('click', closeBugReportModal);
+            bugReportModalEl?.addEventListener('click', (e) => {
+                if (e.target === bugReportModalEl) closeBugReportModal();
+            });
+            document.getElementById('bugReportGoLoginBtn')?.addEventListener('click', () => {
+                closeBugReportModal();
+                document.getElementById('loginModal')?.classList.remove('hidden');
+            });
+            bugReportTextareaEl?.addEventListener('input', () => {
+                if (bugReportErrorMsgEl) {
+                    bugReportErrorMsgEl.textContent = '';
+                    bugReportErrorMsgEl.classList.add('hidden');
+                }
+                updateBugReportFormState();
+            });
+
+            submitBugReportBtnEl?.addEventListener('click', async () => {
+                if (isSubmittingBugReport) return;
+                const activeUser = getActiveBugReportUser();
+                if (!activeUser) {
+                    openBugReportModal();
+                    return;
+                }
+                const message = (bugReportTextareaEl?.value || '').trim();
+                const charLen = Array.from(message).length;
+                if (charLen === 0 || charLen > BUG_REPORT_MAX_CHARS) {
+                    if (bugReportErrorMsgEl) {
+                        bugReportErrorMsgEl.textContent = charLen === 0 ? '請先輸入您發現的 Bug 內容' : '字數不可超過 50 字';
+                        bugReportErrorMsgEl.classList.remove('hidden');
+                    }
+                    return;
+                }
+
+                isSubmittingBugReport = true;
+                updateBugReportFormState();
+                if (submitBugReportBtnEl) submitBugReportBtnEl.textContent = '送出中...';
+
+                try {
+                    currentBugUserCount = await fetchUserBugReportCount(activeUser.uid);
+                    if (currentBugUserCount >= BUG_REPORT_MAX_COUNT) {
+                        if (bugReportErrorMsgEl) {
+                            bugReportErrorMsgEl.textContent = `每位帳號最多僅能回報 ${BUG_REPORT_MAX_COUNT} 次喔！`;
+                            bugReportErrorMsgEl.classList.remove('hidden');
+                        }
+                        return;
+                    }
+
+                    const nowIso = new Date().toISOString();
+                    const payload = {
+                        userId: activeUser.uid,
+                        userName: activeUser.displayName || '有所味評鑑員',
+                        userEmail: activeUser.email || '',
+                        message,
+                        createdAt: nowIso
+                    };
+
+                    let createdDocId = `local_bug_${Date.now()}`;
+                    if (db) {
+                        const docRef = await db.collection('bug_reports').add({
+                            ...payload,
+                            createdAtServer: firebase.firestore.FieldValue.serverTimestamp()
+                        });
+                        createdDocId = docRef.id;
+                    }
+                    appendLocalBugReport({ docId: createdDocId, ...payload });
+                    currentBugUserCount += 1;
+
+                    if (bugReportTextareaEl) bugReportTextareaEl.value = '';
+                    bugReportFormViewEl?.classList.add('hidden');
+                    bugReportSuccessViewEl?.classList.remove('hidden');
+                    const leftAfter = Math.max(0, BUG_REPORT_MAX_COUNT - currentBugUserCount);
+                    if (bugReportSuccessSubEl) {
+                        bugReportSuccessSubEl.textContent = `我們已收到您的回報（剩餘回報次數：${leftAfter} / ${BUG_REPORT_MAX_COUNT}）`;
+                    }
+                } catch (err) {
+                    if (bugReportErrorMsgEl) {
+                        bugReportErrorMsgEl.textContent = '送出失敗，請稍後再試一次';
+                        bugReportErrorMsgEl.classList.remove('hidden');
+                    }
+                } finally {
+                    isSubmittingBugReport = false;
+                    if (submitBugReportBtnEl) submitBugReportBtnEl.textContent = '送出';
+                    updateBugReportFormState();
+                }
             });
         });
     </script>
