@@ -505,7 +505,7 @@
                  alt="有所味 Logo"
                  fetchpriority="high"
                  decoding="sync"
-                 class="poogle-logo-img w-[79px] h-auto object-contain block" />
+                 class="poogle-logo-img w-[105px] h-auto object-contain block" />
         </a>
     </div>
 
@@ -652,14 +652,14 @@
         </svg>
 
         <!-- =============================================================== -->
-        <!-- 4B. MOBILE RESPONSIVE STAGE (< 768px：頂部旋轉馬桶拱門 + 上2下3拱門) -->
+        <!-- 4B. MOBILE RESPONSIVE STAGE (< 768px：頂部立體旋轉馬桶拱門 + 下方兩排各3座拱門) -->
         <!-- =============================================================== -->
-        <div class="flex md:hidden w-full max-w-[430px] mx-auto mt-2 overflow-hidden flex-col items-center"
-             style="--m-arch-w: min(31.5vw, 135px); --m-arch-gap: min(9.5vw, 40px);">
-            <!-- 手機版頂部：旋轉馬桶圓拱門 + 底部重疊「小怪圖鑑」貼紙標題 -->
-            <div class="mb-3 select-none">
+        <div class="flex md:hidden w-full mx-auto mt-1 overflow-hidden flex-col items-center"
+             style="--m-arch-w: min(37vw, 158px); --m-arch-gap: min(7.5vw, 32px);">
+            <!-- 手機版頂部：旋轉立體馬桶圓拱門 + 底部重疊「小怪圖鑑」貼紙標題 -->
+            <div class="mb-4 select-none">
                 <svg viewBox="-146 -294 292 334"
-                     style="width: calc(var(--m-arch-w) * 1.587);"
+                     style="width: min(56vw, 232px);"
                      class="h-auto overflow-visible block">
                     <defs>
                         <clipPath id="mobileToiletArchClip">
@@ -683,26 +683,26 @@
             </div>
 
             <!-- 手機版 4 大分類深藍膠囊按鈕 -->
-            <div class="grid grid-cols-2 gap-x-4 gap-y-3 w-[82%] max-w-[336px] mb-5">
+            <div class="grid grid-cols-2 gap-x-3.5 gap-y-3 w-[84%] max-w-[344px] mb-5">
                 <button type="button" data-mobile-cat="stall"
-                        class="mobile-cat-pill h-[40px] rounded-full bg-[#2A348C] text-[#FFF9EC] text-[15px] font-bold tracking-[0.16em] flex items-center justify-center">
+                        class="mobile-cat-pill h-[42px] rounded-full bg-[#2A348C] text-[#FFF9EC] text-[15px] font-bold tracking-[0.16em] flex items-center justify-center">
                     廁間小怪
                 </button>
                 <button type="button" data-mobile-cat="consumable"
-                        class="mobile-cat-pill h-[40px] rounded-full bg-[#2A348C] text-[#FFF9EC] text-[15px] font-bold tracking-[0.16em] flex items-center justify-center">
+                        class="mobile-cat-pill h-[42px] rounded-full bg-[#2A348C] text-[#FFF9EC] text-[15px] font-bold tracking-[0.16em] flex items-center justify-center">
                     消耗品小怪
                 </button>
                 <button type="button" data-mobile-cat="urinal"
-                        class="mobile-cat-pill h-[40px] rounded-full bg-[#2A348C] text-[#FFF9EC] text-[15px] font-bold tracking-[0.16em] flex items-center justify-center">
+                        class="mobile-cat-pill h-[42px] rounded-full bg-[#2A348C] text-[#FFF9EC] text-[15px] font-bold tracking-[0.16em] flex items-center justify-center">
                     小便斗小怪
                 </button>
                 <button type="button" data-mobile-cat="hardware"
-                        class="mobile-cat-pill h-[40px] rounded-full bg-[#2A348C] text-[#FFF9EC] text-[15px] font-bold tracking-[0.16em] flex items-center justify-center">
+                        class="mobile-cat-pill h-[42px] rounded-full bg-[#2A348C] text-[#FFF9EC] text-[15px] font-bold tracking-[0.16em] flex items-center justify-center">
                     硬體小怪
                 </button>
             </div>
 
-            <!-- 手機版圓拱門小怪舞台 (由 JS 自動渲染上排 2 座 + 下排 3 座拱門) -->
+            <!-- 手機版圓拱門小怪舞台 (由 JS 自動渲染上排 3 座 + 下排 3 座拱門，左右自然超出畫面) -->
             <div id="mobileArchesGrid" class="w-full flex flex-col items-center gap-4"></div>
         </div>
     </main>
@@ -738,39 +738,39 @@
             <g id="desktopCategoryCardsLayer"></g>
         </svg>
 
-        <!-- 手機版分類圖鑑舞台 (< 768px：超過 2 隻橫條滑動 + 下方滿版小仙 / 小妖色帶) -->
-        <div class="flex md:hidden relative z-10 w-full pt-3 flex-col items-center">
+        <!-- 手機版分類圖鑑舞台 (< 768px：橫向滑動圓拱門 + 無底條之置中「小仙 / 小妖」字樣) -->
+        <div class="flex md:hidden relative z-10 w-full pt-2 flex-col items-center">
             <button id="mobileCatBackBtn" type="button" title="點擊返回小怪圖鑑總覽"
-                    class="h-[44px] min-w-[168px] px-9 mt-2 mb-6 rounded-full bg-[#2A348C] text-[#FFF9EC] text-[18px] font-bold tracking-[0.18em] flex items-center justify-center active:scale-95 transition-transform">
+                    class="h-[44px] min-w-[168px] px-9 mt-1 mb-5 rounded-full bg-[#2A348C] text-[#FFF9EC] text-[18px] font-bold tracking-[0.18em] flex items-center justify-center active:scale-95 transition-transform">
                 <span id="mobileCatTitleText">廁間小怪</span>
             </button>
 
-            <!-- 手機版上區：粉紅圓點拱門 + 下方橫條「小仙」（延用電腦版飄浮字效） -->
-            <div class="w-full flex flex-col items-center mb-9">
+            <!-- 手機版上區：小仙圓拱門 + 下方置中「小仙」（無背景色帶，保留飄浮字效） -->
+            <div class="w-full flex flex-col items-center mb-6">
                 <div id="mobileFairiesGrid" class="w-full"></div>
-                <div class="w-full h-[34px] mt-1 bg-[#FFD6EB] flex items-center justify-center select-none overflow-visible">
+                <div class="w-full h-[36px] mt-0.5 flex items-center justify-center select-none overflow-visible">
                     <svg viewBox="0 0 88 34" class="w-[88px] h-[34px] overflow-visible block pointer-events-none select-none">
                         <g class="fairy-graceful-float">
-                            <text x="31" y="20" fill="#FF99D3" font-size="19" font-weight="900" text-anchor="middle" dominant-baseline="central">小</text>
+                            <text x="30" y="19" fill="#FF99D3" font-size="21" font-weight="900" text-anchor="middle" dominant-baseline="central">小</text>
                         </g>
                         <g class="fairy-graceful-float" style="animation-delay: -0.5s;">
-                            <text x="57" y="20" fill="#FF99D3" font-size="19" font-weight="900" text-anchor="middle" dominant-baseline="central">仙</text>
+                            <text x="58" y="19" fill="#FF99D3" font-size="21" font-weight="900" text-anchor="middle" dominant-baseline="central">仙</text>
                         </g>
                     </svg>
                 </div>
             </div>
 
-            <!-- 手機版下區：薄荷綠圓點拱門 + 下方橫條「小妖」（延用電腦版扭曲抖動字效） -->
+            <!-- 手機版下區：小妖圓拱門 + 下方置中「小妖」（無背景色帶，保留扭曲抖動字效） -->
             <div class="w-full flex flex-col items-center">
                 <div id="mobileImpsGrid" class="w-full"></div>
-                <div class="w-full h-[34px] mt-1 bg-[#BFF2DF] flex items-center justify-center select-none overflow-visible">
+                <div class="w-full h-[36px] mt-0.5 flex items-center justify-center select-none overflow-visible">
                     <svg viewBox="0 0 88 34" class="w-[88px] h-[34px] overflow-visible block pointer-events-none select-none">
                         <g filter="url(#impHalloweenWiggle)">
                             <g class="spooky-imp-shiver">
-                                <text x="31" y="17" transform="rotate(-6, 31, 17)" fill="#45E5AC" font-size="19" font-weight="900" text-anchor="middle" dominant-baseline="central">小</text>
+                                <text x="30" y="17" transform="rotate(-6, 30, 17)" fill="#45E5AC" font-size="21" font-weight="900" text-anchor="middle" dominant-baseline="central">小</text>
                             </g>
                             <g class="spooky-imp-shiver" style="animation-delay: -0.15s;">
-                                <text x="57" y="17" transform="rotate(5, 57, 17)" fill="#45E5AC" font-size="19" font-weight="900" text-anchor="middle" dominant-baseline="central">妖</text>
+                                <text x="58" y="17" transform="rotate(5, 58, 17)" fill="#45E5AC" font-size="21" font-weight="900" text-anchor="middle" dominant-baseline="central">妖</text>
                             </g>
                         </g>
                     </svg>
@@ -904,7 +904,7 @@
             { slot: 9, row: 1, cx: 1208, bottomY: 678, hasPill: false, dx: 22,  dy: 14, rotate: 0,   size: 172, floatDelay: "-3.1s" }
         ];
 
-        const MOBILE_ARCH_COUNT = 5;
+        const MOBILE_ARCH_COUNT = 6;
 
         // Firebase 設定 (與 index.html 同步)
         const firebaseConfig = {
@@ -1164,7 +1164,7 @@
                             </g>
                         </svg>
                     `;
-                    if (m < 2) {
+                    if (m < 3) {
                         topRow.appendChild(card);
                     } else {
                         bottomRow.appendChild(card);
@@ -3246,7 +3246,7 @@
                             </g>
                         </g>`;
                     mobileFairiesMarkup += `
-                        <div class="w-[30.5vw] max-w-[132px] shrink-0 flex justify-center">
+                        <div class="w-[32.5vw] max-w-[144px] shrink-0 flex justify-center">
                             <svg viewBox="-95 -284 190 304" class="w-full h-auto block overflow-visible">
                                 <g class="cat-arch-card" style="animation-delay: ${delay}s;">
                                     ${buildCategoryCardInnerSvg(item, PINK_DOT, mId)}
@@ -3267,7 +3267,7 @@
                             </g>
                         </g>`;
                     mobileImpsMarkup += `
-                        <div class="w-[30.5vw] max-w-[132px] shrink-0 flex justify-center">
+                        <div class="w-[32.5vw] max-w-[144px] shrink-0 flex justify-center">
                             <svg viewBox="-95 -284 190 304" class="w-full h-auto block overflow-visible">
                                 <g class="cat-arch-card" style="animation-delay: ${delay}s;">
                                     ${buildCategoryCardInnerSvg(item, GREEN_DOT, mId)}
@@ -3280,8 +3280,8 @@
                 const applyMobileRowLayout = (gridEl, count) => {
                     if (!gridEl) return;
                     gridEl.className = count > 2
-                        ? 'w-full flex flex-nowrap justify-start overflow-x-auto no-scrollbar pt-2 pb-4 px-[7.5vw] gap-[9.5vw]'
-                        : 'w-full flex flex-nowrap justify-center overflow-x-hidden pt-2 pb-4 px-4 gap-[9.5vw]';
+                        ? 'w-full flex flex-nowrap justify-start overflow-x-auto no-scrollbar pt-1 pb-2 px-[7.5vw] gap-[8.5vw]'
+                        : 'w-full flex flex-nowrap justify-center overflow-x-hidden pt-1 pb-2 px-4 gap-[8.5vw]';
                     gridEl.style.webkitOverflowScrolling = 'touch';
                     gridEl.scrollLeft = 0;
                 };
