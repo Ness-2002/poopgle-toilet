@@ -138,7 +138,7 @@
         }
         .pm-modal-scroll::-webkit-scrollbar-thumb {
             background: #80E4FF;
-            border: 1.5px solid #2A348C;
+            border: 1.8px solid #2A348C;
             border-radius: 9999px;
         }
         .pm-flat-btn {
@@ -164,7 +164,7 @@
         }
         /* 右上角「返回主頁」橢圓按鈕：與公廁回報頁面完全一致 */
         .poogle-return-home-ellipse {
-            border: 2px solid #2A348C;
+            border: 1.8px solid #2A348C;
             border-radius: 50%;
             background-color: #F3EF84;
             color: #2A348C;
@@ -264,7 +264,7 @@
         .squat-toilet-map-well .leaflet-bottom.leaflet-right .leaflet-control-zoom {
             margin-bottom: 24px !important;
             margin-right: 10px !important;
-            border: 2px solid #2A348C !important;
+            border: 1.8px solid #2A348C !important;
             border-radius: 12px !important;
             overflow: hidden;
             box-shadow: 0 3px 8px rgba(42, 52, 140, 0.18) !important;
@@ -306,13 +306,6 @@
             pointer-events: none;
             animation: mapTpDropdownRollUp 0.26s cubic-bezier(0.4, 0, 0.2, 1) forwards;
         }
-        @media (min-width: 768px) {
-            #mapTpRollDropdownMenu,
-            #mapTpRollDropdownMenu.is-open,
-            #mapTpRollDropdownMenu.is-closing {
-                display: none !important;
-            }
-        }
         .map-tp-menu-item {
             cursor: pointer;
             transition: transform 0.18s ease, opacity 0.18s ease;
@@ -347,46 +340,35 @@
     </style>
 </head>
 
-<body class="min-h-screen md:h-screen w-full md:overflow-hidden select-none relative flex items-start md:items-center justify-center pt-[112px] pb-10 px-3 sm:px-6 md:pt-[84px] md:pb-4 md:px-0">
-    <!-- 頂部導覽列（電腦版顯示）+ 左上角 LOGO（手機版統一左上角位置，電腦版維持原位） -->
+<body class="min-h-screen md:h-screen w-full md:overflow-hidden select-none relative flex items-start md:items-center justify-center pt-[112px] pb-10 px-3 sm:px-6 md:pt-[56px] md:pb-4 md:px-0">
+    <!-- 左上角 LOGO（電腦版與手機版皆顯示，已移除粉紅導覽列） -->
     <header class="block w-full absolute md:fixed top-0 left-0 z-40 md:z-50 pointer-events-none">
-        <nav class="hidden md:flex pointer-events-auto w-full h-[48px] bg-[#FF99D3] items-center justify-end pr-10 xl:pr-20 overflow-x-auto no-native-scrollbar">
-            <div class="flex items-center gap-7 xl:gap-10 text-[#2A348C] text-[15px] lg:text-[17px] font-normal tracking-[0.18em] whitespace-nowrap">
-                <a href="./index.html" class="hover:opacity-70 transition-opacity">首頁</a>
-                <a href="./index.html?openReport=1" class="hover:opacity-70 transition-opacity">公廁回報系統</a>
-                <a href="./map.html" class="hover:opacity-70 transition-opacity">公廁地圖</a>
-                <a href="./board.html" class="hover:opacity-70 transition-opacity">公廁現況板</a>
-                <a href="./handbook.html" class="hover:opacity-70 transition-opacity">小怪圖鑑</a>
-                <a href="./profile.html" class="hover:opacity-70 transition-opacity">個人空間</a>
-            </div>
-        </nav>
-
         <!-- 左上角 LOGO -->
         <div class="absolute inset-x-0 top-0 pointer-events-none z-40">
-            <div class="w-full max-w-[1440px] mx-auto relative md:px-6">
-                <a href="./index.html" class="group pointer-events-auto absolute top-[22px] left-5 md:static md:inline-block md:mt-3 lg:absolute lg:top-4 lg:left-10 lg:mt-0 z-40 focus:outline-none transition-transform duration-200 hover:scale-105 active:scale-95" title="回到有所味主頁">
+            <div class="w-full relative">
+                <a href="./index.html" class="group pointer-events-auto absolute top-[22px] left-5 md:top-4 md:left-[1.4%] z-40 focus:outline-none transition-transform duration-200 hover:scale-105 active:scale-95" title="回到有所味主頁">
                     <img id="mapDesktopLogoImg"
                          data-local-src="./img/logo.png"
                          src="./img/logo.png"
                          alt="有所味 Logo"
-                         class="w-[118px] md:w-[195px] h-auto object-contain block" />
+                         class="w-[79px] md:w-[130px] h-auto object-contain block" />
                 </a>
             </div>
         </div>
     </header>
 
-    <!-- 手機版右上角漢堡選單與下拉式衛生紙捲筒選單 -->
-    <div id="mapMobileNavContainer" class="absolute top-[26px] right-5 z-[45] flex md:hidden items-center justify-end">
+    <!-- 右上角漢堡選單與下拉式衛生紙捲筒選單（電腦版與手機版皆顯示） -->
+    <div id="mapMobileNavContainer" class="absolute md:fixed top-[26px] md:top-[22px] right-5 md:right-[2.8%] z-[55] flex items-center justify-end">
         <button id="mapMobileHamburgerBtn" type="button" aria-label="開啟選單" aria-expanded="false"
                 class="flex flex-col justify-center gap-[8px] p-1.5 focus:outline-none group transition-transform active:scale-95">
             <span class="w-[38px] h-[7px] bg-[#2A348C] block transition-transform group-hover:scale-x-105"></span>
             <span class="w-[38px] h-[7px] bg-[#2A348C] block transition-transform group-hover:scale-x-105"></span>
         </button>
 
-        <div id="mapTpRollDropdownMenu" class="pointer-events-auto hidden md:hidden fixed top-[-2px] right-0 w-[184px] sm:w-[200px] z-50 select-none filter drop-shadow-[0_6px_10px_rgba(42,52,140,0.18)]">
+        <div id="mapTpRollDropdownMenu" class="pointer-events-auto hidden fixed top-[-2px] right-0 w-[184px] sm:w-[200px] md:w-[216px] z-50 select-none filter drop-shadow-[0_6px_10px_rgba(42,52,140,0.18)]">
             <svg viewBox="0 0 209.2 608" class="w-full h-auto block overflow-visible">
                 <path d="M 3,508 L 3,0 L 208,0 L 208,508 Z"
-                      fill="#FFF9EC" stroke="#2A348C" stroke-width="2.4" stroke-linejoin="round" />
+                      fill="#FFF9EC" stroke="#2A348C" stroke-width="1.8" stroke-linejoin="round" />
 
                 <g id="mapTpMenuHomeBtn" class="map-tp-menu-item" role="button" tabindex="0">
                     <rect x="8" y="34" width="180" height="48" fill="transparent" />
@@ -395,7 +377,7 @@
 
                 <g id="mapTpMenuReportSystemBtn" class="map-tp-menu-item" role="button" tabindex="0">
                     <rect x="8" y="98" width="180" height="48" fill="transparent" />
-                    <text x="22" y="129" fill="#2A348C" font-size="21.5" font-weight="900" letter-spacing="1.5">公廁回報系統</text>
+                    <text x="22" y="129" fill="#2A348C" font-size="21.5" font-weight="900" letter-spacing="1.5">公廁評鑑系統</text>
                 </g>
 
                 <g id="mapTpMenuMapBtn" class="map-tp-menu-item" role="button" tabindex="0">
@@ -418,12 +400,12 @@
                     <text x="22" y="385" fill="#2A348C" font-size="21.5" font-weight="900" letter-spacing="1.5">個人空間</text>
                 </g>
 
-                <path d="M 34,420 L 177,420 A 31,88 0 0,1 177,596 L 34,596 Z"
-                      fill="#FFF9EC" stroke="#2A348C" stroke-width="2.4" stroke-linejoin="round" />
+                <path d="M 34,420 L 260,420 L 260,596 L 34,596 Z"
+                      fill="#FFF9EC" stroke="#2A348C" stroke-width="1.8" stroke-linejoin="round" />
                 <ellipse cx="34" cy="508" rx="31" ry="88"
-                         fill="#FFF9EC" stroke="#2A348C" stroke-width="2.4" />
+                         fill="#FFF9EC" stroke="#2A348C" stroke-width="1.8" />
                 <ellipse cx="31" cy="508" rx="9" ry="26"
-                         fill="#F3EF84" stroke="#2A348C" stroke-width="2.2" />
+                         fill="#F3EF84" stroke="#2A348C" stroke-width="1.8" />
             </svg>
         </div>
     </div>
@@ -435,33 +417,33 @@
             <g id="youSuoWeiLogoMapSymbol">
                 <g>
                     <path d="M 38,32 C 25,33 17,41 18,52 C 19,62 27,68 41,67 L 53,66 C 46,85 35,108 24,125 C 18,135 20,148 30,152 C 40,156 50,149 56,136 C 67,114 76,88 83,64 L 138,59 C 151,58 159,49 158,38 C 157,28 148,22 134,23 L 90,27 C 92,22 92,18 90,14 C 87,7 77,5 70,9 C 64,13 60,21 57,29 Z"
-                          fill="#80E4FF" stroke="#2A348C" stroke-width="3.2" stroke-linejoin="round" />
+                          fill="#80E4FF" stroke="#2A348C" stroke-width="1.8" stroke-linejoin="round" />
                     <path d="M 65,58 L 137,51 C 149,50 156,57 157,69 L 164,142 C 165,155 155,164 142,165 C 131,166 123,159 120,149 C 113,152 103,149 97,140 C 92,132 94,122 100,117 L 89,118 L 93,153 C 94,165 85,174 73,175 C 61,176 52,167 51,155 L 44,81 C 43,68 52,59 65,58 Z"
-                          fill="#F3EF84" stroke="#2A348C" stroke-width="3.2" stroke-linejoin="round" />
-                    <line x1="74" y1="79" x2="126" y2="101" stroke="#2A348C" stroke-width="3.2" stroke-linecap="round" />
-                    <line x1="125" y1="76" x2="75" y2="103" stroke="#2A348C" stroke-width="3.2" stroke-linecap="round" />
+                          fill="#F3EF84" stroke="#2A348C" stroke-width="1.8" stroke-linejoin="round" />
+                    <line x1="74" y1="79" x2="126" y2="101" stroke="#2A348C" stroke-width="1.8" stroke-linecap="round" />
+                    <line x1="125" y1="76" x2="75" y2="103" stroke="#2A348C" stroke-width="1.8" stroke-linecap="round" />
                     <path d="M 122,148 C 110,148 94,138 96,125 C 97,120 101,117 105,119 C 102,114 106,109 111,112 C 109,107 115,103 120,107 C 119,102 127,100 131,106 C 136,113 139,124 147,132"
-                          fill="#F3EF84" stroke="#2A348C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                          fill="#F3EF84" stroke="#2A348C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
                 </g>
                 <g transform="translate(182, 0)">
                     <path d="M 73,6 C 83,3 93,10 94,20 C 95,29 88,37 76,41 L 44,50 L 38,125 C 37,139 27,148 15,147 C 4,146 -3,136 -1,122 L 9,38 C 11,26 19,19 32,16 Z"
-                          fill="#80E4FF" stroke="#2A348C" stroke-width="3.2" stroke-linejoin="round" />
+                          fill="#80E4FF" stroke="#2A348C" stroke-width="1.8" stroke-linejoin="round" />
                     <rect x="29" y="40" width="46" height="71" rx="8"
-                          fill="#F3EF84" stroke="#2A348C" stroke-width="3.2" />
-                    <circle cx="40" cy="76" r="3.5" fill="#80E4FF" stroke="#2A348C" stroke-width="2.6" />
+                          fill="#F3EF84" stroke="#2A348C" stroke-width="1.8" />
+                    <circle cx="40" cy="76" r="3.5" fill="#80E4FF" stroke="#2A348C" stroke-width="1.8" />
                     <path d="M 128,8 C 138,5 148,12 149,22 C 150,31 143,39 131,43 L 106,50 L 105,54 L 138,52 C 149,51 157,59 157,69 C 157,79 149,86 138,87 L 132,87 L 132,144 C 132,156 123,164 112,164 C 101,164 93,156 93,144 L 93,89 L 91,89 C 89,112 84,132 76,146 C 70,156 59,159 50,154 C 41,149 39,138 44,127 C 53,110 57,84 59,48 C 60,36 67,28 79,24 Z"
-                          fill="#80E4FF" stroke="#2A348C" stroke-width="3.2" stroke-linejoin="round" />
+                          fill="#80E4FF" stroke="#2A348C" stroke-width="1.8" stroke-linejoin="round" />
                 </g>
                 <g transform="translate(345, 0)">
                     <path d="M 18,48 L 48,50 C 58,51 64,58 63,69 L 57,140 C 56,151 48,157 37,156 L 11,154 C 1,153 -5,145 -4,134 L 2,63 C 3,53 9,47 18,48 Z"
-                          fill="#80E4FF" stroke="#2A348C" stroke-width="3.2" stroke-linejoin="round" />
-                    <line x1="29" y1="74" x2="25" y2="128" stroke="#2A348C" stroke-width="3.2" stroke-linecap="round" />
+                          fill="#80E4FF" stroke="#2A348C" stroke-width="1.8" stroke-linejoin="round" />
+                    <line x1="29" y1="74" x2="25" y2="128" stroke="#2A348C" stroke-width="1.8" stroke-linecap="round" />
                     <path d="M 80,115 L 55,152 C 49,161 52,172 61,177 C 70,182 81,179 87,169 L 104,142 L 104,162 C 104,173 112,181 122,181 C 132,181 140,173 140,162 L 140,142 L 155,169 C 161,179 172,182 181,177 C 190,172 193,161 187,152 L 164,115 Z"
-                          fill="#80E4FF" stroke="#2A348C" stroke-width="3.2" stroke-linejoin="round" />
+                          fill="#80E4FF" stroke="#2A348C" stroke-width="1.8" stroke-linejoin="round" />
                     <path d="M 118,22 C 138,18 152,35 138,49 C 162,51 172,76 150,86 C 178,90 182,126 152,130 L 86,125 C 56,121 62,85 88,83 C 68,72 78,46 102,47 C 112,47 122,36 118,22 Z"
-                          fill="#F3EF84" stroke="#2A348C" stroke-width="3.2" stroke-linejoin="round" />
-                    <path d="M 102,48 Q 120,51 138,49" fill="none" stroke="#2A348C" stroke-width="3" stroke-linecap="round" />
-                    <path d="M 88,83 Q 119,88 150,86" fill="none" stroke="#2A348C" stroke-width="3" stroke-linecap="round" />
+                          fill="#F3EF84" stroke="#2A348C" stroke-width="1.8" stroke-linejoin="round" />
+                    <path d="M 102,48 Q 120,51 138,49" fill="none" stroke="#2A348C" stroke-width="1.8" stroke-linecap="round" />
+                    <path d="M 88,83 Q 119,88 150,86" fill="none" stroke="#2A348C" stroke-width="1.8" stroke-linecap="round" />
                 </g>
             </g>
 
@@ -477,11 +459,11 @@
                          C 68.5,41.8 65.5,32.2 56.8,29
                          C 58.5,22.8 55.5,17.3 48.5,16.5
                          C 44.5,16 42.2,13.5 39.5,8.5 Z"
-                      fill="#FF99D3" stroke="#2A348C" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+                      fill="#FF99D3" stroke="#2A348C" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" />
                 <ellipse cx="34.2" cy="31.8" rx="6.1" ry="7.2" fill="#FFFFFF" />
                 <ellipse cx="45.8" cy="31.8" rx="6.1" ry="7.2" fill="#FFFFFF" />
                 <path d="M 27.8,31.5 C 27.8,22.5 40,22.5 40,30.5 C 40,22.5 52.2,22.5 52.2,31.5"
-                      fill="none" stroke="#2A348C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                      fill="none" stroke="#2A348C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
                 <ellipse cx="35.8" cy="32.2" rx="3.5" ry="4.7" fill="#2A348C" />
                 <ellipse cx="44.2" cy="32.2" rx="3.5" ry="4.7" fill="#2A348C" />
             </g>
@@ -512,7 +494,7 @@
     <!-- =================================================================== -->
     <!-- 2. 中央大型蹲式馬桶主容器 (1:1 還原 map-16_2.svg 造型)              -->
     <!-- =================================================================== -->
-    <main class="squat-toilet-shell relative z-10 w-full max-w-[1460px] md:w-[95vw] bg-white border-[2.5px] border-[#2A348C] pt-12 pb-8 px-6 sm:px-10 flex flex-col md:flex-row items-stretch gap-4 md:gap-5 lg:gap-7 shadow-[0_10px_30px_rgba(42,52,140,0.12)]">
+    <main class="squat-toilet-shell relative z-10 w-full max-w-[1460px] md:w-[95vw] bg-white border-[1.8px] border-[#2A348C] pt-12 pb-8 px-6 sm:px-10 flex flex-col md:flex-row items-stretch gap-4 md:gap-5 lg:gap-7 shadow-[0_10px_30px_rgba(42,52,140,0.12)]">
 
          <!-- 壓在蹲式馬桶頂部的「POOPGLE MAP」標題 -->
       <div class="absolute -top-[34px] sm:-top-[38px] md:-top-[44px] lg:-top-[52px] xl:-top-[56px] left-1/2 -translate-x-1/2 z-30 flex items-center justify-center pointer-events-none select-none whitespace-nowrap">
@@ -620,7 +602,7 @@
                         </div>
 
                         <!-- 右側專屬黃色膠囊捲軸 (手機版隱藏，電腦版顯示) -->
-                        <div id="customScrollbarWrapper" class="hidden md:flex absolute right-1.5 top-1/2 -translate-y-1/2 h-[66%] min-h-[100px] w-[14px] rounded-full bg-[#FFF9EC] border-2 border-[#80E4FF] flex-col items-center justify-between py-1 select-none z-10">
+                        <div id="customScrollbarWrapper" class="hidden md:flex absolute right-1.5 top-1/2 -translate-y-1/2 h-[66%] min-h-[100px] w-[14px] rounded-full bg-[#FFF9EC] border-[1.8px] border-[#80E4FF] flex-col items-center justify-between py-1 select-none z-10">
                             <button id="listScrollUpBtn" type="button" class="text-[#FF99D3] hover:text-[#2A348C] leading-none text-[8px] focus:outline-none" aria-label="向上捲動">▲</button>
                             <div id="listScrollTrack" class="relative flex-1 w-full my-0.5 flex justify-center cursor-pointer">
                                 <div id="listScrollThumb" class="w-[8px] h-[44px] rounded-full bg-[#F3EF84] cursor-grab active:cursor-grabbing transition-colors hover:bg-[#ebe454]" style="transform: translateY(0px);"></div>
@@ -709,21 +691,21 @@
     <!-- MODAL 1: 公廁詳細評論、4 項同步星等與最常出現小怪 (>=5 人門檻)       -->
     <!-- =================================================================== -->
     <div id="toiletReviewsModal" class="hidden fixed inset-0 z-[650] bg-[#2A348C]/45 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-[#FFF9EC] rounded-[28px] max-w-xl w-full border-[2.5px] border-[#2A348C] shadow-[0_10px_0_#2A348C] overflow-hidden flex flex-col max-h-[85vh]">
-            <div class="bg-[#FF99D3] border-b-[2.5px] border-[#2A348C] px-6 py-4 flex items-start justify-between gap-3 shrink-0">
+        <div class="bg-[#FFF9EC] rounded-[28px] max-w-xl w-full border-[1.8px] border-[#2A348C] shadow-[0_10px_0_#2A348C] overflow-hidden flex flex-col max-h-[85vh]">
+            <div class="bg-[#FF99D3] border-b-[1.8px] border-[#2A348C] px-6 py-4 flex items-start justify-between gap-3 shrink-0">
                 <div class="min-w-0">
                     <div class="flex items-center gap-2 flex-wrap">
-                        <span id="modalToiletTypeBadge" class="text-[11px] font-black px-2.5 py-0.5 rounded-full bg-[#F3EF84] border-[1.5px] border-[#2A348C] text-[#2A348C]">公廁</span>
-                        <span id="modalToiletGradeBadge" class="text-[11px] font-black px-2.5 py-0.5 rounded-full bg-white border-[1.5px] border-[#2A348C] text-[#2A348C]">特優級</span>
+                        <span id="modalToiletTypeBadge" class="text-[11px] font-black px-2.5 py-0.5 rounded-full bg-[#F3EF84] border-[1.8px] border-[#2A348C] text-[#2A348C]">公廁</span>
+                        <span id="modalToiletGradeBadge" class="text-[11px] font-black px-2.5 py-0.5 rounded-full bg-white border-[1.8px] border-[#2A348C] text-[#2A348C]">特優級</span>
                     </div>
                     <h3 id="modalToiletName" class="font-black text-base sm:text-xl text-[#2A348C] mt-1.5 break-words">公廁名稱</h3>
                     <p id="modalToiletAddress" class="text-xs font-bold text-[#2A348C]/80 mt-0.5 break-words"></p>
                 </div>
-                <button id="closeReviewsModalBtn" type="button" class="w-9 h-9 rounded-full bg-[#FFF9EC] hover:bg-[#F3EF84] border-2 border-[#2A348C] text-[#2A348C] flex items-center justify-center shrink-0 transition-colors focus:outline-none">
+                <button id="closeReviewsModalBtn" type="button" class="w-9 h-9 rounded-full bg-[#FFF9EC] hover:bg-[#F3EF84] border-[1.8px] border-[#2A348C] text-[#2A348C] flex items-center justify-center shrink-0 transition-colors focus:outline-none">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
-            <div id="modalRatingsSummaryBox" class="p-5 bg-white border-b-2 border-[#2A348C]/15 shrink-0"></div>
+            <div id="modalRatingsSummaryBox" class="p-5 bg-white border-b-[1.8px] border-[#2A348C]/15 shrink-0"></div>
             <div id="modalCommentsList" class="p-5 overflow-y-auto pm-modal-scroll space-y-3 flex-1 text-xs sm:text-sm"></div>
         </div>
     </div>
@@ -732,25 +714,25 @@
     <!-- MODAL 2: 檢舉不當留言彈窗 (送交管理員後台人工審核)                  -->
     <!-- =================================================================== -->
     <div id="reportCommentModal" class="hidden fixed inset-0 z-[680] bg-[#2A348C]/55 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-[#FFF9EC] rounded-[28px] max-w-md w-full border-[2.5px] border-[#2A348C] shadow-[0_8px_0_#2A348C] overflow-hidden flex flex-col">
-            <div class="bg-[#FF99D3] border-b-[2.5px] border-[#2A348C] px-6 py-4 flex items-center justify-between">
+        <div class="bg-[#FFF9EC] rounded-[28px] max-w-md w-full border-[1.8px] border-[#2A348C] shadow-[0_8px_0_#2A348C] overflow-hidden flex flex-col">
+            <div class="bg-[#FF99D3] border-b-[1.8px] border-[#2A348C] px-6 py-4 flex items-center justify-between">
                 <div class="flex items-center gap-2">
                     <i class="fa-solid fa-flag text-[#2A348C]"></i>
                     <h3 class="font-black text-base text-[#2A348C]">檢舉不當留言（人工審核）</h3>
                 </div>
-                <button id="closeReportModalBtn" type="button" class="w-8 h-8 rounded-full bg-[#FFF9EC] border-2 border-[#2A348C] text-[#2A348C] flex items-center justify-center">
+                <button id="closeReportModalBtn" type="button" class="w-8 h-8 rounded-full bg-[#FFF9EC] border-[1.8px] border-[#2A348C] text-[#2A348C] flex items-center justify-center">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
             <div class="p-5 space-y-4 text-xs sm:text-sm text-[#2A348C]">
-                <div class="p-3 rounded-2xl bg-white border-2 border-[#2A348C] space-y-1">
+                <div class="p-3 rounded-2xl bg-white border-[1.8px] border-[#2A348C] space-y-1">
                     <div class="text-[11px] font-bold opacity-65">被檢舉的留言內容：</div>
                     <p id="reportTargetCommentText" class="font-extrabold break-words"></p>
                 </div>
 
                 <div class="space-y-1.5">
                     <label for="reportReasonSelect" class="block font-black text-xs">請選擇檢舉原因：</label>
-                    <select id="reportReasonSelect" class="w-full px-3.5 py-2.5 rounded-2xl bg-white border-2 border-[#2A348C] font-bold text-xs sm:text-sm focus:outline-none">
+                    <select id="reportReasonSelect" class="w-full px-3.5 py-2.5 rounded-2xl bg-white border-[1.8px] border-[#2A348C] font-bold text-xs sm:text-sm focus:outline-none">
                         <option value="不雅字眼或人身攻擊">不雅字眼或人身攻擊</option>
                         <option value="垃圾廣告或洗版訊息">垃圾廣告或洗版訊息</option>
                         <option value="與此公廁無關之內容">與此公廁無關之內容</option>
@@ -762,14 +744,14 @@
                 <div class="space-y-1.5">
                     <label for="reportNoteInput" class="block font-black text-xs">補充說明（選填）：</label>
                     <textarea id="reportNoteInput" rows="2" placeholder="可填寫具體情況供管理員人工審核參考..."
-                              class="w-full p-3 rounded-2xl bg-white border-2 border-[#2A348C] text-xs sm:text-sm placeholder-[#2A348C]/40 resize-none focus:outline-none"></textarea>
+                              class="w-full p-3 rounded-2xl bg-white border-[1.8px] border-[#2A348C] text-xs sm:text-sm placeholder-[#2A348C]/40 resize-none focus:outline-none"></textarea>
                 </div>
 
                 <div class="flex items-center justify-end gap-2.5 pt-1">
-                    <button id="cancelReportBtn" type="button" class="px-5 py-2 rounded-full bg-white border-2 border-[#2A348C] font-bold text-xs sm:text-sm">
+                    <button id="cancelReportBtn" type="button" class="px-5 py-2 rounded-full bg-white border-[1.8px] border-[#2A348C] font-bold text-xs sm:text-sm">
                         取消
                     </button>
-                    <button id="submitReportBtn" type="button" class="px-5 py-2 rounded-full bg-[#F3EF84] hover:bg-[#ebe454] border-2 border-[#2A348C] font-black text-xs sm:text-sm">
+                    <button id="submitReportBtn" type="button" class="px-5 py-2 rounded-full bg-[#F3EF84] hover:bg-[#ebe454] border-[1.8px] border-[#2A348C] font-black text-xs sm:text-sm">
                         送出檢舉
                     </button>
                 </div>
@@ -778,16 +760,16 @@
     </div>
 
     <!-- Toast 訊息提示框 -->
-    <div id="toastBox" class="fixed bottom-5 right-5 z-[700] hidden max-w-sm bg-[#F3EF84] text-[#2A348C] px-4 py-3 rounded-2xl border-2 border-[#2A348C] shadow-[0_5px_0_#2A348C] flex items-center gap-3 text-xs sm:text-sm transition-all">
+    <div id="toastBox" class="fixed bottom-5 right-5 z-[700] hidden max-w-sm bg-[#F3EF84] text-[#2A348C] px-4 py-3 rounded-2xl border-[1.8px] border-[#2A348C] shadow-[0_5px_0_#2A348C] flex items-center gap-3 text-xs sm:text-sm transition-all">
         <i id="toastIcon" class="fa-solid fa-circle-info text-base"></i>
         <span id="toastMessage" class="font-black leading-snug">訊息提示</span>
     </div>
 
     <!-- 施工中彈窗 (供手機版漢堡選單點擊「公廁現況板 / 小怪圖鑑」使用) -->
     <div id="mapUnderConstructionModal" class="hidden fixed inset-0 z-[720] bg-[#2A348C]/45 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-[#FFF9EC] rounded-[28px] max-w-sm w-full border-2 border-[#2A348C] shadow-[0_8px_0_#2A348C] px-6 py-10 relative flex flex-col items-center justify-center text-center">
+        <div class="bg-[#FFF9EC] rounded-[28px] max-w-sm w-full border-[1.8px] border-[#2A348C] shadow-[0_8px_0_#2A348C] px-6 py-10 relative flex flex-col items-center justify-center text-center">
             <button id="closeMapUnderConstructionBtn" type="button" aria-label="關閉"
-                    class="w-9 h-9 rounded-full bg-[#FFF9EC] hover:bg-[#F3EF84] border-[2px] border-[#2A348C] absolute top-4 right-4 flex items-center justify-center focus:outline-none">
+                    class="w-9 h-9 rounded-full bg-[#FFF9EC] hover:bg-[#F3EF84] border-[1.8px] border-[#2A348C] absolute top-4 right-4 flex items-center justify-center focus:outline-none">
                 <i class="fa-solid fa-xmark text-[#2A348C]"></i>
             </button>
             <div class="text-2xl sm:text-3xl font-extrabold text-[#2A348C] tracking-wider py-2">
@@ -1099,7 +1081,7 @@
                     favBtn.className = 'hidden';
                 } else {
                     favBtn.className = state.onlyFavorites
-                        ? 'pm-flat-btn relative h-[32px] md:h-[38px] lg:h-[42px] bg-[#F3EF84] border-[2.5px] border-[#FF99D3] flex items-center justify-center overflow-hidden focus:outline-none'
+                        ? 'pm-flat-btn relative h-[32px] md:h-[38px] lg:h-[42px] bg-[#F3EF84] border-[1.8px] border-[#FF99D3] flex items-center justify-center overflow-hidden focus:outline-none'
                         : 'pm-flat-btn relative h-[32px] md:h-[38px] lg:h-[42px] bg-[#F3EF84] flex items-center justify-center overflow-hidden focus:outline-none';
                 }
             }
@@ -1156,7 +1138,7 @@
 
         function getMonsterBadgeIconFallbackUri(kind) {
             const fill = kind === '小妖' ? '#FF99D3' : '#80E4FF';
-            const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="${fill}" stroke="#2A348C" stroke-width="3"/><ellipse cx="25" cy="28" rx="4" ry="5.5" fill="#2A348C"/><ellipse cx="39" cy="28" rx="4" ry="5.5" fill="#2A348C"/><path d="M 24,40 Q 32,46 40,40" fill="none" stroke="#2A348C" stroke-width="3" stroke-linecap="round"/></svg>`;
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="${fill}" stroke="#2A348C" stroke-width="1.8"/><ellipse cx="25" cy="28" rx="4" ry="5.5" fill="#2A348C"/><ellipse cx="39" cy="28" rx="4" ry="5.5" fill="#2A348C"/><path d="M 24,40 Q 32,46 40,40" fill="none" stroke="#2A348C" stroke-width="1.8" stroke-linecap="round"/></svg>`;
             return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
         }
 
@@ -1383,7 +1365,7 @@
                 starsHtml += `
                     <svg viewBox="-24 -24 48 48" class="w-[18px] h-[18px] shrink-0 overflow-visible">
                         <path d="M 1.2,-19.5 C 4.2,-19.4 6.3,-10.2 8.8,-8.4 C 11.3,-6.6 20.4,-6.8 21.2,-3.9 C 22.0,-1.0 14.3,4.6 13.4,7.4 C 12.5,10.2 15.4,18.8 12.8,20.5 C 10.2,22.2 2.9,16.6 0,16.5 C -2.9,16.4 -10.6,21.7 -13.1,19.8 C -15.6,17.9 -12.2,9.6 -13.0,6.7 C -13.8,3.8 -21.3,-2.0 -20.2,-4.8 C -19.1,-7.6 -10.0,-7.0 -7.4,-8.7 C -4.8,-10.4 -1.9,-19.6 1.2,-19.5 Z"
-                              fill="${fill}" stroke="#2A348C" stroke-width="3.2" stroke-linejoin="round" />
+                              fill="${fill}" stroke="#2A348C" stroke-width="1.8" vector-effect="non-scaling-stroke" stroke-linejoin="round" />
                     </svg>
                 `;
             }
@@ -1458,8 +1440,8 @@
 
              return `
               <div class="${isMobileInline ? 'w-full h-auto' : 'w-[296px] h-auto'} select-none font-['jf-openhuninn','Varela_Round','Kosugi_Maru','Noto_Sans_TC',sans-serif]" onclick="event.stopPropagation()">
-                  <div class="poopgle-popup-card h-auto bg-[#FFF9EC] border-[2.5px] ${isMobileInline ? '' : 'shadow-[0_8px_24px_rgba(42,52,140,0.24)]'} flex flex-col overflow-hidden" style="border-color: ${themeMainHex};">
-                      <div class="relative ${isMobileInline ? 'px-3.5 py-2.5' : 'pl-4 pr-8 py-2.5'} h-auto bg-[#FFF9EC] flex items-center justify-center border-b-[2px]" style="border-bottom-color: ${themeMainHex};">
+                  <div class="poopgle-popup-card h-auto bg-[#FFF9EC] border-[1.8px] ${isMobileInline ? '' : 'shadow-[0_8px_24px_rgba(42,52,140,0.24)]'} flex flex-col overflow-hidden" style="border-color: ${themeMainHex};">
+                      <div class="relative ${isMobileInline ? 'px-3.5 py-2.5' : 'pl-4 pr-8 py-2.5'} h-auto bg-[#FFF9EC] flex items-center justify-center border-b-[1.8px]" style="border-bottom-color: ${themeMainHex};">
                           <h3 class="w-full min-w-0 text-[#2A348C] text-[17px] font-black tracking-wider text-center leading-snug whitespace-normal break-words [overflow-wrap:anywhere] m-0">
                               ${escapeHtml(toilet.name)}
                           </h3>
@@ -1508,7 +1490,7 @@
                                 <!-- 3. 存到常用 (僅登入時顯示) -->
                                 <button type="button" onclick="window.handlePopupToggleSave('${safeKey}', event)"
                                         class="pm-flat-btn flex flex-col items-center gap-1 focus:outline-none">
-                                    <span class="w-10 h-10 rounded-full ${saveCircleClasses} flex items-center justify-center overflow-hidden border-2">
+                                    <span class="w-10 h-10 rounded-full ${saveCircleClasses} flex items-center justify-center overflow-hidden border-[1.8px]">
                                         <svg viewBox="0 0 44 42" class="w-7 h-7 block">
                                             <use href="#poopgleSaveSpiritSymbol" />
                                         </svg>
@@ -1535,7 +1517,7 @@
                   <div class="w-full flex justify-center pointer-events-none -mt-[2px]">
                       <svg width="24" height="12" viewBox="0 0 24 12" class="block overflow-visible drop-shadow-[0_3px_3px_rgba(42,52,140,0.18)]">
                           <polygon points="0,0 24,0 12,11" fill="${themeMainHex}" />
-                          <polyline points="0,0 12,11 24,0" fill="none" stroke="#2A348C" stroke-width="1.4" stroke-linejoin="round" />
+                          <polyline points="0,0 12,11 24,0" fill="none" stroke="#2A348C" stroke-width="1.8" stroke-linejoin="round" />
                       </svg>
                   </div>`}
               </div>
@@ -1730,7 +1712,7 @@
                     <div class="text-center py-3 space-y-1 text-[#2A348C]">
                         <div class="text-2xl">✨</div>
                         <div class="font-black text-sm">這間公廁目前還沒有網友實地評鑑</div>
-                        <div class="text-xs opacity-75">實際前往該公廁 100 公尺內，即可從首頁「公廁回報系統」成為第一位評鑑員！</div>
+                        <div class="text-xs opacity-75">實際前往該公廁 100 公尺內，即可從首頁「公廁評鑑系統」成為第一位評鑑員！</div>
                     </div>
                 `;
                 commentsList.innerHTML = `<div class="p-6 text-center text-[#2A348C]/60 font-bold text-xs">尚無網友留言紀錄</div>`;
@@ -1741,7 +1723,7 @@
                     return `
                         <div class="flex items-center gap-2 text-xs text-[#2A348C]">
                             <span class="w-16 font-black text-right shrink-0">${label}</span>
-                            <div class="flex-1 h-3 rounded-full bg-[#FFF9EC] border-[1.5px] border-[#2A348C] overflow-hidden p-0.5">
+                            <div class="flex-1 h-3 rounded-full bg-[#FFF9EC] border-[1.8px] border-[#2A348C] overflow-hidden p-0.5">
                                 <div class="h-full rounded-full transition-all" style="width:${pct}%; background-color:${barColor};"></div>
                             </div>
                             <span class="w-8 font-black text-right">${val}</span>
@@ -1750,7 +1732,7 @@
                 };
 
                 const frequentMonstersSectionHtml = (stats.frequentMonsters && stats.frequentMonsters.length > 0)
-                    ? `<div class="mt-4 pt-3.5 border-t-2 border-[#2A348C]/15">
+                    ? `<div class="mt-4 pt-3.5 border-t-[1.8px] border-[#2A348C]/15">
                            <div class="flex items-center justify-between gap-2 mb-2.5 text-[#2A348C]">
                                <span class="text-xs font-black flex items-center gap-1.5">
                                    <i class="fa-solid fa-ghost"></i>
@@ -1763,7 +1745,7 @@
                                    const fallbackIcon = getMonsterBadgeIconFallbackUri(m.kind);
                                    const tagBg = m.kind === '小妖' ? 'bg-[#FF99D3]/40' : 'bg-[#80E4FF]/40';
                                    return `
-                                       <div class="shrink-0 flex items-center gap-2 px-3 py-1.5 rounded-2xl ${tagBg} border-[1.5px] border-[#2A348C]">
+                                       <div class="shrink-0 flex items-center gap-2 px-3 py-1.5 rounded-2xl ${tagBg} border-[1.8px] border-[#2A348C]">
                                            <img src="${fallbackIcon}" data-local-src="./img/${escapeHtml(m.folder)}/${escapeHtml(m.id)}.png"
                                                 alt="${escapeHtml(m.name)}" class="w-9 h-9 object-contain shrink-0" />
                                            <div class="leading-tight text-[#2A348C]">
@@ -1775,7 +1757,7 @@
                                }).join('')}
                            </div>
                        </div>`
-                    : `<div class="mt-4 pt-3 border-t-2 border-[#2A348C]/15 flex items-center justify-between gap-2 text-xs text-[#2A348C]">
+                    : `<div class="mt-4 pt-3 border-t-[1.8px] border-[#2A348C]/15 flex items-center justify-between gap-2 text-xs text-[#2A348C]">
                            <span class="font-black flex items-center gap-1.5 shrink-0">
                                <i class="fa-solid fa-ghost"></i>
                                <span>最常出現的小怪：</span>
@@ -1787,7 +1769,7 @@
 
                 summaryBox.innerHTML = `
                     <div class="flex flex-col sm:flex-row items-center gap-5">
-                        <div class="flex flex-col items-center justify-center px-5 py-3 rounded-2xl bg-[#F3EF84] border-2 border-[#2A348C] text-[#2A348C] shrink-0">
+                        <div class="flex flex-col items-center justify-center px-5 py-3 rounded-2xl bg-[#F3EF84] border-[1.8px] border-[#2A348C] text-[#2A348C] shrink-0">
                             <span class="text-[11px] font-bold">綜合星等</span>
                             <span class="text-3xl font-black leading-tight my-0.5">${stats.avgOverall}</span>
                             <span class="text-[11px] font-black">共 ${stats.count} 則評鑑</span>
@@ -1841,10 +1823,10 @@
                         : '';
 
                     return `
-                        <div class="p-3.5 rounded-2xl bg-white border-2 border-[#2A348C] space-y-1.5 text-[#2A348C]">
+                        <div class="p-3.5 rounded-2xl bg-white border-[1.8px] border-[#2A348C] space-y-1.5 text-[#2A348C]">
                             <div class="flex items-center justify-between gap-2 flex-wrap">
                                 <div class="flex items-center gap-2 min-w-0 flex-wrap">
-                                    <span class="w-8 h-8 rounded-full border-[1.5px] border-[#2A348C] overflow-hidden shrink-0 bg-[#FFF9EC]">${avatarHtml}</span>
+                                    <span class="w-8 h-8 rounded-full border-[1.8px] border-[#2A348C] overflow-hidden shrink-0 bg-[#FFF9EC]">${avatarHtml}</span>
                                     <span class="font-black text-xs truncate">${escapeHtml(reviewerName)}</span>
                                     ${userTotalCount > 0 ? `<span class="px-2 py-0.5 rounded-full bg-[#80E4FF]/40 border border-[#2A348C] font-bold text-[10px]">累積 ${userTotalCount} 則</span>` : ''}
                                     <span class="px-2 py-0.5 rounded-full bg-[#F3EF84] border border-[#2A348C] font-black text-[11px]">${Number(r.stars || 3).toFixed(1)} ★</span>
@@ -2114,10 +2096,10 @@
         ]));
 
         async function autoFetchSameFolderCSV() {
-            if (IS_STRICT_SANDBOX) return false;
-            for (const filePath of CANDIDATE_CSV_FILES) {
-                try {
-                    const res = await fetch(filePath);
+          if (IS_STRICT_SANDBOX) return false;
+          for (const filePath of CANDIDATE_CSV_FILES) {
+              try {
+                  const res = await fetch(filePath, { cache: 'no-cache' });
                     if (!res.ok) continue;
                     const buffer = await res.arrayBuffer();
                     const records = parseCSV(decodeCsvArrayBuffer(buffer));
@@ -2400,7 +2382,7 @@
 
                 const ringStyle = isSelected
                     ? 'border:3px solid #FFFFFF;box-shadow:0 0 0 2.5px #2A348C, 0 4px 10px rgba(0,0,0,0.28);'
-                    : 'border:2px solid #2A348C;box-shadow:0 2px 5px rgba(42,52,140,0.25);';
+                    : 'border:1.8px solid #2A348C;box-shadow:0 2px 5px rgba(42,52,140,0.25);';
 
                 const icon = L.divIcon({
                     className: 'poopgle-restroom-pin',
@@ -2741,7 +2723,7 @@
                     <div class="bg-[#FFF9EC] rounded-2xl p-5 text-center text-[#2A348C] space-y-2.5">
                         <div class="font-black text-sm">公廁資料載入未完成</div>
                         <p class="text-xs font-bold opacity-75">可能因行動網路不穩導致中斷，請點擊下方重新載入</p>
-                        <button type="button" onclick="window.location.reload()" class="pm-flat-btn px-4 py-1.5 rounded-full bg-[#F3EF84] border-2 border-[#2A348C] text-xs font-black">重新載入</button>
+                        <button type="button" onclick="window.location.reload()" class="pm-flat-btn px-4 py-1.5 rounded-full bg-[#F3EF84] border-[1.8px] border-[#2A348C] text-xs font-black">重新載入</button>
                     </div>`;
                 setTimeout(syncCustomListScrollbar, 20);
                 return;
@@ -2816,7 +2798,7 @@
                            </button>
 
                            <button type="button" data-action="save" data-key="${escapeHtml(t.key)}"
-                                   class="pm-flat-btn w-[38px] h-[38px] rounded-full bg-[#F3EF84] border-2 ${isSavedFav ? 'border-[#FF99D3]' : 'border-transparent'} flex items-center justify-center overflow-hidden focus:outline-none"
+                                   class="pm-flat-btn w-[38px] h-[38px] rounded-full bg-[#F3EF84] border-[1.8px] ${isSavedFav ? 'border-[#FF99D3]' : 'border-transparent'} flex items-center justify-center overflow-hidden focus:outline-none"
                                    title="${isSavedFav ? '從常用移除' : '存到常用'}">
                                <svg viewBox="0 0 44 42" class="w-7 h-7 pointer-events-none block">
                                    <use href="#poopgleSaveSpiritSymbol" />
@@ -2858,7 +2840,7 @@
 
                 return `
                   <div data-card-key="${escapeHtml(t.key)}"
-                       class="toilet-list-card relative bg-[#FFF9EC] rounded-[18px] border-2 ${isSelected ? 'border-[#2A348C] shadow-sm' : 'border-transparent'} px-4 py-3 cursor-pointer transition-all hover:brightness-[1.01] flex items-center justify-between gap-2.5">
+                       class="toilet-list-card relative bg-[#FFF9EC] rounded-[18px] border-[1.8px] ${isSelected ? 'border-[#2A348C] shadow-sm' : 'border-transparent'} px-4 py-3 cursor-pointer transition-all hover:brightness-[1.01] flex items-center justify-between gap-2.5">
                       ${favStarBadgeHtml}
                       <div class="min-w-0 flex-1 pr-1">
                           <h4 class="text-[#2A348C] text-[15.5px] font-black tracking-wide leading-snug break-words">
@@ -3355,27 +3337,29 @@
             // 1. 啟動 GPS 定位（與資料讀取同步進行，不互相卡住）
             triggerUserGeolocation(false);
 
-            // 2. 優先讀取 IndexedDB 快取公廁資料
-            const cached = await loadDatasetFromIDB();
-            if (cached && cached.records && cached.records.length > 0) {
-                state.allToilets = cached.records;
-                state.datasetLoadFinished = true;
-                buildIndexesAndDropdowns(state.allToilets);
-                refreshDistancesAndRender();
-            }
+            // 2. 優先向伺服器驗證並讀取最新 ./全國公廁建檔資料.csv（同時覆寫更新 IndexedDB 快取）
+          const autoLoaded = await autoFetchSameFolderCSV();
 
-            // 3. 自動讀取同資料夾 ./全國公廁建檔資料.csv (預覽視窗若無本機 CSV 則載入示範公廁展示完整介面)
-            const autoLoaded = await autoFetchSameFolderCSV();
-            state.datasetLoadFinished = true;
-            if (!autoLoaded && state.allToilets.length === 0) {
-                if (IS_IN_IFRAME || IS_STRICT_SANDBOX) {
-                    state.allToilets = SANDBOX_DEMO_TOILETS.map(item => ({ ...item }));
-                    buildIndexesAndDropdowns(state.allToilets);
-                    refreshDistancesAndRender();
-                } else {
-                    renderToiletList();
-                }
-            }
+          // 3. 若離線或讀取失敗，才退回使用 IndexedDB 快取或沙盒示範資料
+          if (!autoLoaded) {
+              const cached = await loadDatasetFromIDB();
+              if (cached && cached.records && cached.records.length > 0) {
+                  state.allToilets = cached.records;
+                  state.datasetLoadFinished = true;
+                  buildIndexesAndDropdowns(state.allToilets);
+                  refreshDistancesAndRender();
+              } else if (IS_IN_IFRAME || IS_STRICT_SANDBOX) {
+                  state.allToilets = SANDBOX_DEMO_TOILETS.map(item => ({ ...item }));
+                  state.datasetLoadFinished = true;
+                  buildIndexesAndDropdowns(state.allToilets);
+                  refreshDistancesAndRender();
+              } else {
+                  state.datasetLoadFinished = true;
+                  renderToiletList();
+              }
+          } else {
+              state.datasetLoadFinished = true;
+          }
 
             // 4. 若網址帶有 ?toilet= 參數，載入完畢後自動定點該公廁
             tryFocusSharedToiletFromUrl();

@@ -110,13 +110,6 @@
             pointer-events: none;
             animation: tpDropdownRollUp 0.26s cubic-bezier(0.4, 0, 0.2, 1) forwards;
         }
-        @media (min-width: 768px) {
-            #tpRollDropdownMenu,
-            #tpRollDropdownMenu.is-open,
-            #tpRollDropdownMenu.is-closing {
-                display: none !important;
-            }
-        }
         .tp-menu-item {
             transition: transform 0.18s ease, opacity 0.18s ease;
         }
@@ -136,7 +129,6 @@
             -webkit-filter: blur(11px);
         }
         @media (max-width: 767px) {
-            #leftDoorEmblemGroup text, #rightDoorEmblemGroup text { font-size: 31.7px; }
             #boardFinalSceneSvg {
                 opacity: 0.95;
                 filter: blur(10px);
@@ -747,24 +739,14 @@
         #pinkBirdCharacterGroup.is-sleep-mode.is-waking-annoyed #sleepBirdMover {
             animation: sleepAnnoyedSighBody 1.55s ease-out forwards;
         }
+        
     </style>
 </head>
 
 <body class="h-[100dvh] w-screen overflow-hidden select-none relative flex flex-col">
 
-    <!-- 1. 頂部導覽列 + 轉場後顯示的左上角 LOGO（樣式與位置同 index.html） -->
+    <!-- 1. 轉場後顯示的左上角 LOGO（已移除頂部導覽列，統一使用右上角漢堡選單） -->
     <header class="relative w-full shrink-0 z-40">
-        <nav class="hidden md:flex w-full h-[40px] sm:h-[48px] bg-[#FF99D3] items-center justify-end pr-4 sm:pr-10 xl:pr-20 overflow-x-auto no-scrollbar">
-            <div class="flex items-center gap-5 sm:gap-7 xl:gap-10 text-[#2A348C] text-xs sm:text-[15px] lg:text-[17px] font-normal tracking-[0.18em] whitespace-nowrap">
-                <a href="./index.html" class="hover:opacity-70 transition-opacity">首頁</a>
-                <a href="./index.html?openReport=1" class="hover:opacity-70 transition-opacity">公廁回報系統</a>
-                <a href="./map.html" class="hover:opacity-70 transition-opacity">公廁地圖</a>
-                <a href="./board.html" class="hover:opacity-70 transition-opacity">公廁現況板</a>
-                <a href="./handbook.html" class="hover:opacity-70 transition-opacity">小怪圖鑑</a>
-                <a href="./profile.html" class="hover:opacity-70 transition-opacity">個人空間</a>
-            </div>
-        </nav>
-
         <!-- Logo 專屬「白框＋深藍細線」SVG 濾鏡與向量備援定義 -->
         <svg class="fixed top-0 left-0 w-0 h-0 pointer-events-none overflow-hidden" aria-hidden="true">
             <defs>
@@ -792,54 +774,69 @@
 
                 <g id="youSuoWeiLogoVector">
                     <g>
-                        <path d="M 38,32 C 25,33 17,41 18,52 C 19,62 27,68 41,67 L 53,66 C 46,85 35,108 24,125 C 18,135 20,148 30,152 C 40,156 50,149 56,136 C 67,114 76,88 83,64 L 138,59 C 151,58 159,49 158,38 C 157,28 148,22 134,23 L 90,27 C 92,22 92,18 90,14 C 87,7 77,5 70,9 C 64,13 60,21 57,29 Z" fill="#80E4FF" stroke="#2A348C" stroke-width="3.2" stroke-linejoin="round" />
-                        <path d="M 65,58 L 137,51 C 149,50 156,57 157,69 L 164,142 C 165,155 155,164 142,165 C 131,166 123,159 120,149 C 113,152 103,149 97,140 C 92,132 94,122 100,117 L 89,118 L 93,153 C 94,165 85,174 73,175 C 61,176 52,167 51,155 L 44,81 C 43,68 52,59 65,58 Z" fill="#F3EF84" stroke="#2A348C" stroke-width="3.2" stroke-linejoin="round" />
-                        <line x1="74" y1="79" x2="126" y2="101" stroke="#2A348C" stroke-width="3.2" stroke-linecap="round" />
-                        <line x1="125" y1="76" x2="75" y2="103" stroke="#2A348C" stroke-width="3.2" stroke-linecap="round" />
-                        <path d="M 122,148 C 110,148 94,138 96,125 C 97,120 101,117 105,119 C 102,114 106,109 111,112 C 109,107 115,103 120,107 C 119,102 127,100 131,106 C 136,113 139,124 147,132" fill="#F3EF84" stroke="#2A348C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M 38,32 C 25,33 17,41 18,52 C 19,62 27,68 41,67 L 53,66 C 46,85 35,108 24,125 C 18,135 20,148 30,152 C 40,156 50,149 56,136 C 67,114 76,88 83,64 L 138,59 C 151,58 159,49 158,38 C 157,28 148,22 134,23 L 90,27 C 92,22 92,18 90,14 C 87,7 77,5 70,9 C 64,13 60,21 57,29 Z" fill="#80E4FF" stroke="#2A348C" stroke-width="1.8" stroke-linejoin="round" />
+                        <path d="M 65,58 L 137,51 C 149,50 156,57 157,69 L 164,142 C 165,155 155,164 142,165 C 131,166 123,159 120,149 C 113,152 103,149 97,140 C 92,132 94,122 100,117 L 89,118 L 93,153 C 94,165 85,174 73,175 C 61,176 52,167 51,155 L 44,81 C 43,68 52,59 65,58 Z" fill="#F3EF84" stroke="#2A348C" stroke-width="1.8" stroke-linejoin="round" />
+                        <line x1="74" y1="79" x2="126" y2="101" stroke="#2A348C" stroke-width="1.8" stroke-linecap="round" />
+                        <line x1="125" y1="76" x2="75" y2="103" stroke="#2A348C" stroke-width="1.8" stroke-linecap="round" />
+                        <path d="M 122,148 C 110,148 94,138 96,125 C 97,120 101,117 105,119 C 102,114 106,109 111,112 C 109,107 115,103 120,107 C 119,102 127,100 131,106 C 136,113 139,124 147,132" fill="#F3EF84" stroke="#2A348C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
                     </g>
                     <g transform="translate(182, 0)">
-                        <path d="M 73,6 C 83,3 93,10 94,20 C 95,29 88,37 76,41 L 44,50 L 38,125 C 37,139 27,148 15,147 C 4,146 -3,136 -1,122 L 9,38 C 11,26 19,19 32,16 Z" fill="#80E4FF" stroke="#2A348C" stroke-width="3.2" stroke-linejoin="round" />
-                        <rect x="29" y="40" width="46" height="71" rx="8" fill="#F3EF84" stroke="#2A348C" stroke-width="3.2" />
-                        <circle cx="40" cy="76" r="3.5" fill="#80E4FF" stroke="#2A348C" stroke-width="2.6" />
-                        <path d="M 128,8 C 138,5 148,12 149,22 C 150,31 143,39 131,43 L 106,50 L 105,54 L 138,52 C 149,51 157,59 157,69 C 157,79 149,86 138,87 L 132,87 L 132,144 C 132,156 123,164 112,164 C 101,164 93,156 93,144 L 93,89 L 91,89 C 89,112 84,132 76,146 C 70,156 59,159 50,154 C 41,149 39,138 44,127 C 53,110 57,84 59,48 C 60,36 67,28 79,24 Z" fill="#80E4FF" stroke="#2A348C" stroke-width="3.2" stroke-linejoin="round" />
+                        <path d="M 73,6 C 83,3 93,10 94,20 C 95,29 88,37 76,41 L 44,50 L 38,125 C 37,139 27,148 15,147 C 4,146 -3,136 -1,122 L 9,38 C 11,26 19,19 32,16 Z" fill="#80E4FF" stroke="#2A348C" stroke-width="1.8" stroke-linejoin="round" />
+                        <rect x="29" y="40" width="46" height="71" rx="8" fill="#F3EF84" stroke="#2A348C" stroke-width="1.8" />
+                        <circle cx="40" cy="76" r="3.5" fill="#80E4FF" stroke="#2A348C" stroke-width="1.8" />
+                        <path d="M 128,8 C 138,5 148,12 149,22 C 150,31 143,39 131,43 L 106,50 L 105,54 L 138,52 C 149,51 157,59 157,69 C 157,79 149,86 138,87 L 132,87 L 132,144 C 132,156 123,164 112,164 C 101,164 93,156 93,144 L 93,89 L 91,89 C 89,112 84,132 76,146 C 70,156 59,159 50,154 C 41,149 39,138 44,127 C 53,110 57,84 59,48 C 60,36 67,28 79,24 Z" fill="#80E4FF" stroke="#2A348C" stroke-width="1.8" stroke-linejoin="round" />
                     </g>
                     <g transform="translate(345, 0)">
-                        <path d="M 18,48 L 48,50 C 58,51 64,58 63,69 L 57,140 C 56,151 48,157 37,156 L 11,154 C 1,153 -5,145 -4,134 L 2,63 C 3,53 9,47 18,48 Z" fill="#80E4FF" stroke="#2A348C" stroke-width="3.2" stroke-linejoin="round" />
-                        <line x1="29" y1="74" x2="25" y2="128" stroke="#2A348C" stroke-width="3.2" stroke-linecap="round" />
-                        <path d="M 80,115 L 55,152 C 49,161 52,172 61,177 C 70,182 81,179 87,169 L 104,142 L 104,162 C 104,173 112,181 122,181 C 132,181 140,173 140,162 L 140,142 L 155,169 C 161,179 172,182 181,177 C 190,172 193,161 187,152 L 164,115 Z" fill="#80E4FF" stroke="#2A348C" stroke-width="3.2" stroke-linejoin="round" />
-                        <path d="M 118,22 C 138,18 152,35 138,49 C 162,51 172,76 150,86 C 178,90 182,126 152,130 L 86,125 C 56,121 62,85 88,83 C 68,72 78,46 102,47 C 112,47 122,36 118,22 Z" fill="#F3EF84" stroke="#2A348C" stroke-width="3.2" stroke-linejoin="round" />
-                        <path d="M 102,48 Q 120,51 138,49" fill="none" stroke="#2A348C" stroke-width="3" stroke-linecap="round" />
-                        <path d="M 88,83 Q 119,88 150,86" fill="none" stroke="#2A348C" stroke-width="3" stroke-linecap="round" />
+                        <path d="M 18,48 L 48,50 C 58,51 64,58 63,69 L 57,140 C 56,151 48,157 37,156 L 11,154 C 1,153 -5,145 -4,134 L 2,63 C 3,53 9,47 18,48 Z" fill="#80E4FF" stroke="#2A348C" stroke-width="1.8" stroke-linejoin="round" />
+                        <line x1="29" y1="74" x2="25" y2="128" stroke="#2A348C" stroke-width="1.8" stroke-linecap="round" />
+                        <path d="M 80,115 L 55,152 C 49,161 52,172 61,177 C 70,182 81,179 87,169 L 104,142 L 104,162 C 104,173 112,181 122,181 C 132,181 140,173 140,162 L 140,142 L 155,169 C 161,179 172,182 181,177 C 190,172 193,161 187,152 L 164,115 Z" fill="#80E4FF" stroke="#2A348C" stroke-width="1.8" stroke-linejoin="round" />
+                        <path d="M 118,22 C 138,18 152,35 138,49 C 162,51 172,76 150,86 C 178,90 182,126 152,130 L 86,125 C 56,121 62,85 88,83 C 68,72 78,46 102,47 C 112,47 122,36 118,22 Z" fill="#F3EF84" stroke="#2A348C" stroke-width="1.8" stroke-linejoin="round" />
+                        <path d="M 102,48 Q 120,51 138,49" fill="none" stroke="#2A348C" stroke-width="1.8" stroke-linecap="round" />
+                        <path d="M 88,83 Q 119,88 150,86" fill="none" stroke="#2A348C" stroke-width="1.8" stroke-linecap="round" />
                     </g>
                 </g>
             </defs>
         </svg>
 
-        <!-- 轉場完成後淡入顯示的左上角 LOGO（手機版統一左上角位置，電腦版維持原位） -->
+        <!-- 轉場完成後淡入顯示的左上角 LOGO 與上方置中公廁名稱 -->
         <div id="boardStageTopBar" class="hidden absolute inset-x-0 top-0 pointer-events-none z-50">
-            <div class="w-full max-w-[1440px] mx-auto relative md:px-6">
+            <div class="w-full relative">
                 <a href="./index.html" id="boardStageLogoBtn"
-                   class="pointer-events-auto absolute top-[22px] left-5 md:static md:inline-block md:mt-3 lg:absolute lg:top-4 lg:left-10 lg:mt-0 z-50 overflow-visible focus:outline-none transition-transform duration-200 hover:scale-105 active:scale-95"
+                   class="pointer-events-auto absolute top-[22px] left-5 md:top-4 md:left-[1.4%] z-50 overflow-visible focus:outline-none transition-transform duration-200 hover:scale-105 active:scale-95"
                    title="回到有所味主頁">
-                    <img alt="有所味 Logo" class="poogle-logo-img w-[118px] md:w-[195px] h-auto object-contain block" />
+                    <img alt="有所味 Logo" class="poogle-logo-img w-[79px] md:w-[130px] h-auto object-contain block" />
                 </a>
+                <!-- 手機版主選單：Logo 右側「變更公廁」按鈕 -->
+                <button id="openChangeToiletFromMobileMainBtn" type="button"
+                        class="md:hidden pointer-events-auto absolute top-[26px] left-[110px] z-50 h-[30px] px-3.5 rounded-full bg-white hover:bg-[#E8FAFF] border-[1.5px] border-[#80E4FF] text-[#2A348C] text-[12.5px] font-extrabold tracking-[0.14em] flex items-center justify-center transition-transform active:scale-95">
+                    變更公廁
+                </button>
+                <!-- 電腦版上方置中：左側「變更公廁」按鈕 ＋ 目前公廁名稱（手機版改由下方兩門與小鳥廁間之間顯示） -->
+                <div class="hidden md:flex w-full pt-5 px-[165px] items-center justify-center gap-4 text-center pointer-events-none">
+                    <button id="openChangeToiletFromMainBtn" type="button"
+                            class="pointer-events-auto shrink-0 w-[134px] h-[36px] rounded-full bg-white hover:bg-[#E8FAFF] border-[1.8px] border-[#80E4FF] text-[#2A348C] text-[15px] font-extrabold tracking-[0.16em] flex items-center justify-center transition-transform active:scale-95">
+                        變更公廁
+                    </button>
+                    <h1 class="text-[#2A348C] text-[32px] lg:text-[36px] font-black tracking-[0.12em] leading-snug max-w-[700px] break-words">
+                        <span id="boardMainCurrentToiletTitle">定位最近公廁中...</span>
+                    </h1>
+                </div>
             </div>
         </div>
     </header>
 
-    <!-- 2. 手機版右上角漢堡選單與下拉衛生紙捲筒（僅手機版顯示） -->
-    <div class="fixed md:hidden top-[26px] right-5 z-50 flex items-center justify-end">
+    <!-- 2. 右上角漢堡選單與下拉衛生紙捲筒（電腦版與手機版皆顯示） -->
+    <div class="fixed top-[26px] md:top-[22px] right-5 md:right-[2.8%] z-50 flex items-center justify-end">
         <button id="topHamburgerBtn" type="button" aria-label="開啟選單" aria-expanded="false"
                 class="flex flex-col justify-center gap-[8px] p-1.5 focus:outline-none group transition-transform active:scale-95">
             <span class="w-[38px] h-[7px] bg-[#2A348C] block transition-transform group-hover:scale-x-105"></span>
             <span class="w-[38px] h-[7px] bg-[#2A348C] block transition-transform group-hover:scale-x-105"></span>
         </button>
 
-        <div id="tpRollDropdownMenu" class="pointer-events-auto hidden md:hidden fixed top-[-2px] right-0 w-[184px] sm:w-[200px] z-50 select-none filter drop-shadow-[0_6px_10px_rgba(42,52,140,0.18)]">
+        <div id="tpRollDropdownMenu" class="pointer-events-auto hidden fixed top-[-2px] right-0 w-[184px] sm:w-[200px] md:w-[216px] z-50 select-none filter drop-shadow-[0_6px_10px_rgba(42,52,140,0.18)]">
             <svg viewBox="0 0 209.2 608" class="w-full h-auto block overflow-visible">
                 <path d="M 3,508 L 3,0 L 208,0 L 208,508 Z"
-                      fill="#FFF9EC" stroke="#2A348C" stroke-width="2.4" stroke-linejoin="round" />
+                      fill="#FFF9EC" stroke="#2A348C" stroke-width="1.8" stroke-linejoin="round" />
 
                 <a href="./index.html" class="tp-menu-item">
                     <rect x="8" y="34" width="180" height="48" fill="transparent" />
@@ -848,7 +845,7 @@
 
                 <a href="./index.html?openReport=1" class="tp-menu-item">
                     <rect x="8" y="98" width="180" height="48" fill="transparent" />
-                    <text x="22" y="129" fill="#2A348C" font-size="21.5" font-weight="900" letter-spacing="1.5">公廁回報系統</text>
+                    <text x="22" y="129" fill="#2A348C" font-size="21.5" font-weight="900" letter-spacing="1.5">公廁評鑑系統</text>
                 </a>
 
                 <a href="./map.html" class="tp-menu-item">
@@ -871,12 +868,12 @@
                     <text x="22" y="385" fill="#2A348C" font-size="21.5" font-weight="900" letter-spacing="1.5">個人空間</text>
                 </a>
 
-                <path d="M 34,420 L 177,420 A 31,88 0 0,1 177,596 L 34,596 Z"
-                      fill="#FFF9EC" stroke="#2A348C" stroke-width="2.4" stroke-linejoin="round" />
+                <path d="M 34,420 L 260,420 L 260,596 L 34,596 Z"
+                      fill="#FFF9EC" stroke="#2A348C" stroke-width="1.8" stroke-linejoin="round" />
                 <ellipse cx="34" cy="508" rx="31" ry="88"
-                         fill="#FFF9EC" stroke="#2A348C" stroke-width="2.4" />
+                         fill="#FFF9EC" stroke="#2A348C" stroke-width="1.8" />
                 <ellipse cx="31" cy="508" rx="9" ry="26"
-                         fill="#F3EF84" stroke="#2A348C" stroke-width="2.2" />
+                         fill="#F3EF84" stroke="#2A348C" stroke-width="1.8" />
             </svg>
         </div>
     </div>
@@ -943,7 +940,7 @@
                     <path d="M689.4,718.5H804c7.8,0,15.3-3,20.8-8.5c25.1-24.7,40.9-61,40.9-101.6c0-5.2-0.3-10.2-0.8-15.2c-1.5-15.3-14.4-26.9-29.8-26.9h-177c-15.4,0-28.2,11.6-29.8,26.9c-0.5,5-0.8,10.1-0.8,15.2c0,40.5,15.9,76.9,40.9,101.6C674.1,715.5,681.7,718.5,689.4,718.5z"
                           fill="#FFF9EC" />
                     <ellipse cx="747.1" cy="587.2" rx="118.7" ry="34.7" fill="#FFF9EC" stroke="#2A348C" stroke-width="1" />
-                    <ellipse cx="746.7" cy="587.2" rx="78.2" ry="21.3" fill="#80E4FF" stroke="#2A348C" stroke-width="2" />
+                    <ellipse cx="746.7" cy="587.2" rx="78.2" ry="21.3" fill="#80E4FF" stroke="#2A348C" stroke-width="1" />
                 </g>
 
                 <!-- 2. 坐在馬桶上的粉紅小鳥（待機打電動微動，點擊掉遊戲機並生氣關門） -->
@@ -968,15 +965,15 @@
                                 </g>
 
                                 <!-- 生氣時的倒八字怒眉遮罩（位於眼鏡框下層） -->
-                                <g id="birdAngryBrows">
-                                    <path d="M 709,438 L 748.5,456.5 L 788,438 L 786,427 L 748.5,430 L 711,427 Z" fill="#FF99D3" />
-                                    <path d="M 708,437.5 L 748.5,456.5 L 789,437.5" fill="none" stroke="#2A348C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-                                </g>
+                              <g id="birdAngryBrows">
+                                  <path d="M 709,438 L 748.5,456.5 L 788,438 L 786,427 L 748.5,430 L 711,427 Z" fill="#FF99D3" />
+                                  <path d="M 708,437.5 L 748.5,456.5 L 789,437.5" fill="none" stroke="#2A348C" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+                              </g>
 
-                                <!-- 黃色鳥喙（平時微笑 / 生氣張嘴抗議） -->
-                                <circle cx="748.5" cy="490.2" r="9.8" fill="#F3EF84" />
-                                <path id="birdNormalSmile" d="M760.4,487.2c0,3.2-5.4,5.9-12,5.9s-12-2.6-12-5.9" fill="none" stroke="#2A348C" stroke-width="1" stroke-linecap="round" />
-                                <path id="birdAngryMouth" d="M 738.5,493.5 Q 748.5,484 758.5,493.5 Q 748.5,496.5 738.5,493.5 Z" fill="#F26559" stroke="#2A348C" stroke-width="1.2" stroke-linejoin="round" />
+                              <!-- 黃色鳥喙（平時微笑 / 生氣張嘴抗議） -->
+                              <circle cx="748.5" cy="490.2" r="9.8" fill="#F3EF84" />
+                              <path id="birdNormalSmile" d="M760.4,487.2c0,3.2-5.4,5.9-12,5.9s-12-2.6-12-5.9" fill="none" stroke="#2A348C" stroke-width="1" stroke-linecap="round" />
+                              <path id="birdAngryMouth" d="M 738.5,493.5 Q 748.5,484 758.5,493.5 Q 748.5,496.5 738.5,493.5 Z" fill="#F26559" stroke="#2A348C" stroke-width="1" stroke-linejoin="round" />
 
                                 <!-- 垂在馬桶前的雙腳 -->
                                 <path d="M725,658.6L725,658.6c-7.2-1.3-12-8.1-10.7-15.3l7.1-40.2c1.3-7.2,8.1-12,15.3-10.7l0,0c7.2,1.3,12,8.1,10.7,15.3l-7.1,40.2C739,655,732.1,659.8,725,658.6z"
@@ -1111,9 +1108,10 @@
                         <ellipse cx="329.7" cy="254.4" rx="27.7" ry="15.8" fill="#FFF9EC" />
                         <ellipse cx="329.7" cy="227.4" rx="27.7" ry="34.4" fill="#FFF9EC" />
                         <ellipse cx="329.7" cy="254.4" rx="19.6" ry="10.3" fill="#80E4FF" />
-                        <text x="329.7" y="350" text-anchor="middle" fill="#2A348C" font-size="31.7" font-weight="900">
-                            <tspan>留</tspan><tspan dx="5.3">言</tspan><tspan dx="5.3">板</tspan>
-                        </text>
+                        <text id="leftDoorTitleText" x="329.7" y="352" text-anchor="middle" fill="#2A348C" font-size="26.4" font-weight="900">
+                          <tspan>留</tspan><tspan dx="4.4">言</tspan><tspan dx="4.4">板</tspan>
+                      </text>
+                        <text id="leftDoorSubtitleText" x="329.7" y="383" text-anchor="middle" fill="#2A348C" font-size="15.6" font-weight="400" letter-spacing="2">公廁使用者的留言</text>
                     </g>
 
                     <!-- 門把與立體側面厚度 -->
@@ -1146,7 +1144,7 @@
                                      L 102,-21
                                      A 15,15 0 0,1 87,-6
                                      Z"
-                                  fill="#FFFFFF" stroke="#2A348C" stroke-width="2.2"
+                                  fill="#FFFFFF" stroke="#2A348C" stroke-width="1.8"
                                   stroke-linejoin="round" stroke-linecap="round" />
                         </g>
                     </g>
@@ -1163,7 +1161,7 @@
                                      A 16.0,16.0 0 0,1 22.78,15.94
                                      Q 13,17 1,10
                                      Q 11,1 12.71,-5.75 Z"
-                                  fill="#FFFFFF" stroke="#2A348C" stroke-width="2.2"
+                                  fill="#FFFFFF" stroke="#2A348C" stroke-width="1.8"
                                   stroke-linejoin="round" stroke-linecap="round" />
                         </g>
                     </g>
@@ -1193,13 +1191,13 @@
                             <!-- 同步縮小三分之一的離線備援小怪圖示 -->
                             <g id="rightDoorPeekMonsterFallback" transform="translate(0, -120) scale(1.5)">
                                 <path d="M -30,-74 L 30,-74 Q 36,-74 36,-66 L 36,-54 L 46,-54 Q 56,-54 56,-42 L 56,64 Q 56,76 44,76 L -44,76 Q -56,76 -56,64 L -56,-42 Q -56,-54 -46,-54 L -36,-54 L -36,-66 Q -36,-74 -30,-74 Z"
-                                      fill="#FF8AD0" stroke="#2A348C" stroke-width="2.2" stroke-linejoin="round" />
-                                <rect x="-42" y="-34" width="84" height="96" rx="6" fill="#C9F7FF" stroke="#2A348C" stroke-width="2" />
-                                <ellipse cx="-10" cy="-58" rx="8.5" ry="7.5" fill="#FFFFFF" stroke="#2A348C" stroke-width="2" />
-                                <ellipse cx="10" cy="-58" rx="8.5" ry="7.5" fill="#FFFFFF" stroke="#2A348C" stroke-width="2" />
+                                      fill="#FF8AD0" stroke="#2A348C" stroke-width="1.8" stroke-linejoin="round" />
+                                <rect x="-42" y="-34" width="84" height="96" rx="6" fill="#C9F7FF" stroke="#2A348C" stroke-width="1.8" />
+                                <ellipse cx="-10" cy="-58" rx="8.5" ry="7.5" fill="#FFFFFF" stroke="#2A348C" stroke-width="1.8" />
+                                <ellipse cx="10" cy="-58" rx="8.5" ry="7.5" fill="#FFFFFF" stroke="#2A348C" stroke-width="1.8" />
                                 <circle cx="-7" cy="-58" r="4" fill="#2A348C" />
                                 <circle cx="11" cy="-58" r="4" fill="#2A348C" />
-                                <path d="M -16,-43 Q 0,-49 16,-43 Q 12,-33 -12,-33 Z" fill="#F25C50" stroke="#2A348C" stroke-width="2" stroke-linejoin="round" />
+                                <path d="M -16,-43 Q 0,-49 16,-43 Q 12,-33 -12,-33 Z" fill="#F25C50" stroke="#2A348C" stroke-width="1.8" stroke-linejoin="round" />
                             </g>
                         </g>
                     </g>
@@ -1219,9 +1217,10 @@
                         <circle cx="1128.7" cy="236.8" r="65.5" fill="#45E5AC" />
                         <path d="M1126.5,241.9c0-0.3,0-0.6,0-0.9c0-12.9-9.4-23.3-21-23.3c-11.6,0-21,10.4-21,23.3c0,0.3,0,0.6,0,0.9H1126.5z" fill="#FFF9EC" />
                         <path d="M1167.2,255.7H1092c-4.2,0-7.6-3.4-7.6-7.6v-7h82.8c3.2,0,5.7,2.6,5.7,5.7v3.1C1173,253.2,1170.4,255.7,1167.2,255.7z" fill="#FFF9EC" />
-                        <text x="1128.7" y="350" text-anchor="middle" fill="#2A348C" font-size="31.7" font-weight="900">
-                            <tspan>小</tspan><tspan dx="5.3">怪</tspan><tspan dx="5.3">現</tspan><tspan dx="5.3">況</tspan><tspan dx="5.3">板</tspan>
-                        </text>
+                        <text id="rightDoorTitleText" x="1128.7" y="352" text-anchor="middle" fill="#2A348C" font-size="26.4" font-weight="900">
+                          <tspan>小</tspan><tspan dx="4.4">怪</tspan><tspan dx="4.4">現</tspan><tspan dx="4.4">況</tspan><tspan dx="4.4">板</tspan>
+                      </text>
+                        <text id="rightDoorSubtitleText" x="1128.7" y="383" text-anchor="middle" fill="#2A348C" font-size="15.6" font-weight="400" letter-spacing="2">公廁近期的小怪</text>
                     </g>
 
                     <!-- 門把與立體側面厚度 -->
@@ -1243,6 +1242,12 @@
                     <rect x="963.7" y="101.3" width="330" height="639.8" rx="23.3" fill="transparent" />
                 </g>
 
+            </g>
+
+            <!-- 手機版限定：兩扇上方小門與下方小鳥廁間之間的置中「公廁名稱」（點擊可開啟變更公廁） -->
+            <g id="mobileCenterToiletTitleGroup" class="hidden cursor-pointer" role="button" tabindex="0" aria-label="變更公廁">
+                <rect x="70" y="684" width="800" height="90" fill="transparent" />
+                <text id="mobileBoardMainToiletTitle" x="470" y="746" text-anchor="middle" fill="#2A348C" font-size="50" font-weight="900" letter-spacing="8">定位最近公廁中...</text>
             </g>
 
             <!-- 4. 右上角 LIVE 狀態膠囊 -->
@@ -1280,40 +1285,40 @@
                 <!-- 角色備援向量圖：口水鏡 -->
                 <g id="fallbackMirrorDirty">
                     <path d="M -30,-74 L 30,-74 Q 36,-74 36,-66 L 36,-54 L 46,-54 Q 56,-54 56,-42 L 56,64 Q 56,76 44,76 L -44,76 Q -56,76 -56,64 L -56,-42 Q -56,-54 -46,-54 L -36,-54 L -36,-66 Q -36,-74 -30,-74 Z"
-                          fill="#FF8AD0" stroke="#2A348C" stroke-width="2.2" stroke-linejoin="round" />
-                    <rect x="-42" y="-34" width="84" height="96" rx="6" fill="#C9F7FF" stroke="#2A348C" stroke-width="2" />
+                          fill="#FF8AD0" stroke="#2A348C" stroke-width="1.8" stroke-linejoin="round" />
+                    <rect x="-42" y="-34" width="84" height="96" rx="6" fill="#C9F7FF" stroke="#2A348C" stroke-width="1.8" />
                     <line x1="-28" y1="-22" x2="26" y2="34" stroke="#80E4FF" stroke-width="8" stroke-linecap="round" />
                     <line x1="-32" y1="-2" x2="12" y2="44" stroke="#80E4FF" stroke-width="5" stroke-linecap="round" />
-                    <ellipse cx="-10" cy="-58" rx="8.5" ry="7.5" fill="#FFFFFF" stroke="#2A348C" stroke-width="2" />
-                    <ellipse cx="10" cy="-58" rx="8.5" ry="7.5" fill="#FFFFFF" stroke="#2A348C" stroke-width="2" />
+                    <ellipse cx="-10" cy="-58" rx="8.5" ry="7.5" fill="#FFFFFF" stroke="#2A348C" stroke-width="1.8" />
+                    <ellipse cx="10" cy="-58" rx="8.5" ry="7.5" fill="#FFFFFF" stroke="#2A348C" stroke-width="1.8" />
                     <circle cx="-8" cy="-58" r="4" fill="#2A348C" />
                     <circle cx="8" cy="-58" r="4" fill="#2A348C" />
-                    <path d="M -16,-43 Q 0,-49 16,-43 Q 12,-33 -12,-33 Z" fill="#F25C50" stroke="#2A348C" stroke-width="2" stroke-linejoin="round" />
+                    <path d="M -16,-43 Q 0,-49 16,-43 Q 12,-33 -12,-33 Z" fill="#F25C50" stroke="#2A348C" stroke-width="1.8" stroke-linejoin="round" />
                     <path d="M -4,-36 C -2,-18 8,-8 6,16 C 5,32 10,44 6,52 C 2,56 -2,46 -1,30 C 0,12 -12,-14 -12,-35 Z"
                           fill="#45E5AC" stroke="#2A348C" stroke-width="1.8" stroke-linejoin="round" />
                     <path d="M -38,52 C -32,48 -24,58 -16,56 C -10,54 -6,62 -2,62 L -42,62 Z"
-                          fill="#45E5AC" stroke="#2A348C" stroke-width="1.6" stroke-linejoin="round" />
+                          fill="#45E5AC" stroke="#2A348C" stroke-width="1.8" stroke-linejoin="round" />
                     <path d="M 28,44 C 31,52 33,58 28,60 C 23,60 25,52 28,44 Z"
-                          fill="#45E5AC" stroke="#2A348C" stroke-width="1.6" stroke-linejoin="round" />
+                          fill="#45E5AC" stroke="#2A348C" stroke-width="1.8" stroke-linejoin="round" />
                 </g>
 
                 <!-- 角色備援向量圖：貪吃台 -->
                 <g id="fallbackSinkTrash">
-                    <ellipse cx="0" cy="34" rx="62" ry="46" fill="#FFFFFF" stroke="#2A348C" stroke-width="2.2" />
-                    <ellipse cx="0" cy="24" rx="58" ry="38" fill="#FFF9EC" stroke="#2A348C" stroke-width="2" />
-                    <ellipse cx="0" cy="22" rx="46" ry="27" fill="#7CE4FF" stroke="#2A348C" stroke-width="2" />
+                    <ellipse cx="0" cy="34" rx="62" ry="46" fill="#FFFFFF" stroke="#2A348C" stroke-width="1.8" />
+                    <ellipse cx="0" cy="24" rx="58" ry="38" fill="#FFF9EC" stroke="#2A348C" stroke-width="1.8" />
+                    <ellipse cx="0" cy="22" rx="46" ry="27" fill="#7CE4FF" stroke="#2A348C" stroke-width="1.8" />
                     <path d="M -36,-2 C -42,-36 -30,-62 0,-62 C 30,-62 42,-36 36,-2"
-                          fill="#FFFFFF" stroke="#2A348C" stroke-width="2.2" stroke-linejoin="round" />
+                          fill="#FFFFFF" stroke="#2A348C" stroke-width="1.8" stroke-linejoin="round" />
                     <path d="M -6,-58 L -6,-78 Q -6,-88 8,-84 L 20,-78 Q 24,-74 18,-68 L 6,-72 L 6,-58 Z"
-                          fill="#D9F7FF" stroke="#2A348C" stroke-width="2" stroke-linejoin="round" />
-                    <ellipse cx="-11" cy="-38" rx="8.5" ry="6.5" fill="#FFFFFF" stroke="#2A348C" stroke-width="2" />
-                    <ellipse cx="11" cy="-38" rx="8.5" ry="6.5" fill="#FFFFFF" stroke="#2A348C" stroke-width="2" />
+                          fill="#D9F7FF" stroke="#2A348C" stroke-width="1.8" stroke-linejoin="round" />
+                    <ellipse cx="-11" cy="-38" rx="8.5" ry="6.5" fill="#FFFFFF" stroke="#2A348C" stroke-width="1.8" />
+                    <ellipse cx="11" cy="-38" rx="8.5" ry="6.5" fill="#FFFFFF" stroke="#2A348C" stroke-width="1.8" />
                     <circle cx="-10" cy="-37" r="3.5" fill="#2A348C" />
                     <circle cx="10" cy="-37" r="3.5" fill="#2A348C" />
                     <path d="M -24,-22 C -32,-18 -30,-6 -18,-8 M 24,-22 C 32,-18 30,-6 18,-8"
-                          fill="none" stroke="#2A348C" stroke-width="2" stroke-linecap="round" />
+                          fill="none" stroke="#2A348C" stroke-width="1.8" stroke-linecap="round" />
                     <line x1="2" y1="-24" x2="2" y2="-4" stroke="#15E3A8" stroke-width="4" stroke-linecap="round" />
-                    <polygon points="-10,-4 14,-4 11,24 -7,24" fill="#15E3A8" stroke="#2A348C" stroke-width="2" stroke-linejoin="round" />
+                    <polygon points="-10,-4 14,-4 11,24 -7,24" fill="#15E3A8" stroke="#2A348C" stroke-width="1.8" stroke-linejoin="round" />
                     <path d="M -32,18 C -30,2 -14,4 -12,18 C -6,24 -18,36 -30,28 Z"
                           fill="#F5EF71" stroke="#2A348C" stroke-width="1.8" stroke-linejoin="round" />
                     <path d="M 14,16 C 18,6 32,8 30,20 C 38,24 32,36 18,32 C 10,32 10,22 14,16 Z"
@@ -1328,9 +1333,9 @@
                 <g id="console3dSideRim" class="hidden" transform="translate(720, 390)">
                     <g transform="translate(-472.85, -423.1)">
                         <path d="M731.1,796.9H214.5c-63.6,0-115.1-51.6-115.1-115.1V538.2c0-63.6,51.6-115.1,115.1-115.1h516.7c63.6,0,115.1,51.6,115.1,115.1v143.5C846.3,745.4,794.7,796.9,731.1,796.9z"
-                              fill="#E6FAFF" stroke="#80E4FF" stroke-width="3" />
+                              fill="#E6FAFF" stroke="#80E4FF" stroke-width="1.8" />
                         <path d="M731.1,423.1H214.5c-63.6,0-115.1-51.6-115.1-115.1V164.4c0-63.6,51.6-115.1,115.1-115.1h516.7c63.6,0,115.1,51.6,115.1,115.1V308C846.3,371.5,794.7,423.1,731.1,423.1z"
-                              fill="#E6FAFF" stroke="#80E4FF" stroke-width="3" />
+                              fill="#E6FAFF" stroke="#80E4FF" stroke-width="1.8" />
                     </g>
                 </g>
 
@@ -1341,7 +1346,7 @@
                         <!-- 下半部機殼與對戰畫面 -->
                         <g id="consoleBottomHalf">
                             <path d="M731.1,796.9H214.5c-63.6,0-115.1-51.6-115.1-115.1V538.2c0-63.6,51.6-115.1,115.1-115.1h516.7c63.6,0,115.1,51.6,115.1,115.1v143.5C846.3,745.4,794.7,796.9,731.1,796.9z"
-                                  fill="#FFFFFF" stroke="#80E4FF" stroke-width="2" stroke-miterlimit="10" />
+                                  fill="#FFFFFF" stroke="#80E4FF" stroke-width="1.8" stroke-miterlimit="10" />
 
                             <g id="consoleCirclePad">
                                 <circle cx="190.8" cy="545.3" r="46" fill="#FF99D3" />
@@ -1383,7 +1388,7 @@
                                     <rect x="350" y="502" width="100" height="10.5" rx="5.25" fill="none" stroke="#2A348C" stroke-width="1.8" />
 
                                     <text x="472.85" y="511.5" text-anchor="middle"
-                                          fill="#FF6B9D" stroke="#2A348C" stroke-width="3.2" stroke-linejoin="round"
+                                          fill="#FF6B9D" stroke="#2A348C" stroke-width="1.8" stroke-linejoin="round"
                                           style="paint-order: stroke fill;" font-size="15.5" font-weight="900" letter-spacing="1">KO</text>
 
                                     <text x="594.7" y="495" text-anchor="end" fill="#2A348C" font-size="10.2" font-weight="900" letter-spacing="0.8">貪吃台</text>
@@ -1436,9 +1441,9 @@
                         <!-- 上半部機殼、雲朵與依序彈出的彎曲標題 -->
                         <g id="consoleTopHalf">
                             <path d="M731.1,423.1H214.5c-63.6,0-115.1-51.6-115.1-115.1V164.4c0-63.6,51.6-115.1,115.1-115.1h516.7c63.6,0,115.1,51.6,115.1,115.1V308C846.3,371.5,794.7,423.1,731.1,423.1z"
-                                  fill="#FFFFFF" stroke="#80E4FF" stroke-width="2" stroke-miterlimit="10" />
+                                  fill="#FFFFFF" stroke="#80E4FF" stroke-width="1.8" stroke-miterlimit="10" />
 
-                            <circle cx="472.85" cy="76.9" r="9.7" fill="#FFFFFF" stroke="#80E4FF" stroke-width="2" />
+                            <circle cx="472.85" cy="76.9" r="9.7" fill="#FFFFFF" stroke="#80E4FF" stroke-width="1.8" />
                             <rect id="consoleTopScreen" x="240.9" y="101.9" width="463.9" height="295.2" rx="8" fill="#80E4FF" />
 
                             <g id="consoleTitleCloudGroup">
@@ -1475,21 +1480,21 @@
                                 <g transform="translate(404.05, 273.5) rotate(-6.14)">
                                     <g id="titleChar_2" class="title-char-pop pop-hidden">
                                         <text x="0" y="0" text-anchor="middle" dominant-baseline="central"
-                                              fill="#2A348C" stroke="#2A348C" stroke-width="2.2" stroke-linejoin="round"
+                                              fill="#2A348C" stroke="#2A348C" stroke-width="1.8" stroke-linejoin="round"
                                               style="paint-order: stroke fill;" font-size="58" font-weight="900">現</text>
                                     </g>
                                 </g>
                                 <g transform="translate(472.85, 269.8)">
                                     <g id="titleChar_3" class="title-char-pop pop-hidden">
                                         <text x="0" y="0" text-anchor="middle" dominant-baseline="central"
-                                              fill="#2A348C" stroke="#2A348C" stroke-width="2.2" stroke-linejoin="round"
+                                              fill="#2A348C" stroke="#2A348C" stroke-width="1.8" stroke-linejoin="round"
                                               style="paint-order: stroke fill;" font-size="58" font-weight="900">況</text>
                                     </g>
                                 </g>
                                 <g transform="translate(541.65, 273.5) rotate(6.14)">
                                     <g id="titleChar_4" class="title-char-pop pop-hidden">
                                         <text x="0" y="0" text-anchor="middle" dominant-baseline="central"
-                                              fill="#2A348C" stroke="#2A348C" stroke-width="2.2" stroke-linejoin="round"
+                                              fill="#2A348C" stroke="#2A348C" stroke-width="1.8" stroke-linejoin="round"
                                               style="paint-order: stroke fill;" font-size="58" font-weight="900">板</text>
                                     </g>
                                 </g>
@@ -1499,7 +1504,7 @@
                         <!-- 中央轉軸橫桿 -->
                         <path id="consoleHinge"
                               d="M801.9,448.7H143.7c-14.4,0-26.1-11.7-26.1-26.1v0c0-14.4,11.7-26.1,26.1-26.1h658.2c14.4,0,26.1,11.7,26.1,26.1v0C828,437,816.3,448.7,801.9,448.7z"
-                              fill="#FFFFFF" stroke="#80E4FF" stroke-width="2" stroke-miterlimit="10" />
+                              fill="#FFFFFF" stroke="#80E4FF" stroke-width="1.8" stroke-miterlimit="10" />
                     </g>
                 </g>
 
@@ -1608,11 +1613,11 @@
                     <!-- 左上角：手機版左右並排，電腦版「返回」擺在「變更公廁」下方 -->
                     <div class="relative flex flex-row md:flex-col items-center md:items-start gap-2 sm:gap-2.5 shrink-0 md:pointer-events-auto z-20">
                         <button id="openChangeToiletModalBtn" type="button"
-                                class="w-[116px] sm:w-[150px] h-[34px] sm:h-[38px] rounded-full bg-white hover:bg-[#E8FAFF] border-[2px] border-[#80E4FF] text-[#2A348C] text-xs sm:text-[15px] font-extrabold tracking-[0.16em] flex items-center justify-center transition-transform active:scale-95">
+                                class="w-[116px] sm:w-[150px] h-[34px] sm:h-[38px] rounded-full bg-white hover:bg-[#E8FAFF] border-[1.8px] border-[#80E4FF] text-[#2A348C] text-xs sm:text-[15px] font-extrabold tracking-[0.16em] flex items-center justify-center transition-transform active:scale-95">
                             變更公廁
                         </button>
                         <button id="backFromMessageBoardBtn" type="button"
-                                class="w-[116px] sm:w-[150px] h-[34px] sm:h-[38px] rounded-full bg-white hover:bg-[#E8FAFF] border-[2px] border-[#80E4FF] text-[#2A348C] text-xs sm:text-[15px] font-extrabold tracking-[0.24em] flex items-center justify-center transition-transform active:scale-95">
+                                class="w-[116px] sm:w-[150px] h-[34px] sm:h-[38px] rounded-full bg-white hover:bg-[#E8FAFF] border-[1.8px] border-[#80E4FF] text-[#2A348C] text-xs sm:text-[15px] font-extrabold tracking-[0.24em] flex items-center justify-center transition-transform active:scale-95">
                             返回
                         </button>
                     </div>
@@ -1635,8 +1640,7 @@
                                     </clipPath>
                                 </defs>
                                 <!-- 深藍立體底影 -->
-                                <path d="M26.3,12.1l5.7,7.3l8.7,3.1c2.2,0.8,3,3.4,1.7,5.3l-5.2,7.6l-0.3,9.2c-0.1,2.3-2.3,3.9-4.5,3.3l-8.9-2.6L14.7,48c-2.2,0.6-4.4-1-4.5-3.3l-0.3-9.2l-5.2-7.6c-1.3-1.9-0.4-4.5,1.7-5.3l8.7-3.1l5.7-7.3C22.2,10.3,24.9,10.3,26.3,12.1z"
-                                      fill="#2A348C" />
+                                
                                 <!-- 未填滿處白色底星 -->
                                 <path d="M26.6,9.2l5.7,7.3l8.7,3.1c2.2,0.8,3,3.4,1.7,5.3l-5.2,7.6l-0.3,9.2c-0.1,2.3-2.3,3.9-4.5,3.3l-8.9-2.6l-8.9,2.6c-2.2,0.6-4.4-1-4.5-3.3l-0.3-9.2L4.9,25c-1.3-1.9-0.4-4.5,1.7-5.3l8.7-3.1L21,9.2C22.4,7.4,25.1,7.4,26.6,9.2z"
                                       fill="#FFFFFF" />
@@ -1646,7 +1650,7 @@
                                 </g>
                                 <!-- 最上層深藍邊框與文字（不被填色壓線） -->
                                 <path d="M26.6,9.2l5.7,7.3l8.7,3.1c2.2,0.8,3,3.4,1.7,5.3l-5.2,7.6l-0.3,9.2c-0.1,2.3-2.3,3.9-4.5,3.3l-8.9-2.6l-8.9,2.6c-2.2,0.6-4.4-1-4.5-3.3l-0.3-9.2L4.9,25c-1.3-1.9-0.4-4.5,1.7-5.3l8.7-3.1L21,9.2C22.4,7.4,25.1,7.4,26.6,9.2z"
-                                      fill="none" stroke="#2A348C" stroke-width="2" stroke-miterlimit="10" />
+                                      fill="none" stroke="#2A348C" stroke-width="1.8" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-miterlimit="10" />
                                 <text x="23.8" y="22.8" text-anchor="middle" dominant-baseline="central" fill="#2A348C" font-size="7.5" font-weight="900">
                                     <tspan>整</tspan><tspan dx="0.8">潔</tspan>
                                 </text>
@@ -1660,15 +1664,14 @@
                         <!-- 2. 環境明亮 -->
                         <div class="flex flex-col items-center">
                             <svg viewBox="2.8 6.5 42 42.5" class="w-[58px] h-[58px] sm:w-[69px] sm:h-[69px] overflow-visible">
-                                <path d="M26.3,12.1l5.7,7.3l8.7,3.1c2.2,0.8,3,3.4,1.7,5.3l-5.2,7.6l-0.3,9.2c-0.1,2.3-2.3,3.9-4.5,3.3l-8.9-2.6L14.7,48c-2.2,0.6-4.4-1-4.5-3.3l-0.3-9.2l-5.2-7.6c-1.3-1.9-0.4-4.5,1.7-5.3l8.7-3.1l5.7-7.3C22.2,10.3,24.9,10.3,26.3,12.1z"
-                                      fill="#2A348C" />
+                                
                                 <path d="M26.6,9.2l5.7,7.3l8.7,3.1c2.2,0.8,3,3.4,1.7,5.3l-5.2,7.6l-0.3,9.2c-0.1,2.3-2.3,3.9-4.5,3.3l-8.9-2.6l-8.9,2.6c-2.2,0.6-4.4-1-4.5-3.3l-0.3-9.2L4.9,25c-1.3-1.9-0.4-4.5,1.7-5.3l8.7-3.1L21,9.2C22.4,7.4,25.1,7.4,26.6,9.2z"
                                       fill="#FFFFFF" />
                                 <g clip-path="url(#mbStarInteriorClip)">
                                     <rect id="mbStarFill_light" x="2" y="44.2" width="45" height="0" fill="#F3EF84" />
                                 </g>
                                 <path d="M26.6,9.2l5.7,7.3l8.7,3.1c2.2,0.8,3,3.4,1.7,5.3l-5.2,7.6l-0.3,9.2c-0.1,2.3-2.3,3.9-4.5,3.3l-8.9-2.6l-8.9,2.6c-2.2,0.6-4.4-1-4.5-3.3l-0.3-9.2L4.9,25c-1.3-1.9-0.4-4.5,1.7-5.3l8.7-3.1L21,9.2C22.4,7.4,25.1,7.4,26.6,9.2z"
-                                      fill="none" stroke="#2A348C" stroke-width="2" stroke-miterlimit="10" />
+                                      fill="none" stroke="#2A348C" stroke-width="1.8" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-miterlimit="10" />
                                 <text x="23.8" y="22.8" text-anchor="middle" dominant-baseline="central" fill="#2A348C" font-size="7.5" font-weight="900">
                                     <tspan>環</tspan><tspan dx="0.8">境</tspan>
                                 </text>
@@ -1682,15 +1685,14 @@
                         <!-- 3. 設備完善 -->
                         <div class="flex flex-col items-center">
                             <svg viewBox="2.8 6.5 42 42.5" class="w-[58px] h-[58px] sm:w-[69px] sm:h-[69px] overflow-visible">
-                                <path d="M26.3,12.1l5.7,7.3l8.7,3.1c2.2,0.8,3,3.4,1.7,5.3l-5.2,7.6l-0.3,9.2c-0.1,2.3-2.3,3.9-4.5,3.3l-8.9-2.6L14.7,48c-2.2,0.6-4.4-1-4.5-3.3l-0.3-9.2l-5.2-7.6c-1.3-1.9-0.4-4.5,1.7-5.3l8.7-3.1l5.7-7.3C22.2,10.3,24.9,10.3,26.3,12.1z"
-                                      fill="#2A348C" />
+                                
                                 <path d="M26.6,9.2l5.7,7.3l8.7,3.1c2.2,0.8,3,3.4,1.7,5.3l-5.2,7.6l-0.3,9.2c-0.1,2.3-2.3,3.9-4.5,3.3l-8.9-2.6l-8.9,2.6c-2.2,0.6-4.4-1-4.5-3.3l-0.3-9.2L4.9,25c-1.3-1.9-0.4-4.5,1.7-5.3l8.7-3.1L21,9.2C22.4,7.4,25.1,7.4,26.6,9.2z"
                                       fill="#FFFFFF" />
                                 <g clip-path="url(#mbStarInteriorClip)">
                                     <rect id="mbStarFill_equip" x="2" y="44.2" width="45" height="0" fill="#F3EF84" />
                                 </g>
                                 <path d="M26.6,9.2l5.7,7.3l8.7,3.1c2.2,0.8,3,3.4,1.7,5.3l-5.2,7.6l-0.3,9.2c-0.1,2.3-2.3,3.9-4.5,3.3l-8.9-2.6l-8.9,2.6c-2.2,0.6-4.4-1-4.5-3.3l-0.3-9.2L4.9,25c-1.3-1.9-0.4-4.5,1.7-5.3l8.7-3.1L21,9.2C22.4,7.4,25.1,7.4,26.6,9.2z"
-                                      fill="none" stroke="#2A348C" stroke-width="2" stroke-miterlimit="10" />
+                                      fill="none" stroke="#2A348C" stroke-width="1.8" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-miterlimit="10" />
                                 <text x="23.8" y="22.8" text-anchor="middle" dominant-baseline="central" fill="#2A348C" font-size="7.5" font-weight="900">
                                     <tspan>設</tspan><tspan dx="0.8">備</tspan>
                                 </text>
@@ -1704,15 +1706,14 @@
                         <!-- 4. 空間寬敞 -->
                         <div class="flex flex-col items-center">
                             <svg viewBox="2.8 6.5 42 42.5" class="w-[58px] h-[58px] sm:w-[69px] sm:h-[69px] overflow-visible">
-                                <path d="M26.3,12.1l5.7,7.3l8.7,3.1c2.2,0.8,3,3.4,1.7,5.3l-5.2,7.6l-0.3,9.2c-0.1,2.3-2.3,3.9-4.5,3.3l-8.9-2.6L14.7,48c-2.2,0.6-4.4-1-4.5-3.3l-0.3-9.2l-5.2-7.6c-1.3-1.9-0.4-4.5,1.7-5.3l8.7-3.1l5.7-7.3C22.2,10.3,24.9,10.3,26.3,12.1z"
-                                      fill="#2A348C" />
+                                
                                 <path d="M26.6,9.2l5.7,7.3l8.7,3.1c2.2,0.8,3,3.4,1.7,5.3l-5.2,7.6l-0.3,9.2c-0.1,2.3-2.3,3.9-4.5,3.3l-8.9-2.6l-8.9,2.6c-2.2,0.6-4.4-1-4.5-3.3l-0.3-9.2L4.9,25c-1.3-1.9-0.4-4.5,1.7-5.3l8.7-3.1L21,9.2C22.4,7.4,25.1,7.4,26.6,9.2z"
                                       fill="#FFFFFF" />
                                 <g clip-path="url(#mbStarInteriorClip)">
                                     <rect id="mbStarFill_space" x="2" y="44.2" width="45" height="0" fill="#F3EF84" />
                                 </g>
                                 <path d="M26.6,9.2l5.7,7.3l8.7,3.1c2.2,0.8,3,3.4,1.7,5.3l-5.2,7.6l-0.3,9.2c-0.1,2.3-2.3,3.9-4.5,3.3l-8.9-2.6l-8.9,2.6c-2.2,0.6-4.4-1-4.5-3.3l-0.3-9.2L4.9,25c-1.3-1.9-0.4-4.5,1.7-5.3l8.7-3.1L21,9.2C22.4,7.4,25.1,7.4,26.6,9.2z"
-                                      fill="none" stroke="#2A348C" stroke-width="2" stroke-miterlimit="10" />
+                                      fill="none" stroke="#2A348C" stroke-width="1.8" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-miterlimit="10" />
                                 <text x="23.8" y="22.8" text-anchor="middle" dominant-baseline="central" fill="#2A348C" font-size="7.5" font-weight="900">
                                     <tspan>空</tspan><tspan dx="0.8">間</tspan>
                                 </text>
@@ -1816,11 +1817,11 @@
                 <div class="flex items-start justify-start gap-2">
                     <div id="mkTopLeftBtnsBox" class="relative flex flex-row md:flex-col items-center md:items-start gap-2 sm:gap-2.5 shrink-0 pointer-events-auto z-20">
                         <button id="openChangeToiletFromMonsterBtn" type="button"
-                                class="w-[116px] sm:w-[150px] h-[34px] sm:h-[38px] rounded-full bg-white hover:bg-[#E8FAFF] border-[2px] border-[#80E4FF] text-[#2A348C] text-xs sm:text-[15px] font-extrabold tracking-[0.16em] flex items-center justify-center transition-transform active:scale-95">
+                                class="w-[116px] sm:w-[150px] h-[34px] sm:h-[38px] rounded-full bg-white hover:bg-[#E8FAFF] border-[1.8px] border-[#80E4FF] text-[#2A348C] text-xs sm:text-[15px] font-extrabold tracking-[0.16em] flex items-center justify-center transition-transform active:scale-95">
                             變更公廁
                         </button>
                         <button id="backFromMonsterBoardBtn" type="button"
-                                class="w-[116px] sm:w-[150px] h-[34px] sm:h-[38px] rounded-full bg-white hover:bg-[#E8FAFF] border-[2px] border-[#80E4FF] text-[#2A348C] text-xs sm:text-[15px] font-extrabold tracking-[0.24em] flex items-center justify-center transition-transform active:scale-95">
+                                class="w-[116px] sm:w-[150px] h-[34px] sm:h-[38px] rounded-full bg-white hover:bg-[#E8FAFF] border-[1.8px] border-[#80E4FF] text-[#2A348C] text-xs sm:text-[15px] font-extrabold tracking-[0.24em] flex items-center justify-center transition-transform active:scale-95">
                             返回
                         </button>
                     </div>
@@ -1842,12 +1843,12 @@
                                             <path d="M26.6,9.2l5.7,7.3l8.7,3.1c2.2,0.8,3,3.4,1.7,5.3l-5.2,7.6l-0.3,9.2c-0.1,2.3-2.3,3.9-4.5,3.3l-8.9-2.6l-8.9,2.6c-2.2,0.6-4.4-1-4.5-3.3l-0.3-9.2L4.9,25c-1.3-1.9-0.4-4.5,1.7-5.3l8.7-3.1L21,9.2C22.4,7.4,25.1,7.4,26.6,9.2z" />
                                         </clipPath>
                                     </defs>
-                                    <path d="M26.3,12.1l5.7,7.3l8.7,3.1c2.2,0.8,3,3.4,1.7,5.3l-5.2,7.6l-0.3,9.2c-0.1,2.3-2.3,3.9-4.5,3.3l-8.9-2.6L14.7,48c-2.2,0.6-4.4-1-4.5-3.3l-0.3-9.2l-5.2-7.6c-1.3-1.9-0.4-4.5,1.7-5.3l8.7-3.1l5.7-7.3C22.2,10.3,24.9,10.3,26.3,12.1z" fill="#2A348C" />
+                                    
                                     <path d="M26.6,9.2l5.7,7.3l8.7,3.1c2.2,0.8,3,3.4,1.7,5.3l-5.2,7.6l-0.3,9.2c-0.1,2.3-2.3,3.9-4.5,3.3l-8.9-2.6l-8.9,2.6c-2.2,0.6-4.4-1-4.5-3.3l-0.3-9.2L4.9,25c-1.3-1.9-0.4-4.5,1.7-5.3l8.7-3.1L21,9.2C22.4,7.4,25.1,7.4,26.6,9.2z" fill="#FFFFFF" />
                                     <g clip-path="url(#mkStarInteriorClip)">
                                         <rect id="mkStarFill_clean" x="2" y="44.2" width="45" height="0" fill="#F3EF84" />
                                     </g>
-                                    <path d="M26.6,9.2l5.7,7.3l8.7,3.1c2.2,0.8,3,3.4,1.7,5.3l-5.2,7.6l-0.3,9.2c-0.1,2.3-2.3,3.9-4.5,3.3l-8.9-2.6l-8.9,2.6c-2.2,0.6-4.4-1-4.5-3.3l-0.3-9.2L4.9,25c-1.3-1.9-0.4-4.5,1.7-5.3l8.7-3.1L21,9.2C22.4,7.4,25.1,7.4,26.6,9.2z" fill="none" stroke="#2A348C" stroke-width="2" stroke-miterlimit="10" />
+                                    <path d="M26.6,9.2l5.7,7.3l8.7,3.1c2.2,0.8,3,3.4,1.7,5.3l-5.2,7.6l-0.3,9.2c-0.1,2.3-2.3,3.9-4.5,3.3l-8.9-2.6l-8.9,2.6c-2.2,0.6-4.4-1-4.5-3.3l-0.3-9.2L4.9,25c-1.3-1.9-0.4-4.5,1.7-5.3l8.7-3.1L21,9.2C22.4,7.4,25.1,7.4,26.6,9.2z" fill="none" stroke="#2A348C" stroke-width="1.8" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-miterlimit="10" />
                                     <text x="23.8" y="22.8" text-anchor="middle" dominant-baseline="central" fill="#2A348C" font-size="7.5" font-weight="900"><tspan>整</tspan><tspan dx="0.8">潔</tspan></text>
                                     <text x="23.8" y="31.8" text-anchor="middle" dominant-baseline="central" fill="#2A348C" font-size="7.5" font-weight="900"><tspan>衛</tspan><tspan dx="0.8">生</tspan></text>
                                 </svg>
@@ -1857,12 +1858,12 @@
                             <!-- 2. 環境明亮 -->
                             <div class="flex flex-col items-center">
                                 <svg viewBox="2.8 6.5 42 42.5" class="w-[58px] h-[58px] sm:w-[69px] sm:h-[69px] overflow-visible">
-                                    <path d="M26.3,12.1l5.7,7.3l8.7,3.1c2.2,0.8,3,3.4,1.7,5.3l-5.2,7.6l-0.3,9.2c-0.1,2.3-2.3,3.9-4.5,3.3l-8.9-2.6L14.7,48c-2.2,0.6-4.4-1-4.5-3.3l-0.3-9.2l-5.2-7.6c-1.3-1.9-0.4-4.5,1.7-5.3l8.7-3.1l5.7-7.3C22.2,10.3,24.9,10.3,26.3,12.1z" fill="#2A348C" />
+                                    
                                     <path d="M26.6,9.2l5.7,7.3l8.7,3.1c2.2,0.8,3,3.4,1.7,5.3l-5.2,7.6l-0.3,9.2c-0.1,2.3-2.3,3.9-4.5,3.3l-8.9-2.6l-8.9,2.6c-2.2,0.6-4.4-1-4.5-3.3l-0.3-9.2L4.9,25c-1.3-1.9-0.4-4.5,1.7-5.3l8.7-3.1L21,9.2C22.4,7.4,25.1,7.4,26.6,9.2z" fill="#FFFFFF" />
                                     <g clip-path="url(#mkStarInteriorClip)">
                                         <rect id="mkStarFill_light" x="2" y="44.2" width="45" height="0" fill="#F3EF84" />
                                     </g>
-                                    <path d="M26.6,9.2l5.7,7.3l8.7,3.1c2.2,0.8,3,3.4,1.7,5.3l-5.2,7.6l-0.3,9.2c-0.1,2.3-2.3,3.9-4.5,3.3l-8.9-2.6l-8.9,2.6c-2.2,0.6-4.4-1-4.5-3.3l-0.3-9.2L4.9,25c-1.3-1.9-0.4-4.5,1.7-5.3l8.7-3.1L21,9.2C22.4,7.4,25.1,7.4,26.6,9.2z" fill="none" stroke="#2A348C" stroke-width="2" stroke-miterlimit="10" />
+                                    <path d="M26.6,9.2l5.7,7.3l8.7,3.1c2.2,0.8,3,3.4,1.7,5.3l-5.2,7.6l-0.3,9.2c-0.1,2.3-2.3,3.9-4.5,3.3l-8.9-2.6l-8.9,2.6c-2.2,0.6-4.4-1-4.5-3.3l-0.3-9.2L4.9,25c-1.3-1.9-0.4-4.5,1.7-5.3l8.7-3.1L21,9.2C22.4,7.4,25.1,7.4,26.6,9.2z" fill="none" stroke="#2A348C" stroke-width="1.8" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-miterlimit="10" />
                                     <text x="23.8" y="22.8" text-anchor="middle" dominant-baseline="central" fill="#2A348C" font-size="7.5" font-weight="900"><tspan>環</tspan><tspan dx="0.8">境</tspan></text>
                                     <text x="23.8" y="31.8" text-anchor="middle" dominant-baseline="central" fill="#2A348C" font-size="7.5" font-weight="900"><tspan>明</tspan><tspan dx="0.8">亮</tspan></text>
                                 </svg>
@@ -1872,12 +1873,12 @@
                             <!-- 3. 設備完善 -->
                             <div class="flex flex-col items-center">
                                 <svg viewBox="2.8 6.5 42 42.5" class="w-[58px] h-[58px] sm:w-[69px] sm:h-[69px] overflow-visible">
-                                    <path d="M26.3,12.1l5.7,7.3l8.7,3.1c2.2,0.8,3,3.4,1.7,5.3l-5.2,7.6l-0.3,9.2c-0.1,2.3-2.3,3.9-4.5,3.3l-8.9-2.6L14.7,48c-2.2,0.6-4.4-1-4.5-3.3l-0.3-9.2l-5.2-7.6c-1.3-1.9-0.4-4.5,1.7-5.3l8.7-3.1l5.7-7.3C22.2,10.3,24.9,10.3,26.3,12.1z" fill="#2A348C" />
+                                    
                                     <path d="M26.6,9.2l5.7,7.3l8.7,3.1c2.2,0.8,3,3.4,1.7,5.3l-5.2,7.6l-0.3,9.2c-0.1,2.3-2.3,3.9-4.5,3.3l-8.9-2.6l-8.9,2.6c-2.2,0.6-4.4-1-4.5-3.3l-0.3-9.2L4.9,25c-1.3-1.9-0.4-4.5,1.7-5.3l8.7-3.1L21,9.2C22.4,7.4,25.1,7.4,26.6,9.2z" fill="#FFFFFF" />
                                     <g clip-path="url(#mkStarInteriorClip)">
                                         <rect id="mkStarFill_equip" x="2" y="44.2" width="45" height="0" fill="#F3EF84" />
                                     </g>
-                                    <path d="M26.6,9.2l5.7,7.3l8.7,3.1c2.2,0.8,3,3.4,1.7,5.3l-5.2,7.6l-0.3,9.2c-0.1,2.3-2.3,3.9-4.5,3.3l-8.9-2.6l-8.9,2.6c-2.2,0.6-4.4-1-4.5-3.3l-0.3-9.2L4.9,25c-1.3-1.9-0.4-4.5,1.7-5.3l8.7-3.1L21,9.2C22.4,7.4,25.1,7.4,26.6,9.2z" fill="none" stroke="#2A348C" stroke-width="2" stroke-miterlimit="10" />
+                                    <path d="M26.6,9.2l5.7,7.3l8.7,3.1c2.2,0.8,3,3.4,1.7,5.3l-5.2,7.6l-0.3,9.2c-0.1,2.3-2.3,3.9-4.5,3.3l-8.9-2.6l-8.9,2.6c-2.2,0.6-4.4-1-4.5-3.3l-0.3-9.2L4.9,25c-1.3-1.9-0.4-4.5,1.7-5.3l8.7-3.1L21,9.2C22.4,7.4,25.1,7.4,26.6,9.2z" fill="none" stroke="#2A348C" stroke-width="1.8" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-miterlimit="10" />
                                     <text x="23.8" y="22.8" text-anchor="middle" dominant-baseline="central" fill="#2A348C" font-size="7.5" font-weight="900"><tspan>設</tspan><tspan dx="0.8">備</tspan></text>
                                     <text x="23.8" y="31.8" text-anchor="middle" dominant-baseline="central" fill="#2A348C" font-size="7.5" font-weight="900"><tspan>完</tspan><tspan dx="0.8">善</tspan></text>
                                 </svg>
@@ -1887,12 +1888,12 @@
                             <!-- 4. 空間寬敞 -->
                             <div class="flex flex-col items-center">
                                 <svg viewBox="2.8 6.5 42 42.5" class="w-[58px] h-[58px] sm:w-[69px] sm:h-[69px] overflow-visible">
-                                    <path d="M26.3,12.1l5.7,7.3l8.7,3.1c2.2,0.8,3,3.4,1.7,5.3l-5.2,7.6l-0.3,9.2c-0.1,2.3-2.3,3.9-4.5,3.3l-8.9-2.6L14.7,48c-2.2,0.6-4.4-1-4.5-3.3l-0.3-9.2l-5.2-7.6c-1.3-1.9-0.4-4.5,1.7-5.3l8.7-3.1l5.7-7.3C22.2,10.3,24.9,10.3,26.3,12.1z" fill="#2A348C" />
+                                    
                                     <path d="M26.6,9.2l5.7,7.3l8.7,3.1c2.2,0.8,3,3.4,1.7,5.3l-5.2,7.6l-0.3,9.2c-0.1,2.3-2.3,3.9-4.5,3.3l-8.9-2.6l-8.9,2.6c-2.2,0.6-4.4-1-4.5-3.3l-0.3-9.2L4.9,25c-1.3-1.9-0.4-4.5,1.7-5.3l8.7-3.1L21,9.2C22.4,7.4,25.1,7.4,26.6,9.2z" fill="#FFFFFF" />
                                     <g clip-path="url(#mkStarInteriorClip)">
                                         <rect id="mkStarFill_space" x="2" y="44.2" width="45" height="0" fill="#F3EF84" />
                                     </g>
-                                    <path d="M26.6,9.2l5.7,7.3l8.7,3.1c2.2,0.8,3,3.4,1.7,5.3l-5.2,7.6l-0.3,9.2c-0.1,2.3-2.3,3.9-4.5,3.3l-8.9-2.6l-8.9,2.6c-2.2,0.6-4.4-1-4.5-3.3l-0.3-9.2L4.9,25c-1.3-1.9-0.4-4.5,1.7-5.3l8.7-3.1L21,9.2C22.4,7.4,25.1,7.4,26.6,9.2z" fill="none" stroke="#2A348C" stroke-width="2" stroke-miterlimit="10" />
+                                    <path d="M26.6,9.2l5.7,7.3l8.7,3.1c2.2,0.8,3,3.4,1.7,5.3l-5.2,7.6l-0.3,9.2c-0.1,2.3-2.3,3.9-4.5,3.3l-8.9-2.6l-8.9,2.6c-2.2,0.6-4.4-1-4.5-3.3l-0.3-9.2L4.9,25c-1.3-1.9-0.4-4.5,1.7-5.3l8.7-3.1L21,9.2C22.4,7.4,25.1,7.4,26.6,9.2z" fill="none" stroke="#2A348C" stroke-width="1.8" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-miterlimit="10" />
                                     <text x="23.8" y="22.8" text-anchor="middle" dominant-baseline="central" fill="#2A348C" font-size="7.5" font-weight="900"><tspan>空</tspan><tspan dx="0.8">間</tspan></text>
                                     <text x="23.8" y="31.8" text-anchor="middle" dominant-baseline="central" fill="#2A348C" font-size="7.5" font-weight="900"><tspan>寬</tspan><tspan dx="0.8">敞</tspan></text>
                                 </svg>
@@ -1911,7 +1912,7 @@
     <!-- 變更公廁 Popup 彈窗（左欄自行輸入文字 ＋ 右欄開啟整條下拉式公廁選單） -->
     <!-- =================================================================== -->
     <div id="changeToiletPopupModal" class="hidden fixed inset-0 z-[80] bg-black/55 backdrop-blur-[2px] flex items-center justify-center p-4">
-        <div class="relative w-full max-w-[780px] bg-[#FFF9EC] border-[2.5px] border-[#2A348C] rounded-[40px] sm:rounded-[56px] px-5 sm:px-16 py-10 sm:py-14">
+        <div class="relative w-full max-w-[780px] bg-[#FFF9EC] border-[1.8px] border-[#2A348C] rounded-[40px] sm:rounded-[56px] px-5 sm:px-16 py-10 sm:py-14">
 
             <!-- 右上角深藍圓形關閉按鈕 -->
             <button id="closeChangeToiletModalBtn" type="button" aria-label="關閉變更公廁視窗"
@@ -1942,7 +1943,7 @@
 
                     <!-- 整條下拉式選單（寬度 100% 貼齊左輸入欄至右箭頭欄） -->
                     <div id="boardToiletDropdownPanel"
-                         class="hidden absolute left-0 right-0 top-[calc(100%+4px)] z-40 bg-[#FFF9EC] border-[2px] border-[#2A348C] shadow-[0_10px_24px_rgba(39,52,145,0.22)] max-h-[240px] overflow-y-auto board-dropdown-scroll">
+                         class="hidden absolute left-0 right-0 top-[calc(100%+4px)] z-40 bg-[#FFF9EC] border-[1.8px] border-[#2A348C] shadow-[0_10px_24px_rgba(39,52,145,0.22)] max-h-[240px] overflow-y-auto board-dropdown-scroll">
                         <!-- 由 JS 動態產生篩選或相關名稱的公廁清單 -->
                     </div>
                 </div>
@@ -2323,7 +2324,7 @@
             const isMobileBoardLayout = () => window.innerWidth < 768;
             const MOBILE_MID_SCALE = 724.0 / 349.0; // 2.0745（讓下方大廁間左右切齊上方兩扇門）
             const MOBILE_MID_TX = 117.7 - 564.2 * MOBILE_MID_SCALE; // -1052.73
-            const MOBILE_MID_TY = 1795.0 - 741.1 * MOBILE_MID_SCALE; // 257.59
+            const MOBILE_MID_TY = 1865.0 - 741.1 * MOBILE_MID_SCALE; // 327.59（上方保留足夠空間放置公廁名稱）
             let hasConsoleFlipStarted = false;
 
             // 原生 SVG 接住微彈跳（不觸發 CSS 圖層重建閃爍）
@@ -2862,7 +2863,7 @@
             function renderMiddleDoorProgress(c) {
                 currentMiddleDoorProgress = c;
                 const mobile = isMobileBoardLayout();
-                const yTop = mobile ? 201.2 : 101.3;
+                const yTop = mobile ? 228.0 : 101.3;
                 const yBot = 741.1;
 
                 if (c <= 0.001) {
@@ -2960,20 +2961,20 @@
                 const midFrontHinges = document.querySelectorAll('#middleDoorFrontHinges > path');
 
                 const DESKTOP_STALL_WALL_D = 'M901.1,741.1H612c-6.7,0-12.2-5.5-12.2-12.2V119.1c0-6.7,5.5-12.2,12.2-12.2h289c6.7,0,12.2,5.5,12.2,12.2v609.8C913.2,735.6,907.8,741.1,901.1,741.1z';
-                const MOBILE_STALL_WALL_D  = 'M901.1,741.1H612c-6.7,0-12.2-5.5-12.2-12.2V213.4c0-6.7,5.5-12.2,12.2-12.2h289c6.7,0,12.2,5.5,12.2,12.2v515.5C913.2,735.6,907.8,741.1,901.1,741.1z';
+                const MOBILE_STALL_WALL_D  = 'M901.1,741.1H612c-6.7,0-12.2-5.5-12.2-12.2V240.2c0-6.7,5.5-12.2,12.2-12.2h289c6.7,0,12.2,5.5,12.2,12.2v488.7C913.2,735.6,907.8,741.1,901.1,741.1z';
 
                 if (mobile) {
                     const midTransform = `translate(${MOBILE_MID_TX.toFixed(2)}, ${MOBILE_MID_TY.toFixed(2)}) scale(${MOBILE_MID_SCALE.toFixed(5)})`;
                     middleOpenStallWrap?.setAttribute('transform', midTransform);
                     middleOpenDoorLeaf?.setAttribute('transform', midTransform);
-                    middleDoorwayClipRect?.setAttribute('y', '201.2');
-                    middleDoorwayClipRect?.setAttribute('height', '539.9');
+                    middleDoorwayClipRect?.setAttribute('y', '228.0');
+                    middleDoorwayClipRect?.setAttribute('height', '513.1');
                     middleDoorwayClipRect?.setAttribute('rx', '12.2');
                     middleStallWallPath?.setAttribute('d', MOBILE_STALL_WALL_D);
                     middleStallFloorClipPath?.setAttribute('d', MOBILE_STALL_WALL_D);
-                    midBackHinges[0]?.setAttribute('transform', 'translate(0, 46)');
+                    midBackHinges[0]?.setAttribute('transform', 'translate(0, 68)');
                     midBackHinges[1]?.setAttribute('transform', 'translate(0, 28)');
-                    midFrontHinges[0]?.setAttribute('transform', 'translate(0, 46)');
+                    midFrontHinges[0]?.setAttribute('transform', 'translate(0, 68)');
                     midFrontHinges[1]?.setAttribute('transform', 'translate(0, 28)');
                 } else {
                     middleOpenStallWrap?.removeAttribute('transform');
@@ -3047,6 +3048,41 @@
                     rightInterior?.setAttribute('d', buildPerspectiveDoorPath(963.7, 330, 101.3, doorBotY, 101.3, doorBotY));
                     rightHitRect?.setAttribute('height', doorH);
                     rightDoorAnimator.refresh();
+                }
+
+                // 2B. 手機版將兩扇門的標題放大 1 倍、說明小字移至門外正下方，並顯示中央「公廁名稱」
+                const leftDoorTitleEl = document.getElementById('leftDoorTitleText');
+                const rightDoorTitleEl = document.getElementById('rightDoorTitleText');
+                const leftDoorSubEl = document.getElementById('leftDoorSubtitleText');
+                const rightDoorSubEl = document.getElementById('rightDoorSubtitleText');
+                const mobileCenterTitleG = document.getElementById('mobileCenterToiletTitleGroup');
+
+                [
+                    { el: leftDoorTitleEl, mobileDx: '4', desktopDx: '4.4' },
+                    { el: rightDoorTitleEl, mobileDx: '3.5', desktopDx: '4.4' }
+                ].forEach(({ el, mobileDx, desktopDx }) => {
+                    if (!el) return;
+                    el.setAttribute('font-size', mobile ? '35.1' : '26.4');
+                    el.setAttribute('y', '352');
+                    el.querySelectorAll('tspan[dx]').forEach((ts) => {
+                        ts.setAttribute('dx', mobile ? mobileDx : desktopDx);
+                    });
+                });
+
+                [leftDoorSubEl, rightDoorSubEl].forEach((subEl) => {
+                    if (!subEl) return;
+                    if (mobile) {
+                        subEl.setAttribute('y', '488');
+                        subEl.setAttribute('font-size', '27.5');
+                        subEl.setAttribute('letter-spacing', '2.8');
+                    } else {
+                        subEl.setAttribute('y', '383');
+                        subEl.setAttribute('font-size', '15.6');
+                        subEl.setAttribute('letter-spacing', '2');
+                    }
+                });
+                if (mobileCenterTitleG) {
+                    mobileCenterTitleG.classList.toggle('hidden', !mobile);
                 }
 
                 // 3. 起始畫面大掌機登場位置與小鳥接機雙手對齊（翻轉開始前同步更新）
@@ -3381,7 +3417,7 @@
                             <path id="guitarBirdSmileMouth" fill="none" stroke="#2A348C" stroke-linecap="round" stroke-miterlimit="10"
                                   d="M166.4,149.5c0,3.2-5.4,5.9-12,5.9c-6.6,0-12-2.6-12-5.9"/>
                             <ellipse id="guitarBirdSurprisedMouth" cx="154.6" cy="153.6" rx="4.7" ry="6.3"
-                                     fill="#F26559" stroke="#2A348C" stroke-width="1.3"/>
+                                   fill="#F26559" stroke="#2A348C" stroke-width="1"/>
 
                             <!-- 頭頂捲毛與圓框眼鏡 -->
                             <path fill="none" stroke="#2A348C" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10"
@@ -3493,16 +3529,16 @@
 
                                             <!-- 不耐煩半瞇死魚眼瞼遮罩（位於眼鏡框下層，遮住上半眼白與瞳孔） -->
                                             <g id="sleepBirdAnnoyedLids">
-                                                <path d="M 114,120.2 L 154.6,123.2 L 195.2,120.2 L 195.2,90 L 114,90 Z" fill="#FF99D3" />
-                                                <path d="M 116.5,120.2 L 154.6,123.2 L 192.7,120.2" fill="none" stroke="#2A348C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-                                            </g>
+                                              <path d="M 114,120.2 L 154.6,123.2 L 195.2,120.2 L 195.2,90 L 114,90 Z" fill="#FF99D3" />
+                                              <path d="M 116.5,120.2 L 154.6,123.2 L 192.7,120.2" fill="none" stroke="#2A348C" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+                                          </g>
 
-                                            <!-- 黃色鳥喙：平靜嘴線 vs 不耐煩下垂撇嘴 -->
-                                            <circle fill="#F3EF84" cx="154.6" cy="152.5" r="9.8"/>
-                                            <path id="sleepBirdCalmMouth" fill="none" stroke="#2A348C" stroke-linecap="round" stroke-miterlimit="10"
-                                                  d="M166.4,151.6c0,1.6-5.4,2.8-12,2.8c-6.6,0-12-1.2-12-2.8"/>
-                                            <path id="sleepBirdAnnoyedMouth" fill="none" stroke="#2A348C" stroke-width="1.3" stroke-linecap="round"
-                                                  d="M 143.5,154.8 Q 154.6,149.2 165.7,154.8"/>
+                                          <!-- 黃色鳥喙：平靜嘴線 vs 不耐煩下垂撇嘴 -->
+                                          <circle fill="#F3EF84" cx="154.6" cy="152.5" r="9.8"/>
+                                          <path id="sleepBirdCalmMouth" fill="none" stroke="#2A348C" stroke-linecap="round" stroke-miterlimit="10"
+                                                d="M166.4,151.6c0,1.6-5.4,2.8-12,2.8c-6.6,0-12-1.2-12-2.8"/>
+                                          <path id="sleepBirdAnnoyedMouth" fill="none" stroke="#2A348C" stroke-width="1" stroke-linecap="round"
+                                                d="M 143.5,154.8 Q 154.6,149.2 165.7,154.8"/>
 
                                             <!-- 圓框眼鏡與鏡腳 -->
                                             <ellipse fill="none" stroke="#2A348C" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" cx="125.2" cy="114.3" rx="29.4" ry="30.8"/>
@@ -4077,31 +4113,33 @@
             }
 
             async function ensureBoardToiletsDataset() {
-                let records = await loadToiletsFromMapIDB();
-                if (!Array.isArray(records) || records.length === 0) {
-                    if (!isPreviewSandbox) {
-                        const candidates = ['./全國公廁建檔資料.csv', '全國公廁建檔資料.csv', encodeURI('./全國公廁建檔資料.csv'), './toilets.csv'];
-                        for (const url of candidates) {
-                            try {
-                                const res = await fetch(url);
-                                if (!res.ok) continue;
-                                const buf = await res.arrayBuffer();
-                                let decoded = '';
-                                try { decoded = new TextDecoder('utf-8', { fatal: true }).decode(buf); }
-                                catch (e) { decoded = new TextDecoder('big5').decode(buf); }
-                                const parsed = parseBoardCsvText(decoded);
-                                if (parsed.length > 0) {
-                                    records = parsed;
-                                    break;
-                                }
-                            } catch (e) {}
-                        }
-                    }
-                }
-                if (!Array.isArray(records) || records.length === 0) {
-                    records = BOARD_SANDBOX_TOILETS.map(item => ({ ...item }));
-                }
-
+              let records = null;
+              if (!isPreviewSandbox) {
+                  const candidates = Array.from(new Set([
+                      encodeURI('./全國公廁建檔資料.csv'),
+                      './全國公廁建檔資料.csv',
+                      '全國公廁建檔資料.csv',
+                      './toilets.csv'
+                  ]));
+                  for (const url of candidates) {
+                      try {
+                          const res = await fetch(url, { cache: 'no-cache' });
+                          if (!res.ok) continue;
+                          const buf = await res.arrayBuffer();
+                          let decoded = '';
+                          try { decoded = new TextDecoder('utf-8', { fatal: true }).decode(buf); }
+                          catch (e) { decoded = new TextDecoder('big5').decode(buf); }
+                          const parsed = parseBoardCsvText(decoded);
+                          if (parsed.length > 0) {
+                              records = parsed;
+                              break;
+                          }
+                      } catch (e) {}
+                  }
+              }
+              if (!Array.isArray(records) || records.length === 0) {
+                  records = await loadToiletsFromMapIDB();
+              }
                 mbState.countyToTowns.clear();
                 records.forEach((t, i) => {
                     if (!t.idx) t.idx = i + 1;
@@ -4242,12 +4280,15 @@
                     if (chosenDefault) {
                         const prevKey = mbState.selectedToilet?.key;
                         mbState.selectedToilet = chosenDefault;
+                        syncBoardMainToiletTitle();
                         if (mbState.isOpen && prevKey !== chosenDefault.key) {
                             renderCurrentToiletHeaderAndStars();
                             resetAndPlayChatCommentsForSelectedToilet();
                         }
                     }
                 }
+
+                syncBoardMainToiletTitle();
 
                 if (mbState.dropdownOpen) {
                     renderBoardToiletDropdownItems();
@@ -4595,7 +4636,7 @@
                          class="board-chat-capsule relative min-h-[54px] sm:min-h-[64px] w-[240px] sm:w-[410px] lg:w-[468px] px-6 sm:px-9 py-3 sm:py-3.5 flex items-center justify-center text-center shrink-0">
                         <svg class="absolute inset-0 w-full h-full overflow-visible pointer-events-none" aria-hidden="true">
                             <path class="board-bubble-unified-path"
-                                  fill="#FFFFFF" stroke="#2A348C" stroke-width="2"
+                                  fill="#FFFFFF" stroke="#2A348C" stroke-width="1.8"
                                   stroke-linejoin="round" stroke-linecap="round" />
                         </svg>
                         <span class="relative z-10 text-[#2A348C] text-[13.5px] sm:text-[17.5px] font-extrabold tracking-[0.12em] leading-relaxed break-words">
@@ -4713,7 +4754,7 @@
                 if (comments.length === 0) {
                     mbChatStreamStage.innerHTML = `
                         <div class="mb-empty-chat-hint w-full h-full flex items-center justify-center px-6 pb-10">
-                            <div class="bg-white/85 border-[2px] border-[#2A348C]/55 rounded-full px-8 py-4 text-[#2A348C]/75 text-sm sm:text-base font-extrabold tracking-[0.14em] text-center">
+                            <div class="bg-white/85 border-[1.8px] border-[#2A348C]/55 rounded-full px-8 py-4 text-[#2A348C]/75 text-sm sm:text-base font-extrabold tracking-[0.14em] text-center">
                                 目前這間公廁還沒有文字留言～
                             </div>
                         </div>
@@ -4813,7 +4854,24 @@
                 starFillAnimMap.set(rectId, requestAnimationFrame(step));
             }
 
+            function syncBoardMainToiletTitle() {
+                const nameStr = mbState.selectedToilet?.name || '定位最近公廁中...';
+                const mainTitleEl = document.getElementById('boardMainCurrentToiletTitle');
+                if (mainTitleEl) mainTitleEl.textContent = nameStr;
+
+                const mobileTitleEl = document.getElementById('mobileBoardMainToiletTitle');
+                if (mobileTitleEl) {
+                    mobileTitleEl.textContent = nameStr;
+                    const len = Array.from(nameStr).length;
+                    const fs = len > 14 ? '32' : (len > 10 ? '40' : '50');
+                    const ls = len > 14 ? '3' : (len > 10 ? '5' : '8');
+                    mobileTitleEl.setAttribute('font-size', fs);
+                    mobileTitleEl.setAttribute('letter-spacing', ls);
+                }
+            }
+
             function renderCurrentToiletHeaderAndStars() {
+                syncBoardMainToiletTitle();
                 const titleEl = document.getElementById('mbCurrentToiletTitle');
                 const cleanEl = document.getElementById('mbScoreClean');
                 const lightEl = document.getElementById('mbScoreLight');
@@ -5090,6 +5148,12 @@
             }
 
             openChangeToiletModalBtn?.addEventListener('click', openChangeToiletModal);
+            document.getElementById('openChangeToiletFromMainBtn')?.addEventListener('click', openChangeToiletModal);
+            document.getElementById('openChangeToiletFromMobileMainBtn')?.addEventListener('click', openChangeToiletModal);
+            document.getElementById('mobileCenterToiletTitleGroup')?.addEventListener('click', (e) => {
+                e.stopPropagation();
+                openChangeToiletModal();
+            });
             closeChangeToiletModalBtn?.addEventListener('click', closeChangeToiletModal);
             changeToiletPopupModal?.addEventListener('click', (e) => {
                 if (e.target === changeToiletPopupModal) closeChangeToiletModal();
@@ -5149,27 +5213,27 @@
                 }
             });
 
-            // 下方四個篩選與排序選單變更時，自動展開列表顯示篩選結果
+            // 下方四個篩選與排序選單變更時，僅更新篩選條件（待使用者按下右側箭頭才展開列表）
             boardCountySelect?.addEventListener('change', (e) => {
                 mbState.countyFilter = e.target.value;
                 const lbl = document.getElementById('boardCountyLabel');
                 if (lbl) lbl.textContent = mbState.countyFilter || '縣市';
                 updateBoardTownOptions();
-                setBoardDropdownOpen(true);
+                if (mbState.dropdownOpen) renderBoardToiletDropdownItems();
             });
 
             boardTownSelect?.addEventListener('change', (e) => {
                 mbState.townFilter = e.target.value;
                 const lbl = document.getElementById('boardTownLabel');
                 if (lbl) lbl.textContent = mbState.townFilter || '鄉鎮';
-                setBoardDropdownOpen(true);
+                if (mbState.dropdownOpen) renderBoardToiletDropdownItems();
             });
 
             boardTypeSelect?.addEventListener('change', (e) => {
                 mbState.typeFilter = e.target.value;
                 const lbl = document.getElementById('boardTypeLabel');
                 if (lbl) lbl.textContent = mbState.typeFilter || '類型';
-                setBoardDropdownOpen(true);
+                if (mbState.dropdownOpen) renderBoardToiletDropdownItems();
             });
 
             boardSortSelect?.addEventListener('change', (e) => {
@@ -5185,7 +5249,7 @@
                 if ((mbState.sortBy === 'dist_asc' || mbState.sortBy === 'dist_desc') && mbState.userLat === null) {
                     initBoardUserLocation();
                 }
-                setBoardDropdownOpen(true);
+                if (mbState.dropdownOpen) renderBoardToiletDropdownItems();
             });
 
             // 等開場遊戲機小怪 PNG 就緒後，再利用 4 秒過場動畫時間於背景同步載入資料庫與 CSV
@@ -5342,6 +5406,7 @@
             }
 
             function renderMonsterBoardHeaderAndStars() {
+                syncBoardMainToiletTitle();
                 const titleEl = document.getElementById('mkCurrentToiletTitle');
                 const cleanEl = document.getElementById('mkScoreClean');
                 const lightEl = document.getElementById('mkScoreLight');
@@ -5621,7 +5686,7 @@
                     if (!mkStrollStage.querySelector('.mk-empty-hint')) {
                         mkStrollStage.innerHTML = `
                             <div class="mk-empty-hint w-full h-full flex items-center justify-center px-6 pt-28">
-                                <div class="bg-white/85 border-[2px] border-[#2A348C]/55 rounded-full px-8 py-4 text-[#2A348C]/75 text-sm sm:text-base font-extrabold tracking-[0.14em] text-center">
+                                <div class="bg-white/85 border-[1.8px] border-[#2A348C]/55 rounded-full px-8 py-4 text-[#2A348C]/75 text-sm sm:text-base font-extrabold tracking-[0.14em] text-center">
                                     過去 24 小時內這間公廁還沒有出現小怪～
                                 </div>
                             </div>

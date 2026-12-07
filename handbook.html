@@ -146,13 +146,6 @@
             pointer-events: none;
             animation: tpDropdownRollUp 0.26s cubic-bezier(0.4, 0, 0.2, 1) forwards;
         }
-        @media (min-width: 768px) {
-            #tpRollDropdownMenu,
-            #tpRollDropdownMenu.is-open,
-            #tpRollDropdownMenu.is-closing {
-                display: none !important;
-            }
-        }
         .tp-menu-item {
             cursor: pointer;
             transition: transform 0.18s ease, opacity 0.18s ease;
@@ -165,7 +158,7 @@
         }
 
         .poogle-pill-btn {
-            border: 1.5px solid #2A348C;
+        border: 1.8px solid #2A348C;
             transition: all 0.16s ease;
         }
 
@@ -274,7 +267,7 @@
         .dex-pill-btn.is-active rect {
             fill: #F3EF84;
             stroke: #2A348C;
-            stroke-width: 2.8;
+            stroke-width: 1.8;
         }
         .dex-pill-btn.is-active:hover rect {
             fill: #F8F5A6;
@@ -305,7 +298,7 @@
         .mobile-cat-pill.is-active {
             background-color: #F3EF84 !important;
             color: #2A348C !important;
-            border: 2.5px solid #2A348C;
+            border: 1.8px solid #2A348C;
         }
         /* ========================================================= */
         /* 小怪分類內頁（小仙 & 小妖）純 2D 卡片互動樣式               */
@@ -460,87 +453,75 @@
             <g id="youSuoWeiLogoVector">
                 <g>
                     <path d="M 38,32 C 25,33 17,41 18,52 C 19,62 27,68 41,67 L 53,66 C 46,85 35,108 24,125 C 18,135 20,148 30,152 C 40,156 50,149 56,136 C 67,114 76,88 83,64 L 138,59 C 151,58 159,49 158,38 C 157,28 148,22 134,23 L 90,27 C 92,22 92,18 90,14 C 87,7 77,5 70,9 C 64,13 60,21 57,29 Z"
-                          fill="#80E4FF" stroke="#2A348C" stroke-width="3.2" stroke-linejoin="round" />
+                          fill="#80E4FF" stroke="#2A348C" stroke-width="1.8" stroke-linejoin="round" />
                     <path d="M 65,58 L 137,51 C 149,50 156,57 157,69 L 164,142 C 165,155 155,164 142,165 C 131,166 123,159 120,149 C 113,152 103,149 97,140 C 92,132 94,122 100,117 L 89,118 L 93,153 C 94,165 85,174 73,175 C 61,176 52,167 51,155 L 44,81 C 43,68 52,59 65,58 Z"
-                          fill="#F3EF84" stroke="#2A348C" stroke-width="3.2" stroke-linejoin="round" />
-                    <line x1="74" y1="79" x2="126" y2="101" stroke="#2A348C" stroke-width="3.2" stroke-linecap="round" />
-                    <line x1="125" y1="76" x2="75" y2="103" stroke="#2A348C" stroke-width="3.2" stroke-linecap="round" />
+                          fill="#F3EF84" stroke="#2A348C" stroke-width="1.8" stroke-linejoin="round" />
+                    <line x1="74" y1="79" x2="126" y2="101" stroke="#2A348C" stroke-width="1.8" stroke-linecap="round" />
+                    <line x1="125" y1="76" x2="75" y2="103" stroke="#2A348C" stroke-width="1.8" stroke-linecap="round" />
                     <path d="M 122,148 C 110,148 94,138 96,125 C 97,120 101,117 105,119 C 102,114 106,109 111,112 C 109,107 115,103 120,107 C 119,102 127,100 131,106 C 136,113 139,124 147,132"
-                          fill="#F3EF84" stroke="#2A348C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                          fill="#F3EF84" stroke="#2A348C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
                 </g>
                 <g transform="translate(182, 0)">
                     <path d="M 73,6 C 83,3 93,10 94,20 C 95,29 88,37 76,41 L 44,50 L 38,125 C 37,139 27,148 15,147 C 4,146 -3,136 -1,122 L 9,38 C 11,26 19,19 32,16 Z"
-                          fill="#80E4FF" stroke="#2A348C" stroke-width="3.2" stroke-linejoin="round" />
+                          fill="#80E4FF" stroke="#2A348C" stroke-width="1.8" stroke-linejoin="round" />
                     <rect x="29" y="40" width="46" height="71" rx="8"
-                          fill="#F3EF84" stroke="#2A348C" stroke-width="3.2" />
-                    <circle cx="40" cy="76" r="3.5" fill="#80E4FF" stroke="#2A348C" stroke-width="2.6" />
+                          fill="#F3EF84" stroke="#2A348C" stroke-width="1.8" />
+                    <circle cx="40" cy="76" r="3.5" fill="#80E4FF" stroke="#2A348C" stroke-width="1.8" />
                     <path d="M 128,8 C 138,5 148,12 149,22 C 150,31 143,39 131,43 L 106,50 L 105,54 L 138,52 C 149,51 157,59 157,69 C 157,79 149,86 138,87 L 132,87 L 132,144 C 132,156 123,164 112,164 C 101,164 93,156 93,144 L 93,89 L 91,89 C 89,112 84,132 76,146 C 70,156 59,159 50,154 C 41,149 39,138 44,127 C 53,110 57,84 59,48 C 60,36 67,28 79,24 Z"
-                          fill="#80E4FF" stroke="#2A348C" stroke-width="3.2" stroke-linejoin="round" />
+                          fill="#80E4FF" stroke="#2A348C" stroke-width="1.8" stroke-linejoin="round" />
                 </g>
                 <g transform="translate(345, 0)">
                     <path d="M 18,48 L 48,50 C 58,51 64,58 63,69 L 57,140 C 56,151 48,157 37,156 L 11,154 C 1,153 -5,145 -4,134 L 2,63 C 3,53 9,47 18,48 Z"
-                          fill="#80E4FF" stroke="#2A348C" stroke-width="3.2" stroke-linejoin="round" />
-                    <line x1="29" y1="74" x2="25" y2="128" stroke="#2A348C" stroke-width="3.2" stroke-linecap="round" />
+                          fill="#80E4FF" stroke="#2A348C" stroke-width="1.8" stroke-linejoin="round" />
+                    <line x1="29" y1="74" x2="25" y2="128" stroke="#2A348C" stroke-width="1.8" stroke-linecap="round" />
                     <path d="M 80,115 L 55,152 C 49,161 52,172 61,177 C 70,182 81,179 87,169 L 104,142 L 104,162 C 104,173 112,181 122,181 C 132,181 140,173 140,162 L 140,142 L 155,169 C 161,179 172,182 181,177 C 190,172 193,161 187,152 L 164,115 Z"
-                          fill="#80E4FF" stroke="#2A348C" stroke-width="3.2" stroke-linejoin="round" />
+                          fill="#80E4FF" stroke="#2A348C" stroke-width="1.8" stroke-linejoin="round" />
                     <path d="M 118,22 C 138,18 152,35 138,49 C 162,51 172,76 150,86 C 178,90 182,126 152,130 L 86,125 C 56,121 62,85 88,83 C 68,72 78,46 102,47 C 112,47 122,36 118,22 Z"
-                          fill="#F3EF84" stroke="#2A348C" stroke-width="3.2" stroke-linejoin="round" />
-                    <path d="M 102,48 Q 120,51 138,49" fill="none" stroke="#2A348C" stroke-width="3" stroke-linecap="round" />
-                    <path d="M 88,83 Q 119,88 150,86" fill="none" stroke="#2A348C" stroke-width="3" stroke-linecap="round" />
+                          fill="#F3EF84" stroke="#2A348C" stroke-width="1.8" stroke-linejoin="round" />
+                    <path d="M 102,48 Q 120,51 138,49" fill="none" stroke="#2A348C" stroke-width="1.8" stroke-linecap="round" />
+                    <path d="M 88,83 Q 119,88 150,86" fill="none" stroke="#2A348C" stroke-width="1.8" stroke-linecap="round" />
                 </g>
             </g>
         </defs>
     </svg>
 
-    <!-- 1. TOP NAVBAR + MARQUEE BAR (與 index.html 一致的上方導覽列與 POOPGLE 跑馬燈) -->
-    <header class="sticky top-0 w-full shrink-0 z-40 flex flex-col">
-        <!-- 底色改為 #F3EF84，並已移除下方跑馬燈 -->
-        <nav class="hidden md:flex w-full h-[40px] sm:h-[48px] bg-[#F3EF84] items-center justify-end pr-4 sm:pr-10 xl:pr-20 overflow-x-auto no-scrollbar">
-            <div class="flex items-center gap-5 sm:gap-7 xl:gap-10 text-[#2A348C] text-xs sm:text-[15px] lg:text-[17px] font-normal tracking-[0.18em] whitespace-nowrap">
-                <a href="./index.html" id="desktopNavHomeBtn" class="hover:opacity-70 transition-opacity">首頁</a>
-                <a href="./index.html?openReport=1" id="desktopNavReportBtn" class="hover:opacity-70 transition-opacity">公廁回報系統</a>
-                <a href="./map.html" id="desktopNavMapBtn" class="hover:opacity-70 transition-opacity">公廁地圖</a>
-                <a href="./board.html" id="desktopNavStatusBtn" class="hover:opacity-70 transition-opacity">公廁現況板</a>
-                <a href="./handbook.html" id="desktopNavDexBtn" class="hover:opacity-70 transition-opacity">小怪圖鑑</a>
-                <a href="./profile.html" id="desktopNavProfileBtn" class="hover:opacity-70 transition-opacity">個人空間</a>
-            </div>
-        </nav>
-
-        <!-- 電腦版左上角 LOGO -->
-        <div class="hidden md:block absolute inset-x-0 top-0 pointer-events-none z-40">
-            <div class="w-full max-w-[1440px] mx-auto relative px-3 sm:px-6">
-                <a href="./index.html" class="group pointer-events-auto lg:absolute lg:top-4 lg:left-10 inline-block mt-3 lg:mt-0 z-40" title="回到有所味首頁">
-                    <img src="./img/logo.png"
-                         alt="有所味 Logo"
-                         fetchpriority="high"
-                         decoding="sync"
-                         class="poogle-logo-img w-[150px] sm:w-[195px] h-auto object-contain transition-transform duration-200 ease-out group-hover:scale-105 block" />
-                </a>
-            </div>
+    <!-- 1. 電腦版左上角 LOGO (已移除頂部導覽列，統一改用右上角漢堡選單) -->
+    <header class="hidden md:block fixed inset-x-0 top-0 w-full z-40 pointer-events-none">
+        <div class="w-full relative">
+            <a href="./index.html" class="group pointer-events-auto absolute top-4 left-[1.4%] inline-block z-40" title="回到有所味首頁">
+                <img src="./img/logo.png"
+                     alt="有所味 Logo"
+                     fetchpriority="high"
+                     decoding="sync"
+                     class="poogle-logo-img w-[100px] sm:w-[130px] h-auto object-contain transition-transform duration-200 ease-out group-hover:scale-105 block" />
+            </a>
         </div>
     </header>
 
-    <!-- 2. MOBILE TOP BAR (手機版左上角回首頁 Logo + 右上角衛生紙下拉選單) -->
+    <!-- 2. MOBILE TOP BAR (手機版左上角回首頁 Logo) -->
     <div class="w-full flex md:hidden items-start justify-between px-5 pt-[22px] pb-1 relative z-40 pointer-events-none">
         <a href="./index.html" class="pointer-events-auto inline-block focus:outline-none transition-transform active:scale-95" title="回到有所味首頁">
             <img src="./img/logo.png"
                  alt="有所味 Logo"
                  fetchpriority="high"
                  decoding="sync"
-                 class="poogle-logo-img w-[118px] h-auto object-contain block" />
+                 class="poogle-logo-img w-[79px] h-auto object-contain block" />
         </a>
+    </div>
 
+    <!-- 右上角漢堡選單與下拉式衛生紙捲筒選單（電腦版與手機版皆顯示） -->
+    <div class="fixed top-[26px] md:top-[22px] right-5 md:right-[2.8%] z-50 flex items-center justify-end">
         <button id="topHamburgerBtn" type="button" aria-label="開啟選單" aria-expanded="false"
-                class="pointer-events-auto mt-[4px] flex flex-col justify-center gap-[8px] p-1.5 ml-auto focus:outline-none group transition-transform active:scale-95">
+                class="pointer-events-auto flex flex-col justify-center gap-[8px] p-1.5 focus:outline-none group transition-transform active:scale-95">
             <span class="w-[38px] h-[7px] bg-[#2A348C] block transition-transform group-hover:scale-x-105"></span>
             <span class="w-[38px] h-[7px] bg-[#2A348C] block transition-transform group-hover:scale-x-105"></span>
         </button>
 
-        <!-- 手機版下拉式衛生紙捲筒選單 -->
-        <div id="tpRollDropdownMenu" class="pointer-events-auto hidden md:hidden fixed top-[-2px] right-0 w-[184px] sm:w-[200px] z-50 select-none filter drop-shadow-[0_6px_10px_rgba(42,52,140,0.18)]">
+        <!-- 下拉式衛生紙捲筒選單 -->
+        <div id="tpRollDropdownMenu" class="pointer-events-auto hidden fixed top-[-2px] right-0 w-[184px] sm:w-[200px] md:w-[216px] z-50 select-none filter drop-shadow-[0_6px_10px_rgba(42,52,140,0.18)]">
             <svg viewBox="0 0 209.2 608" class="w-full h-auto block overflow-visible">
                 <path d="M 3,508 L 3,0 L 208,0 L 208,508 Z"
-                      fill="#FFF9EC" stroke="#2A348C" stroke-width="2.4" stroke-linejoin="round" />
+                      fill="#FFF9EC" stroke="#2A348C" stroke-width="1.8" stroke-linejoin="round" />
 
                 <g id="tpMenuHomeBtn" class="tp-menu-item" role="button" tabindex="0">
                     <rect x="8" y="34" width="180" height="48" fill="transparent" />
@@ -549,7 +530,7 @@
 
                 <g id="tpMenuReportSystemBtn" class="tp-menu-item" role="button" tabindex="0">
                     <rect x="8" y="98" width="180" height="48" fill="transparent" />
-                    <text x="22" y="129" fill="#2A348C" font-size="21.5" font-weight="900" letter-spacing="1.5">公廁回報系統</text>
+                    <text x="22" y="129" fill="#2A348C" font-size="21.5" font-weight="900" letter-spacing="1.5">公廁評鑑系統</text>
                 </g>
 
                 <g id="tpMenuMapBtn" class="tp-menu-item" role="button" tabindex="0">
@@ -572,12 +553,12 @@
                     <text x="22" y="385" fill="#2A348C" font-size="21.5" font-weight="900" letter-spacing="1.5">個人空間</text>
                 </g>
 
-                <path d="M 34,420 L 177,420 A 31,88 0 0,1 177,596 L 34,596 Z"
-                      fill="#FFF9EC" stroke="#2A348C" stroke-width="2.4" stroke-linejoin="round" />
+                <path d="M 34,420 L 260,420 L 260,596 L 34,596 Z"
+                      fill="#FFF9EC" stroke="#2A348C" stroke-width="1.8" stroke-linejoin="round" />
                 <ellipse cx="34" cy="508" rx="31" ry="88"
-                         fill="#FFF9EC" stroke="#2A348C" stroke-width="2.4" />
+                         fill="#FFF9EC" stroke="#2A348C" stroke-width="1.8" />
                 <ellipse cx="31" cy="508" rx="9" ry="26"
-                         fill="#F3EF84" stroke="#2A348C" stroke-width="2.2" />
+                         fill="#F3EF84" stroke="#2A348C" stroke-width="1.8" />
             </svg>
         </div>
     </div>
@@ -587,14 +568,14 @@
         <g id="halftoneDotsBgLayer" fill="#FFFFFF" opacity="0.52"></g>
     </svg>
 
-    <!-- 4. MAIN MONSTER HANDBOOK STAGE (小怪圖鑑主舞台) -->
-    <main class="flex-1 md:min-h-0 w-full flex items-start md:items-center justify-center relative z-10 px-0 pb-8 md:pb-0">
+    <!-- 4. MAIN MONSTER HANDBOOK STAGE (小怪圖鑑主舞台：整體垂直置中，Logo 維持不動) -->
+    <main class="flex-1 md:min-h-0 w-full flex items-center justify-center relative z-10 px-0 pb-8 md:pb-0">
 
         <!-- =============================================================== -->
         <!-- 4A. DESKTOP STAGE SVG (>= 768px：1:1 還原設計稿 10 拱門 + 4 分類) -->
         <!-- =============================================================== -->
-        <svg id="desktopHandbookSvg" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid meet"
-             class="hidden md:block w-full h-full max-w-full max-h-[calc(100vh-66px)] select-none overflow-visible">
+        <svg id="desktopHandbookSvg" viewBox="0 -18 1440 760" preserveAspectRatio="xMidYMid meet"
+             class="hidden md:block w-full h-full max-w-full max-h-screen select-none overflow-visible">
             <defs>
                 <!-- 上排圓拱門內部裁切遮罩 (中心 x=0, 頂端 y=-286, 底端 y=0, 寬 172, 半徑 86) -->
                 <clipPath id="archClipTop">
@@ -673,7 +654,7 @@
         <!-- =============================================================== -->
         <!-- 4B. MOBILE RESPONSIVE STAGE (< 768px：頂部旋轉馬桶拱門 + 上2下3拱門) -->
         <!-- =============================================================== -->
-        <div class="flex md:hidden w-full max-w-[430px] mx-auto -mt-[30px] overflow-hidden flex-col items-center"
+        <div class="flex md:hidden w-full max-w-[430px] mx-auto mt-2 overflow-hidden flex-col items-center"
              style="--m-arch-w: min(31.5vw, 135px); --m-arch-gap: min(9.5vw, 40px);">
             <!-- 手機版頂部：旋轉馬桶圓拱門 + 底部重疊「小怪圖鑑」貼紙標題 -->
             <div class="mb-3 select-none">
@@ -689,8 +670,6 @@
                     <g clip-path="url(#mobileToiletArchClip)">
                         <g id="mobileRetro3dToiletStage" class="pointer-events-none select-none"></g>
                     </g>
-                    <path d="M -86,0 L -86,-200 A 86,86 0 0,1 86,-200 L 86,0"
-                          fill="none" stroke="#2A348C" stroke-width="5.2" stroke-linecap="round" stroke-dasharray="0.05 13.39" />
                     <g class="pointer-events-none select-none"
                        font-size="58" font-weight="900" letter-spacing="4"
                        text-anchor="middle" dominant-baseline="central">
@@ -728,8 +707,8 @@
         </div>
     </main>
     <!-- 4C. CATEGORY DETAIL VIEW (點擊四個分類按鈕後顯示的小仙 & 小妖分類圖鑑) -->
-    <!-- 4C. CATEGORY DETAIL VIEW (電腦版左側直式 / 手機版橫向滑動 + 底部色帶) -->
-    <section id="categoryDetailSection" class="hidden flex-1 md:min-h-0 w-full flex flex-col items-center justify-start md:justify-center relative z-10 px-0 pb-10 md:pb-0">
+    <!-- 4C. CATEGORY DETAIL VIEW (電腦版左側直式 / 手機版橫向滑動 + 底部色帶，整體垂直置中) -->
+    <section id="categoryDetailSection" class="hidden flex-1 md:min-h-0 w-full flex flex-col items-center justify-center relative z-10 px-0 pb-10 md:pb-0">
         <!-- 滿版磁磚格線背景 (依分類自動切換淺粉紅 / 淺薄荷綠) -->
         <svg class="fixed inset-0 w-screen h-screen pointer-events-none z-0" aria-hidden="true">
             <defs>
@@ -741,9 +720,9 @@
             <rect width="100%" height="100%" fill="url(#categoryTilePattern)" />
         </svg>
 
-        <!-- 電腦版分類圖鑑舞台 (>= 768px：窗戶區塊上下對稱置中於中間水平線 y=384) -->
-        <svg id="desktopCategorySvg" viewBox="0 0 1440 768" preserveAspectRatio="xMidYMid meet"
-             class="hidden md:block relative z-10 w-full h-full max-w-full max-h-[calc(100vh-48px)] select-none overflow-visible">
+        <!-- 電腦版分類圖鑑舞台 (>= 768px：分類標題膠囊與上下兩排窗戶整體垂直置中，上下留白對稱各 52px) -->
+        <svg id="desktopCategorySvg" viewBox="0 -37 1440 768" preserveAspectRatio="xMidYMid meet"
+             class="hidden md:block relative z-10 w-full h-full max-w-full max-h-screen select-none overflow-visible">
             <!-- 頂部深藍分類膠囊 (點擊可返回圖鑑開頭頁) -->
             <g transform="translate(720, 38)">
                 <g id="desktopCatBackBtn" class="cat-header-back-btn" role="button" tabindex="0" aria-label="返回小怪圖鑑總覽">
@@ -806,7 +785,7 @@
 
     <!-- 施工中彈窗 (與 index.html 統一) -->
     <div id="underConstructionModal" class="hidden fixed inset-0 z-50 bg-[#2A348C]/45 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-[#FFF9EC] rounded-[28px] max-w-sm w-full border-2 border-[#2A348C] shadow-[0_8px_0_#2A348C] px-6 py-10 relative flex flex-col items-center justify-center text-center">
+        <div class="bg-[#FFF9EC] rounded-[28px] max-w-sm w-full border-[1.8px] border-[#2A348C] shadow-[0_8px_0_#2A348C] px-6 py-10 relative flex flex-col items-center justify-center text-center">
             <button id="closeUnderConstructionBtn" type="button" class="poogle-pill-btn absolute top-4 right-4 w-8 h-8 rounded-full bg-[#FFF9EC] text-[#2A348C] flex items-center justify-center focus:outline-none" aria-label="關閉">
                 <i class="fa-solid fa-xmark"></i>
             </button>
@@ -818,7 +797,7 @@
 
     <!-- Google 帳號登入彈窗 (點擊個人空間未登入時彈出，與 index.html 統一) -->
     <div id="loginModal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="relative bg-white rounded-[36px] max-w-[430px] w-full border-[3px] border-[#2A348C] pt-12 pb-10 px-8 sm:px-12">
+        <div class="relative bg-white rounded-[36px] max-w-[430px] w-full border-[1.8px] border-[#2A348C] pt-12 pb-10 px-8 sm:px-12">
             <div class="absolute -top-[25px] left-1/2 -translate-x-1/2 bg-[#2A348C] text-white rounded-full h-[50px] px-8 sm:px-10 flex items-center justify-center text-lg sm:text-[22px] font-extrabold tracking-[0.16em] whitespace-nowrap select-none">
                 Google帳號登入
             </div>
@@ -965,36 +944,36 @@
                 // 圓潤葫蘆便便小怪
                 shapeMarkup = `
                     <path d="M 80,28 C 66,28 60,40 66,52 C 44,58 36,80 48,98 C 30,110 34,148 64,154 L 96,154 C 126,148 130,110 112,98 C 124,80 116,58 94,52 C 100,40 94,28 80,28 Z"
-                          fill="${pal.body}" stroke="#2A348C" stroke-width="3.2" stroke-linejoin="round"/>
+                          fill="${pal.body}" stroke="#2A348C" stroke-width="1.8" stroke-linejoin="round"/>
                 `;
             } else if (variant === 1) {
                 // 方方設備機器小怪
                 shapeMarkup = `
-                    <rect x="36" y="34" width="88" height="116" rx="18" fill="${pal.body}" stroke="#2A348C" stroke-width="3.2"/>
+                    <rect x="36" y="34" width="88" height="116" rx="18" fill="${pal.body}" stroke="#2A348C" stroke-width="1.8"/>
                     <rect x="52" y="96" width="56" height="34" rx="8" fill="${pal.accent}" stroke="#2A348C" stroke-width="2.8"/>
                 `;
             } else if (variant === 2) {
                 // 軟泥水窪小怪
                 shapeMarkup = `
                     <path d="M 54,38 C 70,32 82,46 96,38 C 114,30 124,52 114,72 C 132,82 128,108 116,118 C 134,132 122,154 96,152 C 74,150 56,158 40,146 C 24,134 32,106 44,92 C 28,74 36,44 54,38 Z"
-                          fill="${pal.body}" stroke="#2A348C" stroke-width="3.2" stroke-linejoin="round"/>
+                          fill="${pal.body}" stroke="#2A348C" stroke-width="1.8" stroke-linejoin="round"/>
                 `;
             } else {
                 // 捲筒消耗品小怪
                 shapeMarkup = `
-                    <ellipse cx="80" cy="52" rx="44" ry="18" fill="#FFF9EC" stroke="#2A348C" stroke-width="3.2"/>
-                    <path d="M 36,52 L 36,134 A 44,18 0 0,0 124,134 L 124,52 A 44,18 0 0,1 36,52 Z" fill="${pal.body}" stroke="#2A348C" stroke-width="3.2" stroke-linejoin="round"/>
-                    <ellipse cx="80" cy="52" rx="15" ry="6" fill="${pal.accent}" stroke="#2A348C" stroke-width="2.6"/>
+                    <ellipse cx="80" cy="52" rx="44" ry="18" fill="#FFF9EC" stroke="#2A348C" stroke-width="1.8"/>
+                    <path d="M 36,52 L 36,134 A 44,18 0 0,0 124,134 L 124,52 A 44,18 0 0,1 36,52 Z" fill="${pal.body}" stroke="#2A348C" stroke-width="1.8" stroke-linejoin="round"/>
+                    <ellipse cx="80" cy="52" rx="15" ry="6" fill="${pal.accent}" stroke="#2A348C" stroke-width="1.8"/>
                 `;
             }
 
             const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 170">
                 ${shapeMarkup}
-                <ellipse cx="68" cy="74" rx="10.5" ry="13" fill="#FFF9EC" stroke="#2A348C" stroke-width="2.6"/>
-                <ellipse cx="92" cy="74" rx="10.5" ry="13" fill="#FFF9EC" stroke="#2A348C" stroke-width="2.6"/>
+                <ellipse cx="68" cy="74" rx="10.5" ry="13" fill="#FFF9EC" stroke="#2A348C" stroke-width="1.8"/>
+                <ellipse cx="92" cy="74" rx="10.5" ry="13" fill="#FFF9EC" stroke="#2A348C" stroke-width="1.8"/>
                 <ellipse cx="69" cy="76" rx="6.5" ry="8.5" fill="#2A348C"/>
                 <ellipse cx="91" cy="76" rx="6.5" ry="8.5" fill="#2A348C"/>
-                <path d="M 70,95 Q 80,92 90,95 C 91,109 69,109 70,95 Z" fill="${pal.mouth}" stroke="#2A348C" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M 70,95 Q 80,92 90,95 C 91,109 69,109 70,95 Z" fill="${pal.mouth}" stroke="#2A348C" stroke-width="1.8" stroke-linejoin="round"/>
             </svg>`;
             return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
         }
@@ -1148,34 +1127,6 @@
                     }
                     entranceWrap.appendChild(clippedContainer);
 
-                    // 3. 深靛藍圓點虛線外框 (#2A348C)
-                    const archDotsPath = document.createElementNS(svgNs, 'path');
-                    if (cfg.row === 0 && cfg.hasPill) {
-                        archDotsPath.setAttribute('d', 'M -86,-16 L -86,-200 A 86,86 0 0,1 86,-200 L 86,-16');
-                        archDotsPath.setAttribute('stroke-dasharray', '0.05 13.15');
-                    } else {
-                        archDotsPath.setAttribute('d', 'M -86,0 L -86,-200 A 86,86 0 0,1 86,-200 L 86,0');
-                        archDotsPath.setAttribute('stroke-dasharray', '0.05 13.39');
-                    }
-                    archDotsPath.setAttribute('fill', 'none');
-                    archDotsPath.setAttribute('stroke', '#2A348C');
-                    archDotsPath.setAttribute('stroke-width', '5.2');
-                    archDotsPath.setAttribute('stroke-linecap', 'round');
-                    entranceWrap.appendChild(archDotsPath);
-
-                    if (cfg.row === 1) {
-                        const bottomDotsLine = document.createElementNS(svgNs, 'line');
-                        bottomDotsLine.setAttribute('x1', '-72.77');
-                        bottomDotsLine.setAttribute('y1', '0');
-                        bottomDotsLine.setAttribute('x2', '72.77');
-                        bottomDotsLine.setAttribute('y2', '0');
-                        bottomDotsLine.setAttribute('stroke', '#2A348C');
-                        bottomDotsLine.setAttribute('stroke-width', '5.2');
-                        bottomDotsLine.setAttribute('stroke-linecap', 'round');
-                        bottomDotsLine.setAttribute('stroke-dasharray', '0.05 13.22');
-                        entranceWrap.appendChild(bottomDotsLine);
-                    }
-
                     slotGroup.appendChild(entranceWrap);
                     desktopLayer.appendChild(slotGroup);
                 });
@@ -1211,10 +1162,6 @@
                                     <image id="mobileArchImg_${m}" x="-82" y="-162" width="164" height="164" preserveAspectRatio="xMidYMax meet" />
                                 </g>
                             </g>
-                            <path d="M -86,0 L -86,-200 A 86,86 0 0,1 86,-200 L 86,0"
-                                  fill="none" stroke="#2A348C" stroke-width="5.2" stroke-linecap="round" stroke-dasharray="0.05 13.39" />
-                            <line x1="-72.77" y1="0" x2="72.77" y2="0"
-                                  stroke="#2A348C" stroke-width="5.2" stroke-linecap="round" stroke-dasharray="0.05 13.22" />
                         </svg>
                     `;
                     if (m < 2) {
@@ -3219,10 +3166,6 @@
 
                 return `
                     <path d="M -88,0 L -88,-188 A 88,88 0 0,1 88,-188 L 88,0 Z" fill="#FFF9EC" />
-                    <path d="M -88,0 L -88,-188 A 88,88 0 0,1 88,-188 L 88,0"
-                          fill="none" pathLength="500" stroke="${dotColor}" stroke-width="5" stroke-linecap="round" stroke-dasharray="0.05 10" />
-                    <line x1="-74.46" y1="0" x2="74.46" y2="0"
-                          pathLength="110" stroke="${dotColor}" stroke-width="5" stroke-linecap="round" stroke-dasharray="0.05 10" />
                     <text x="0" y="${nameY}" fill="#2A348C" font-size="25" font-weight="900" letter-spacing="2.5" text-anchor="middle" dominant-baseline="central">
                         ${item.name}
                     </text>
