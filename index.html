@@ -1799,8 +1799,8 @@
                         <g id="toiletFaceHover" class="hidden" transform="translate(-189.99, 0)">
                             <ellipse cx="885.81" cy="661.15" rx="27.89" ry="32.85" fill="#FFF9EC" />
                             <ellipse cx="935.56" cy="661.15" rx="27.89" ry="32.85" fill="#FFF9EC" />
-                            <ellipse cx="883.73" cy="645.35" rx="18.84" ry="18.23" fill="#2A348C" />
-                            <ellipse cx="937.64" cy="645.35" rx="18.84" ry="18.23" fill="#2A348C" />
+                            <ellipse id="toiletHoverPupilLeft" cx="883.73" cy="645.35" rx="18.84" ry="18.23" fill="#2A348C" />
+                            <ellipse id="toiletHoverPupilRight" cx="937.64" cy="645.35" rx="18.84" ry="18.23" fill="#2A348C" />
                             <path d="M862.18,654.12c-.83-14.23,10.18-26.18,23.3-26.77,13.9-.63,26.4,11.66,25.56,26.77"
                                   fill="none" stroke="#2A348C" stroke-width="3" stroke-miterlimit="10" />
                             <path d="M911.13,654.12c-.84-14.23,10.18-26.18,23.3-26.77,13.9-.63,26.4,11.66,25.56,26.77"
@@ -2001,10 +2001,10 @@
             </g>
 
             <!-- =============================================================== -->
-            <!-- 3. 電腦版專屬：滑鼠 Hover 左側選單時，統一由粉紅便便嘴巴下方冒出說話氣泡 -->
+            <!-- 3. 電腦版專屬：滑鼠 Hover 左側各選單時，說明氣泡直接顯示於對應選項左側 -->
             <!-- =============================================================== -->
             <g id="stageHoverTooltipsLayer" class="pointer-events-none">
-                <!-- 1. 公廁評鑑系統說明對話框（粉紅便便左下方，右上尖角指向嘴巴） -->
+                <!-- 1. 公廁評鑑系統說明對話框（粉紅便便左下方，右上尖角對準嘴巴） -->
                 <g transform="translate(182, 466)">
                     <g id="hoverTooltipReport" class="stage-hover-tooltip">
                         <use href="#speechBubbleUpRightShape" />
@@ -2015,8 +2015,8 @@
                     </g>
                 </g>
 
-                <!-- 2. 公廁地圖說明對話框（粉紅便便左下方，右上尖角指向嘴巴） -->
-                <g transform="translate(182, 466)">
+                <!-- 2. 公廁地圖說明對話框（顯示於「公廁地圖」左側） -->
+                <g transform="translate(184, 514)">
                     <g id="hoverTooltipMap" class="stage-hover-tooltip">
                         <use href="#speechBubbleUpRightShape" />
                         <text fill="#2A348C" font-size="14.5" font-weight="700" letter-spacing="1.8" text-anchor="middle" dominant-baseline="central">
@@ -2026,8 +2026,8 @@
                     </g>
                 </g>
 
-                <!-- 3. 公廁現況板說明對話框（粉紅便便左下方，右上尖角指向嘴巴） -->
-                <g transform="translate(182, 466)">
+                <!-- 3. 公廁現況板說明對話框（顯示於「公廁現況板」左側） -->
+                <g transform="translate(206, 594)">
                     <g id="hoverTooltipBoard" class="stage-hover-tooltip">
                         <use href="#speechBubbleUpRightShape" />
                         <text fill="#2A348C" font-size="14.5" font-weight="700" letter-spacing="1.8" text-anchor="middle" dominant-baseline="central">
@@ -2037,8 +2037,8 @@
                     </g>
                 </g>
 
-                <!-- 4. 小怪圖鑑說明對話框（粉紅便便左下方，右上尖角指向嘴巴） -->
-                <g transform="translate(182, 466)">
+                <!-- 4. 小怪圖鑑說明對話框（顯示於「小怪圖鑑」左側） -->
+                <g transform="translate(218, 676)">
                     <g id="hoverTooltipDex" class="stage-hover-tooltip">
                         <use href="#speechBubbleUpRightShape" />
                         <text x="0" y="0.5" fill="#2A348C" font-size="14.5" font-weight="700" letter-spacing="1.8" text-anchor="middle" dominant-baseline="central">
@@ -4154,7 +4154,7 @@
             positionEdgeBubblesToViewport();
             window.addEventListener('resize', positionEdgeBubblesToViewport);
 
-            // 載入初期馬桶尚未打開前，雙眼微幅跟隨游標轉動
+            // 電腦版馬桶雙眼（闔蓋與開啟狀態皆持續平滑跟隨游標轉動）
             const homeStageSvg = document.getElementById('homeStageSvg');
             let pointerSvgX = null;
             let pointerSvgY = null;
@@ -4162,43 +4162,80 @@
                 { el: document.getElementById('toiletIdlePupilLeft'), baseX: 696.5, baseY: 674, curDx: 0, curDy: 0 },
                 { el: document.getElementById('toiletIdlePupilRight'), baseX: 743.5, baseY: 674, curDx: 0, curDy: 0 }
             ];
+            const toiletHoverPupils = [
+                { el: document.getElementById('toiletHoverPupilLeft'), centerX: 885.81, centerY: 661.15, restDx: -2.08, restDy: -15.8, curDx: -2.08, curDy: -15.8 },
+                { el: document.getElementById('toiletHoverPupilRight'), centerX: 935.56, centerY: 661.15, restDx: 2.08, restDy: -15.8, curDx: 2.08, curDy: -15.8 }
+            ];
 
             window.addEventListener('mousemove', (e) => {
-                if (!homeStageSvg || isToiletPermanentlyOpen) return;
+                if (!homeStageSvg) return;
                 const ctm = homeStageSvg.getScreenCTM();
-                if (!ctm) return;
+                if (!ctm || !ctm.a || !ctm.d) return;
                 pointerSvgX = (e.clientX - ctm.e) / ctm.a;
                 pointerSvgY = (e.clientY - ctm.f) / ctm.d;
             });
 
             function animateIdleToiletEyes() {
-                if (isToiletPermanentlyOpen) return;
                 const isToiletClosed = toiletFaceIdle && !toiletFaceIdle.classList.contains('hidden');
-                toiletIdlePupils.forEach((pupil) => {
-                    if (!pupil.el) return;
-                    let targetDx = 0;
-                    let targetDy = 0;
-                    if (isToiletClosed && pointerSvgX !== null && pointerSvgY !== null) {
-                        const dx = pointerSvgX - pupil.baseX;
-                        const dy = pointerSvgY - pupil.baseY;
-                        const dist = Math.hypot(dx, dy);
-                        if (dist > 0.5) {
-                            const angle = Math.atan2(dy, dx);
-                            const strength = Math.min(1, dist / 180);
-                            const sinVal = Math.sin(angle);
-                            targetDx = Math.cos(angle) * 5.5 * strength;
-                            targetDy = sinVal * (sinVal < 0 ? 5.8 : 4.2) * strength;
+                const isToiletOpenFace = toiletFaceHover && !toiletFaceHover.classList.contains('hidden');
+
+                if (isToiletClosed) {
+                    toiletIdlePupils.forEach((pupil) => {
+                        if (!pupil.el) return;
+                        let targetDx = 0;
+                        let targetDy = 0;
+                        if (pointerSvgX !== null && pointerSvgY !== null) {
+                            const dx = pointerSvgX - pupil.baseX;
+                            const dy = pointerSvgY - pupil.baseY;
+                            const dist = Math.hypot(dx, dy);
+                            if (dist > 0.5) {
+                                const angle = Math.atan2(dy, dx);
+                                const strength = Math.min(1, dist / 180);
+                                const sinVal = Math.sin(angle);
+                                targetDx = Math.cos(angle) * 5.5 * strength;
+                                targetDy = sinVal * (sinVal < 0 ? 5.8 : 4.2) * strength;
+                            }
                         }
-                    }
-                    const nextDx = pupil.curDx + (targetDx - pupil.curDx) * 0.18;
-                    const nextDy = pupil.curDy + (targetDy - pupil.curDy) * 0.18;
-                    if (Math.abs(nextDx - pupil.curDx) > 0.015 || Math.abs(nextDy - pupil.curDy) > 0.015) {
-                        pupil.curDx = nextDx;
-                        pupil.curDy = nextDy;
-                        pupil.el.setAttribute('cx', (pupil.baseX + pupil.curDx).toFixed(2));
-                        pupil.el.setAttribute('cy', (pupil.baseY + pupil.curDy).toFixed(2));
-                    }
-                });
+                        const nextDx = pupil.curDx + (targetDx - pupil.curDx) * 0.18;
+                        const nextDy = pupil.curDy + (targetDy - pupil.curDy) * 0.18;
+                        if (Math.abs(nextDx - pupil.curDx) > 0.015 || Math.abs(nextDy - pupil.curDy) > 0.015) {
+                            pupil.curDx = nextDx;
+                            pupil.curDy = nextDy;
+                            pupil.el.setAttribute('cx', (pupil.baseX + pupil.curDx).toFixed(2));
+                            pupil.el.setAttribute('cy', (pupil.baseY + pupil.curDy).toFixed(2));
+                        }
+                    });
+                }
+
+                if (isToiletOpenFace) {
+                    toiletHoverPupils.forEach((pupil) => {
+                        if (!pupil.el) return;
+                        let targetDx = pupil.restDx;
+                        let targetDy = pupil.restDy;
+                        if (pointerSvgX !== null && pointerSvgY !== null) {
+                            const dx = pointerSvgX - pupil.centerX;
+                            const dy = pointerSvgY - pupil.centerY;
+                            const dist = Math.hypot(dx, dy);
+                            if (dist > 0.5) {
+                                const angle = Math.atan2(dy, dx);
+                                const strength = Math.min(1, dist / 220);
+                                targetDx = Math.cos(angle) * 7.2 * strength;
+                                targetDy = Math.sin(angle) * 11.2 * strength;
+                            } else {
+                                targetDx = 0;
+                                targetDy = 0;
+                            }
+                        }
+                        const nextDx = pupil.curDx + (targetDx - pupil.curDx) * 0.18;
+                        const nextDy = pupil.curDy + (targetDy - pupil.curDy) * 0.18;
+                        if (Math.abs(nextDx - pupil.curDx) > 0.015 || Math.abs(nextDy - pupil.curDy) > 0.015) {
+                            pupil.curDx = nextDx;
+                            pupil.curDy = nextDy;
+                            pupil.el.setAttribute('cx', (pupil.centerX + pupil.curDx).toFixed(2));
+                            pupil.el.setAttribute('cy', (pupil.centerY + pupil.curDy).toFixed(2));
+                        }
+                    });
+                }
                 requestAnimationFrame(animateIdleToiletEyes);
             }
             requestAnimationFrame(animateIdleToiletEyes);
@@ -4535,6 +4572,7 @@
                 const latIdx = findIdx(['latitude', 'lat', '緯度'], ['lat', '緯度']);
                 const lngIdx = findIdx(['longitude', 'lng', 'lon', '經度'], ['lon', 'lng', '經度']);
                 const execIdx = findIdx(['exec', 'administration', '管理單位', '主管機關'], ['exec', 'administration', '管理', '機關']);
+                const typeIdx = findIdx(['type', '公廁類型'], ['type', '類型']);
 
                 const list = [];
                 for (let i = 1; i < rows.length; i++) {
@@ -4543,6 +4581,7 @@
                     const address = (addrIdx >= 0 && cols[addrIdx]) ? cols[addrIdx] : '';
                     const name = (nameIdx >= 0 && cols[nameIdx]) ? cols[nameIdx] : (address || `公廁 #${i}`);
                     const exec = (execIdx >= 0 && cols[execIdx]) ? cols[execIdx] : '環境管理單位';
+                    const type = (typeIdx >= 0 && cols[typeIdx]) ? cols[typeIdx] : '';
                     let lat = latIdx >= 0 ? parseFloat(cols[latIdx]) : NaN;
                     let lng = lngIdx >= 0 ? parseFloat(cols[lngIdx]) : NaN;
                     if (Number.isFinite(lat) && Number.isFinite(lng) && lat > 90 && lng >= 10 && lng <= 40) {
@@ -4550,7 +4589,7 @@
                     }
                     // 僅保留台灣本島與離島合理經緯度範圍，過濾 0 或異常錯置座標
                     if (Number.isFinite(lat) && Number.isFinite(lng) && lat >= 21.5 && lat <= 26.5 && lng >= 118.0 && lng <= 122.5) {
-                        list.push({ name, address, exec, lat, lng });
+                        list.push({ name, address, exec, type, lat, lng });
                     }
                 }
                 return list;
@@ -4833,6 +4872,7 @@
                             withDist.push({
                                 name: t.name || '公廁名稱',
                                 exec: t.exec || '環境管理單位',
+                                type: t.type || '',
                                 address: t.address || '無詳細地址',
                                 lat: Number(t.lat),
                                 lng: Number(t.lng),
@@ -5031,6 +5071,13 @@
                 doorWheelAnimFrameId = requestAnimationFrame(step);
             };
 
+            const isFemaleOnlyToilet = (toilet) => {
+                if (!toilet) return false;
+                const combined = `${toilet.type || ''} ${toilet.name || ''}`;
+                if (/男女|混合|性別友善/.test(combined)) return false;
+                return /女廁|女公廁|女性專用|女洗手間/.test(combined) || String(toilet.type || '').trim() === '女';
+            };
+
             const bindNearbyCardClicks = (containerEl, items, evalMap) => {
                 if (!containerEl) return;
                 containerEl.querySelectorAll('[data-nearby-idx]').forEach((cardEl) => {
@@ -5054,6 +5101,20 @@
                             const targetSceneType = (existingEval.sceneType === 'urinal') ? 'urinal' : 'stall';
                             playHomeClickSfx(() => {
                                 navigateToRatingPageWithToilet(targetSceneType);
+                            });
+                            return;
+                        }
+
+                        // 若選擇的公廁為女廁，略過「小便斗／一般廁間」選擇，直接跳轉至廁間評鑑頁面
+                        if (isFemaleOnlyToilet(chosen)) {
+                            isDoorWheelAnimating = true;
+                            lastLocatedToiletData = chosen;
+                            try {
+                                sessionStorage.setItem('poogle_located_toilet', JSON.stringify(chosen));
+                                localStorage.setItem('poogle_located_toilet', JSON.stringify(chosen));
+                            } catch (err) {}
+                            playHomeClickSfx(() => {
+                                navigateToRatingPageWithToilet('stall');
                             });
                             return;
                         }
