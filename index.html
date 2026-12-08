@@ -4703,9 +4703,10 @@
 
             // 門檻：誤差半徑超過 600m 代表是電信機房 IP 定位或未開啟精準位置，不拿來誤判遠方公廁
             const MAX_ACCEPTABLE_ACCURACY_METERS = 600;
+            let pendingUserGestureGpsPromise = null;
 
             const requestUserGpsCoords = () => {
-                return new Promise(async (resolve) => {
+                return new Promise((resolve) => {
                     if (!navigator.geolocation) {
                         resolve({ status: 'unavailable', coords: null });
                         return;
@@ -4755,101 +4756,120 @@
                         }
                     };
 
-                    // 若處於尚未按「允許」的詢問狀態，給予 15 秒充裕時間避免使用者還在看視窗就逾時
-                    let initialTimeoutMs = 8000;
+                    // 預設給予 15 秒，讓使用者閱讀並點擊定位權限提示；且必須在點擊事件內「同步」呼叫 geolocation，
+                    // 不可先 await permissions.query 或放進 setTimeout，否則 iOS Safari 會攔截權限視窗
+                    overallTimer = setTimeout(settleWithBestOrUnavailable, 15000);
+
+                    try {
+                        watchId = navigator.geolocation.watchPosition(
+                            (pos) => {
+                                const c = pos && pos.coords;
+                                if (!c || !Number.isFinite(c.latitude) || !Number.isFinite(c.longitude)) return;
+                                const acc = Number.isFinite(c.accuracy) ? c.accuracy : 9999;
+
+                                if (!bestCoords || acc < bestCoords.accuracy) {
+                                    bestCoords = {
+                                        latitude: c.latitude,
+                                        longitude: c.longitude,
+                                        accuracy: acc
+                                    };
+                                }
+
+                                // 1. 誤差在 55m 以內（真實 GPS 衛星或精準 Wi-Fi），立即完成定位！
+                                if (acc <= 55) {
+                                    finish({ status: 'ok', coords: bestCoords });
+                                    return;
+                                }
+
+                                // 2. 誤差在 55m ~ 280m（室內訊號微飄），多等 2.2 秒看衛星能否更準，否則採用最佳值
+                                if (acc <= 280 && !refineTimer) {
+                                    refineTimer = setTimeout(() => {
+                                        finish({ status: 'ok', coords: bestCoords });
+                                    }, 2200);
+                                    return;
+                                }
+
+                                // 3. 第一筆若是粗略座標（> 280m，如電信基地台/IP），不馬上結案！繼續等最多 4.5 秒讓 GPS 鎖定
+                                if (!coarseWaitTimer) {
+                                    coarseWaitTimer = setTimeout(settleWithBestOrUnavailable, 4500);
+                                }
+                            },
+                            (err) => {
+                                if (err && err.code === 1) {
+                                    finish({ status: 'denied', coords: null });
+                                    return;
+                                }
+                                if (bestCoords) {
+                                    settleWithBestOrUnavailable();
+                                    return;
+                                }
+                                // 僅在硬體高精準完全無回應時嘗試一次 Wi-Fi 定位，且同樣嚴格檢查精準度（拒絕數公里的 IP 定位）
+                                navigator.geolocation.getCurrentPosition(
+                                    (pos2) => {
+                                        const c2 = pos2 && pos2.coords;
+                                        const acc2 = Number.isFinite(c2?.accuracy) ? c2.accuracy : 9999;
+                                        if (c2 && acc2 <= MAX_ACCEPTABLE_ACCURACY_METERS) {
+                                            finish({ status: 'ok', coords: { latitude: c2.latitude, longitude: c2.longitude, accuracy: acc2 } });
+                                        } else if (c2) {
+                                            finish({ status: 'low_accuracy', coords: { latitude: c2.latitude, longitude: c2.longitude, accuracy: acc2 } });
+                                        } else {
+                                            finish({ status: 'unavailable', coords: null });
+                                        }
+                                    },
+                                    (err2) => {
+                                        if (err2 && err2.code === 1) {
+                                            finish({ status: 'denied', coords: null });
+                                        } else {
+                                            finish({ status: 'unavailable', coords: null });
+                                        }
+                                    },
+                                    { enableHighAccuracy: false, timeout: 4000, maximumAge: 0 }
+                                );
+                            },
+                            { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+                        );
+                    } catch (e) {
+                        finish({ status: 'unavailable', coords: null });
+                        return;
+                    }
+
+                    // 非阻塞平行監聽權限變化：若正在顯示權限詢問框，將逾時放寬至 22 秒，使用者按下「允許」後再給 7.5 秒鎖定 GPS
                     try {
                         if (navigator.permissions && typeof navigator.permissions.query === 'function') {
-                            const perm = await navigator.permissions.query({ name: 'geolocation' });
-                            if (perm.state === 'denied') {
-                                finish({ status: 'denied', coords: null });
-                                return;
-                            }
-                            if (perm.state === 'prompt') {
-                                initialTimeoutMs = 15000;
-                                perm.onchange = () => {
-                                    if (perm.state === 'denied') {
-                                        finish({ status: 'denied', coords: null });
-                                    } else if (perm.state === 'granted' && overallTimer) {
-                                        clearTimeout(overallTimer);
-                                        overallTimer = setTimeout(settleWithBestOrUnavailable, 7500);
-                                    }
-                                };
-                            }
+                            navigator.permissions.query({ name: 'geolocation' }).then((perm) => {
+                                if (settled) return;
+                                if (perm.state === 'prompt') {
+                                    if (overallTimer) clearTimeout(overallTimer);
+                                    overallTimer = setTimeout(settleWithBestOrUnavailable, 22000);
+                                    perm.onchange = () => {
+                                        if (settled) return;
+                                        if (perm.state === 'denied') {
+                                            finish({ status: 'denied', coords: null });
+                                        } else if (perm.state === 'granted') {
+                                            if (overallTimer) clearTimeout(overallTimer);
+                                            overallTimer = setTimeout(settleWithBestOrUnavailable, 7500);
+                                        }
+                                    };
+                                }
+                            }).catch(() => {});
                         }
                     } catch (e) {}
-
-                    overallTimer = setTimeout(settleWithBestOrUnavailable, initialTimeoutMs);
-
-                    watchId = navigator.geolocation.watchPosition(
-                        (pos) => {
-                            const c = pos && pos.coords;
-                            if (!c || !Number.isFinite(c.latitude) || !Number.isFinite(c.longitude)) return;
-                            const acc = Number.isFinite(c.accuracy) ? c.accuracy : 9999;
-
-                            if (!bestCoords || acc < bestCoords.accuracy) {
-                                bestCoords = {
-                                    latitude: c.latitude,
-                                    longitude: c.longitude,
-                                    accuracy: acc
-                                };
-                            }
-
-                            // 1. 誤差在 55m 以內（真實 GPS 衛星或精準 Wi-Fi），立即完成定位！
-                            if (acc <= 55) {
-                                finish({ status: 'ok', coords: bestCoords });
-                                return;
-                            }
-
-                            // 2. 誤差在 55m ~ 280m（室內訊號微飄），多等 2.2 秒看衛星能否更準，否則採用最佳值
-                            if (acc <= 280 && !refineTimer) {
-                                refineTimer = setTimeout(() => {
-                                    finish({ status: 'ok', coords: bestCoords });
-                                }, 2200);
-                                return;
-                            }
-
-                            // 3. 第一筆若是粗略座標（> 280m，如電信基地台/IP），不馬上結案！繼續等最多 4.5 秒讓 GPS 鎖定
-                            if (!coarseWaitTimer) {
-                                coarseWaitTimer = setTimeout(settleWithBestOrUnavailable, 4500);
-                            }
-                        },
-                        (err) => {
-                            if (err && err.code === 1) {
-                                finish({ status: 'denied', coords: null });
-                                return;
-                            }
-                            if (bestCoords) {
-                                settleWithBestOrUnavailable();
-                                return;
-                            }
-                            // 僅在硬體高精準完全無回應時嘗試一次 Wi-Fi 定位，且同樣嚴格檢查精準度（拒絕數公里的 IP 定位）
-                            navigator.geolocation.getCurrentPosition(
-                                (pos2) => {
-                                    const c2 = pos2 && pos2.coords;
-                                    const acc2 = Number.isFinite(c2?.accuracy) ? c2.accuracy : 9999;
-                                    if (c2 && acc2 <= MAX_ACCEPTABLE_ACCURACY_METERS) {
-                                        finish({ status: 'ok', coords: { latitude: c2.latitude, longitude: c2.longitude, accuracy: acc2 } });
-                                    } else if (c2) {
-                                        finish({ status: 'low_accuracy', coords: { latitude: c2.latitude, longitude: c2.longitude, accuracy: acc2 } });
-                                    } else {
-                                        finish({ status: 'unavailable', coords: null });
-                                    }
-                                },
-                                () => finish({ status: 'unavailable', coords: null }),
-                                { enableHighAccuracy: false, timeout: 3000, maximumAge: 0 }
-                            );
-                        },
-                        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
-                    );
                 });
+            };
+
+            const triggerUserGestureGpsRequest = () => {
+                pendingUserGestureGpsPromise = requestUserGpsCoords();
+                return pendingUserGestureGpsPromise;
             };
 
             let nearestOverallToilet = null;
             let lastLocateResultMeta = { status: 'unavailable', accuracy: null };
 
             const locateNearestPublicToilet = async () => {
+                const gpsPromise = pendingUserGestureGpsPromise || requestUserGpsCoords();
+                pendingUserGestureGpsPromise = null;
                 const [geoResult, toilets] = await Promise.all([
-                    requestUserGpsCoords(),
+                    gpsPromise,
                     ensurePublicToiletsLoaded()
                 ]);
 
@@ -5473,7 +5493,8 @@
 
                 if (reportFlowStageEl && !reportFlowStageEl.classList.contains('hidden')) {
                     playHomeClickSfx();
-                    prewarmReportGpsAndData();
+                    ensurePublicToiletsLoaded().catch(() => {});
+                    triggerUserGestureGpsRequest();
                     startDirectLocateAndShowList();
                     return;
                 }
@@ -5481,7 +5502,9 @@
                 isStageTransitioning = true;
                 playHomeClickSfx(null, e);
                 resetDoorWheelToStage01();
-                prewarmReportGpsAndData();
+                ensurePublicToiletsLoaded().catch(() => {});
+                // 必須在使用者點擊手勢當下「同步」觸發瀏覽器定位權限詢問，不可等到 400ms 轉場動畫後才呼叫
+                triggerUserGestureGpsRequest();
 
                 mainHomeStageEl?.classList.remove('is-rising-back');
                 void mainHomeStageEl?.offsetWidth;
@@ -5741,13 +5764,14 @@
                 handleReturnHomeFromReportStage(e);
             });
 
-            // 點擊「距離公廁太遠」畫面的「重新定位」按鈕 -> 直接重新執行定位並顯示列表
+            // 點擊「距離公廁太遠」畫面的「重新定位」按鈕 -> 直接於點擊手勢內同步觸發定位並顯示列表
             document.getElementById('tooFarRetryLocateBtn')?.addEventListener('click', (e) => {
                 e.stopPropagation();
                 prewarmedGpsFix = null;
                 cachedPublicToiletsList = null;
                 playHomeClickSfx();
-                prewarmReportGpsAndData();
+                ensurePublicToiletsLoaded().catch(() => {});
+                triggerUserGestureGpsRequest();
                 startDirectLocateAndShowList();
             });
 
