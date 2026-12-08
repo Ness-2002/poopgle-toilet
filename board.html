@@ -281,6 +281,26 @@
             animation: birdCatchBounce 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
+        /* 粉紅小鳥頭上對話框：隨活動切換台詞並柔和浮動 */
+        @keyframes birdSpeechFloat {
+            0%, 100% { transform: translateY(0px); }
+            50%      { transform: translateY(-4px); }
+        }
+        #pinkBirdSpeechBubble {
+            opacity: 0;
+            transform: scale(0.84) translateY(10px);
+            transform-box: fill-box;
+            transform-origin: center bottom;
+            transition: opacity 0.28s ease, transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        #pinkBirdSpeechBubble.is-visible {
+            opacity: 1;
+            transform: scale(1) translateY(0px);
+        }
+        #pinkBirdSpeechBubble.is-visible .bird-speech-float {
+            animation: birdSpeechFloat 3.0s ease-in-out infinite;
+        }
+
         #liveStatusDot {
             animation: liveDotPulse 1.8s ease-in-out infinite;
         }
@@ -1031,6 +1051,20 @@
                         </g>
                     </g>
                 </g>
+
+                <!-- 2.5 粉紅小鳥頭上說話對話框（依打電動／彈吉他／睡覺切換台詞） -->
+                <g id="pinkBirdSpeechBubbleLayout">
+                    <g id="pinkBirdSpeechBubble" class="pointer-events-none select-none">
+                        <g class="bird-speech-float">
+                            <path d="M 652,158 L 856,158 A 26,26 0 0,1 882,184 L 882,226 A 26,26 0 0,1 856,252 L 764,252 L 750,276 L 742,252 L 652,252 A 26,26 0 0,1 626,226 L 626,184 A 26,26 0 0,1 652,158 Z"
+                                  fill="#FFFFFF" stroke="#F26559" stroke-width="2" stroke-linejoin="round" />
+                            <text id="pinkBirdSpeechLine1" x="754" y="194" text-anchor="middle" dominant-baseline="central"
+                                  fill="#F26559" font-size="16.5" font-weight="400" letter-spacing="1.4">這裡可以看不同公廁的</text>
+                            <text id="pinkBirdSpeechLine2" x="754" y="222" text-anchor="middle" dominant-baseline="central"
+                                  fill="#F26559" font-size="16.5" font-weight="400" letter-spacing="1.4">留言和近期小怪喔</text>
+                        </g>
+                    </g>
+                </g>
             </g>
 
             <!-- 3. 左側「留言版」廁門、中間可動式廁門、右側「小怪現況版」廁門 -->
@@ -1111,7 +1145,6 @@
                         <text id="leftDoorTitleText" x="329.7" y="352" text-anchor="middle" fill="#2A348C" font-size="26.4" font-weight="900">
                           <tspan>留</tspan><tspan dx="4.4">言</tspan><tspan dx="4.4">板</tspan>
                       </text>
-                        <text id="leftDoorSubtitleText" x="329.7" y="383" text-anchor="middle" fill="#2A348C" font-size="15.6" font-weight="400" letter-spacing="2">公廁使用者的留言</text>
                     </g>
 
                     <!-- 門把與立體側面厚度 -->
@@ -1220,7 +1253,6 @@
                         <text id="rightDoorTitleText" x="1128.7" y="352" text-anchor="middle" fill="#2A348C" font-size="26.4" font-weight="900">
                           <tspan>小</tspan><tspan dx="4.4">怪</tspan><tspan dx="4.4">現</tspan><tspan dx="4.4">況</tspan><tspan dx="4.4">板</tspan>
                       </text>
-                        <text id="rightDoorSubtitleText" x="1128.7" y="383" text-anchor="middle" fill="#2A348C" font-size="15.6" font-weight="400" letter-spacing="2">公廁近期的小怪</text>
                     </g>
 
                     <!-- 門把與立體側面厚度 -->
@@ -2959,6 +2991,7 @@
                 const middleOpenDoorLeaf = document.getElementById('middleOpenDoorLeaf');
                 const midBackHinges = document.querySelectorAll('#middleDoorSlamShakeGroup > path[fill="#45E5AC"]');
                 const midFrontHinges = document.querySelectorAll('#middleDoorFrontHinges > path');
+                const pinkBirdSpeechBubbleLayout = document.getElementById('pinkBirdSpeechBubbleLayout');
 
                 const DESKTOP_STALL_WALL_D = 'M901.1,741.1H612c-6.7,0-12.2-5.5-12.2-12.2V119.1c0-6.7,5.5-12.2,12.2-12.2h289c6.7,0,12.2,5.5,12.2,12.2v609.8C913.2,735.6,907.8,741.1,901.1,741.1z';
                 const MOBILE_STALL_WALL_D  = 'M901.1,741.1H612c-6.7,0-12.2-5.5-12.2-12.2V240.2c0-6.7,5.5-12.2,12.2-12.2h289c6.7,0,12.2,5.5,12.2,12.2v488.7C913.2,735.6,907.8,741.1,901.1,741.1z';
@@ -2976,6 +3009,7 @@
                     midBackHinges[1]?.setAttribute('transform', 'translate(0, 28)');
                     midFrontHinges[0]?.setAttribute('transform', 'translate(0, 68)');
                     midFrontHinges[1]?.setAttribute('transform', 'translate(0, 28)');
+                    pinkBirdSpeechBubbleLayout?.setAttribute('transform', 'translate(754, 342) scale(0.78) translate(-754, -276)');
                 } else {
                     middleOpenStallWrap?.removeAttribute('transform');
                     middleOpenDoorLeaf?.removeAttribute('transform');
@@ -2988,6 +3022,7 @@
                     midBackHinges[1]?.removeAttribute('transform');
                     midFrontHinges[0]?.removeAttribute('transform');
                     midFrontHinges[1]?.removeAttribute('transform');
+                    pinkBirdSpeechBubbleLayout?.setAttribute('transform', 'translate(0, 58)');
                 }
                 renderMiddleDoorProgress(currentMiddleDoorProgress);
 
@@ -3050,11 +3085,9 @@
                     rightDoorAnimator.refresh();
                 }
 
-                // 2B. 手機版將兩扇門的標題放大 1 倍、說明小字移至門外正下方，並顯示中央「公廁名稱」
+                // 2B. 手機版將兩扇門的標題放大，並顯示中央「公廁名稱」
                 const leftDoorTitleEl = document.getElementById('leftDoorTitleText');
                 const rightDoorTitleEl = document.getElementById('rightDoorTitleText');
-                const leftDoorSubEl = document.getElementById('leftDoorSubtitleText');
-                const rightDoorSubEl = document.getElementById('rightDoorSubtitleText');
                 const mobileCenterTitleG = document.getElementById('mobileCenterToiletTitleGroup');
 
                 [
@@ -3069,18 +3102,6 @@
                     });
                 });
 
-                [leftDoorSubEl, rightDoorSubEl].forEach((subEl) => {
-                    if (!subEl) return;
-                    if (mobile) {
-                        subEl.setAttribute('y', '488');
-                        subEl.setAttribute('font-size', '27.5');
-                        subEl.setAttribute('letter-spacing', '2.8');
-                    } else {
-                        subEl.setAttribute('y', '383');
-                        subEl.setAttribute('font-size', '15.6');
-                        subEl.setAttribute('letter-spacing', '2');
-                    }
-                });
                 if (mobileCenterTitleG) {
                     mobileCenterTitleG.classList.toggle('hidden', !mobile);
                 }
@@ -3649,6 +3670,34 @@
 
             ensureGuitarBirdMounted();
 
+            // 粉紅小鳥頭上對話框控制（依打電動／彈吉他／睡覺切換台詞）
+            const pinkBirdSpeechBubbleEl = document.getElementById('pinkBirdSpeechBubble');
+            const pinkBirdSpeechLine1El = document.getElementById('pinkBirdSpeechLine1');
+            const pinkBirdSpeechLine2El = document.getElementById('pinkBirdSpeechLine2');
+
+            function updatePinkBirdSpeechBubble(activity, show = true) {
+                if (!pinkBirdSpeechBubbleEl || !pinkBirdSpeechLine1El || !pinkBirdSpeechLine2El) return;
+                if (activity === 'guitar') {
+                    pinkBirdSpeechLine1El.textContent = '🎵這裡~有留言~';
+                    pinkBirdSpeechLine1El.setAttribute('y', '194');
+                    pinkBirdSpeechLine2El.textContent = '和小怪可以看~🎵';
+                    pinkBirdSpeechLine2El.setAttribute('y', '222');
+                    pinkBirdSpeechLine2El.classList.remove('hidden');
+                } else if (activity === 'sleeping') {
+                    pinkBirdSpeechLine1El.textContent = '嗯...想吃...玉米粒...';
+                    pinkBirdSpeechLine1El.setAttribute('y', '207');
+                    pinkBirdSpeechLine2El.textContent = '';
+                    pinkBirdSpeechLine2El.classList.add('hidden');
+                } else {
+                    pinkBirdSpeechLine1El.textContent = '這裡可以看不同公廁的';
+                    pinkBirdSpeechLine1El.setAttribute('y', '194');
+                    pinkBirdSpeechLine2El.textContent = '留言和近期小怪喔';
+                    pinkBirdSpeechLine2El.setAttribute('y', '222');
+                    pinkBirdSpeechLine2El.classList.remove('hidden');
+                }
+                pinkBirdSpeechBubbleEl.classList.toggle('is-visible', Boolean(show));
+            }
+
             // ===============================================================
             // 🎮 -> 🎸 -> 😴 點擊粉紅小鳥：打電動、彈吉他、打瞌睡三模式循環
             // ===============================================================
@@ -3656,6 +3705,7 @@
                 if (!isBoardInteractive || isBirdSequencePlaying) return;
                 isBirdSequencePlaying = true;
                 syncGuitarBirdAlignment();
+                pinkBirdSpeechBubbleEl?.classList.remove('is-visible');
 
                 if (currentBirdActivity === 'gaming') {
                     // 【階段 A：目前在打電動】-> 掉遊戲機生氣關門 -> 開門變成彈吉他
@@ -3686,6 +3736,7 @@
                                 }
                                 currentBirdActivity = 'guitar';
                                 pinkBirdCharacterGroup.classList.add('is-guitar-mode', 'is-strumming');
+                                updatePinkBirdSpeechBubble('guitar', true);
                             }, 420);
 
                             // 廁門緩緩重新打開：伴隨 sfx/guitar.mp3 漸強循環，小鳥悠哉彈吉他
@@ -3725,6 +3776,7 @@
                                 pinkBirdCharacterGroup.classList.remove('is-string-broke', 'is-strumming', 'is-guitar-mode');
                                 currentBirdActivity = 'sleeping';
                                 pinkBirdCharacterGroup.classList.add('is-sleep-mode', 'is-dozing');
+                                updatePinkBirdSpeechBubble('sleeping', true);
                             }, 420);
 
                             // 廁門緩緩重新打開：小鳥正在安靜托腮打瞌睡
@@ -3776,6 +3828,7 @@
                                 }
                                 currentBirdActivity = 'gaming';
                                 pinkBirdCharacterGroup.classList.add('is-gaming');
+                                updatePinkBirdSpeechBubble('gaming', true);
                             }, 420);
 
                             // 廁門緩緩重新打開：伴隨 sfx/game.mp3 漸強循環，又在玩電動
@@ -3804,6 +3857,7 @@
                     syncGuitarBirdAlignment();
                     if (!isBirdSequencePlaying && currentBirdActivity === 'gaming') {
                         pinkBirdCharacterGroup?.classList.add('is-gaming');
+                        updatePinkBirdSpeechBubble('gaming', true);
                     }
                 };
 

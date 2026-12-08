@@ -544,6 +544,12 @@
         .mobile-bubble-unit {
             cursor: pointer;
             -webkit-tap-highlight-color: transparent;
+            opacity: 0.52;
+            transition: opacity 0.2s ease;
+        }
+        .bubble-unit:hover,
+        .mobile-bubble-unit:hover {
+            opacity: 0.78;
         }
         .bubble-edge-left {
             opacity: 0;
@@ -1519,7 +1525,7 @@
 
             <!-- 3. 手機版上方置中：由畫面下方彈出的「有所味」Logo -->
             <g class="left-pop-item left-pop-delay-0 pointer-events-none">
-                <g transform="translate(215, 200)">
+                <g transform="translate(215, 180)">
                     <g id="mobileLeftHeaderLogoFloatGroup">
                         <image x="-132" y="-50" width="264" height="100" preserveAspectRatio="xMidYMid meet" href="./img/logo.png" class="poogle-logo-img" />
                     </g>
@@ -1527,7 +1533,7 @@
             </g>
 
             <!-- 4. 手機版中段主選單：由畫面下方依序彈出的粉紅便便與四層交錯帆布選單（1:1 還原 選單-21.svg） -->
-            <g transform="translate(-135, 48) scale(0.835) translate(136.58, 283.07)">
+            <g transform="translate(-135, 28) scale(0.835) translate(136.58, 283.07)">
                 <!-- 選單 4：湖水藍小怪圖鑑 + 右側手冊圖示 (底頁 #FFF9EC 奶油白) -->
                 <g class="left-pop-item left-pop-delay-4">
                     <g id="mobileZoneMonsterDex" class="poogle-zone" role="button" aria-label="小怪圖鑑">
@@ -1989,125 +1995,6 @@
                                           fill="#F26559" stroke="#2A348C" stroke-width="2" stroke-miterlimit="10" />
                                 </g>
                             </g>
-                        </g>
-                    </g>
-                </g>
-            </g>
-
-            <!-- =============================================================== -->
-            <!-- 2.5 左右邊緣 6 顆互動小怪氣泡（移除最上兩顆，彼此不重疊且部分超出畫面邊緣） -->
-            <!-- =============================================================== -->
-            <g id="bubblesGroup">
-                <!-- 左側泡泡 0：左中上（約 1/4 超出左緣） -->
-                <g class="bubble-unit" data-slot="0" data-side="left" data-edge-offset="42" data-base-y="310" transform="translate(42, 310)" role="button" aria-label="小怪氣泡">
-                    <g class="bubble-travel-wrapper bubble-edge-left" style="animation-delay: 0.38s;">
-                        <g class="bubble-float-loop" style="animation-delay: 0s;">
-                            <g class="bubble-body-group">
-                                <circle cx="0" cy="0" r="94" fill="transparent" />
-                                <circle cx="0" cy="0" r="92.5" fill="none" stroke="#FFF9EC" stroke-width="3.2" />
-                                <g id="bubbleMonsterSlot_0" class="bubble-monster-slot" clip-path="url(#bubbleInnerClip)">
-                                    <image id="bubbleMonsterImg_0" x="-77.5" y="-77.5" width="155" height="155" preserveAspectRatio="xMidYMid meet" />
-                                </g>
-                                <path d="M 55.2,-46.3 A 72,72 0 0,1 66.8,-27" fill="none" stroke="#FFF9EC" stroke-width="6.5" stroke-linecap="round" />
-                                <circle cx="-68.5" cy="22.2" r="3.4" fill="#FFF9EC" />
-                                <path d="M -50,51.8 A 72,72 0 0,1 -63,34.9" fill="none" stroke="#FFF9EC" stroke-width="6.5" stroke-linecap="round" />
-                            </g>
-                            <use href="#bubblePopBurstTemplate" class="bubble-burst-fx" />
-                        </g>
-                    </g>
-                </g>
-
-                <!-- 左側泡泡 1：左中下（約半顆超出左緣，與上下氣泡保持安全間距不碰觸） -->
-                <g class="bubble-unit" data-slot="1" data-side="left" data-edge-offset="2" data-base-y="530" transform="translate(2, 530)" role="button" aria-label="小怪氣泡">
-                    <g class="bubble-travel-wrapper bubble-edge-left" style="animation-delay: 0.48s;">
-                        <g class="bubble-float-loop" style="animation-delay: -1.2s;">
-                            <g class="bubble-body-group">
-                                <circle cx="0" cy="0" r="94" fill="transparent" />
-                                <circle cx="0" cy="0" r="92.5" fill="none" stroke="#FFF9EC" stroke-width="3.2" />
-                                <g id="bubbleMonsterSlot_1" class="bubble-monster-slot" clip-path="url(#bubbleInnerClip)">
-                                    <image id="bubbleMonsterImg_1" x="-77.5" y="-77.5" width="155" height="155" preserveAspectRatio="xMidYMid meet" />
-                                </g>
-                                <path d="M 55.2,-46.3 A 72,72 0 0,1 66.8,-27" fill="none" stroke="#FFF9EC" stroke-width="6.5" stroke-linecap="round" />
-                                <circle cx="-68.5" cy="22.2" r="3.4" fill="#FFF9EC" />
-                                <path d="M -50,51.8 A 72,72 0 0,1 -63,34.9" fill="none" stroke="#FFF9EC" stroke-width="6.5" stroke-linecap="round" />
-                            </g>
-                            <use href="#bubblePopBurstTemplate" class="bubble-burst-fx" />
-                        </g>
-                    </g>
-                </g>
-
-                <!-- 左側泡泡 2：左下（部分超出左緣與下緣） -->
-                <g class="bubble-unit" data-slot="2" data-side="left" data-edge-offset="42" data-base-y="750" transform="translate(42, 750)" role="button" aria-label="小怪氣泡">
-                    <g class="bubble-travel-wrapper bubble-edge-left" style="animation-delay: 0.58s;">
-                        <g class="bubble-float-loop" style="animation-delay: -2.4s;">
-                            <g class="bubble-body-group">
-                                <circle cx="0" cy="0" r="94" fill="transparent" />
-                                <circle cx="0" cy="0" r="92.5" fill="none" stroke="#FFF9EC" stroke-width="3.2" />
-                                <g id="bubbleMonsterSlot_2" class="bubble-monster-slot" clip-path="url(#bubbleInnerClip)">
-                                    <image id="bubbleMonsterImg_2" x="-77.5" y="-77.5" width="155" height="155" preserveAspectRatio="xMidYMid meet" />
-                                </g>
-                                <path d="M 55.2,-46.3 A 72,72 0 0,1 66.8,-27" fill="none" stroke="#FFF9EC" stroke-width="6.5" stroke-linecap="round" />
-                                <circle cx="-68.5" cy="22.2" r="3.4" fill="#FFF9EC" />
-                                <path d="M -50,51.8 A 72,72 0 0,1 -63,34.9" fill="none" stroke="#FFF9EC" stroke-width="6.5" stroke-linecap="round" />
-                            </g>
-                            <use href="#bubblePopBurstTemplate" class="bubble-burst-fx" />
-                        </g>
-                    </g>
-                </g>
-
-                <!-- 右側泡泡 3：右中上（約半顆超出右緣） -->
-                <g class="bubble-unit" data-slot="3" data-side="right" data-edge-offset="2" data-base-y="310" transform="translate(1438, 310)" role="button" aria-label="小怪氣泡">
-                    <g class="bubble-travel-wrapper bubble-edge-right" style="animation-delay: 0.38s;">
-                        <g class="bubble-float-loop" style="animation-delay: -0.6s;">
-                            <g class="bubble-body-group">
-                                <circle cx="0" cy="0" r="94" fill="transparent" />
-                                <circle cx="0" cy="0" r="92.5" fill="none" stroke="#FFF9EC" stroke-width="3.2" />
-                                <g id="bubbleMonsterSlot_3" class="bubble-monster-slot" clip-path="url(#bubbleInnerClip)">
-                                    <image id="bubbleMonsterImg_3" x="-77.5" y="-77.5" width="155" height="155" preserveAspectRatio="xMidYMid meet" />
-                                </g>
-                                <path d="M 55.2,-46.3 A 72,72 0 0,1 66.8,-27" fill="none" stroke="#FFF9EC" stroke-width="6.5" stroke-linecap="round" />
-                                <circle cx="-68.5" cy="22.2" r="3.4" fill="#FFF9EC" />
-                                <path d="M -50,51.8 A 72,72 0 0,1 -63,34.9" fill="none" stroke="#FFF9EC" stroke-width="6.5" stroke-linecap="round" />
-                            </g>
-                            <use href="#bubblePopBurstTemplate" class="bubble-burst-fx" />
-                        </g>
-                    </g>
-                </g>
-
-                <!-- 右側泡泡 4：右中下（約 1/4 超出右緣，與上下氣泡及垃圾桶皆保持安全間距） -->
-                <g class="bubble-unit" data-slot="4" data-side="right" data-edge-offset="42" data-base-y="530" transform="translate(1398, 530)" role="button" aria-label="小怪氣泡">
-                    <g class="bubble-travel-wrapper bubble-edge-right" style="animation-delay: 0.48s;">
-                        <g class="bubble-float-loop" style="animation-delay: -1.8s;">
-                            <g class="bubble-body-group">
-                                <circle cx="0" cy="0" r="94" fill="transparent" />
-                                <circle cx="0" cy="0" r="92.5" fill="none" stroke="#FFF9EC" stroke-width="3.2" />
-                                <g id="bubbleMonsterSlot_4" class="bubble-monster-slot" clip-path="url(#bubbleInnerClip)">
-                                    <image id="bubbleMonsterImg_4" x="-77.5" y="-77.5" width="155" height="155" preserveAspectRatio="xMidYMid meet" />
-                                </g>
-                                <path d="M 55.2,-46.3 A 72,72 0 0,1 66.8,-27" fill="none" stroke="#FFF9EC" stroke-width="6.5" stroke-linecap="round" />
-                                <circle cx="-68.5" cy="22.2" r="3.4" fill="#FFF9EC" />
-                                <path d="M -50,51.8 A 72,72 0 0,1 -63,34.9" fill="none" stroke="#FFF9EC" stroke-width="6.5" stroke-linecap="round" />
-                            </g>
-                            <use href="#bubblePopBurstTemplate" class="bubble-burst-fx" />
-                        </g>
-                    </g>
-                </g>
-
-                <!-- 右側泡泡 5：右下（部分超出右緣與下緣） -->
-                <g class="bubble-unit" data-slot="5" data-side="right" data-edge-offset="2" data-base-y="750" transform="translate(1438, 750)" role="button" aria-label="小怪氣泡">
-                    <g class="bubble-travel-wrapper bubble-edge-right" style="animation-delay: 0.58s;">
-                        <g class="bubble-float-loop" style="animation-delay: -3.0s;">
-                            <g class="bubble-body-group">
-                                <circle cx="0" cy="0" r="94" fill="transparent" />
-                                <circle cx="0" cy="0" r="92.5" fill="none" stroke="#FFF9EC" stroke-width="3.2" />
-                                <g id="bubbleMonsterSlot_5" class="bubble-monster-slot" clip-path="url(#bubbleInnerClip)">
-                                    <image id="bubbleMonsterImg_5" x="-77.5" y="-77.5" width="155" height="155" preserveAspectRatio="xMidYMid meet" />
-                                </g>
-                                <path d="M 55.2,-46.3 A 72,72 0 0,1 66.8,-27" fill="none" stroke="#FFF9EC" stroke-width="6.5" stroke-linecap="round" />
-                                <circle cx="-68.5" cy="22.2" r="3.4" fill="#FFF9EC" />
-                                <path d="M -50,51.8 A 72,72 0 0,1 -63,34.9" fill="none" stroke="#FFF9EC" stroke-width="6.5" stroke-linecap="round" />
-                            </g>
-                            <use href="#bubblePopBurstTemplate" class="bubble-burst-fx" />
                         </g>
                     </g>
                 </g>

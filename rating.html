@@ -301,14 +301,23 @@
             cursor: var(--cursor-default) !important;
         }
 
-        #inlineDesktopCommentTextarea {
+        #inlineDesktopCommentTextarea,
+        #inlineMobileCommentTextarea {
             user-select: text !important;
             -webkit-user-select: text !important;
             cursor: text !important;
             font-family: 'jf-openhuninn', 'Varela Round', 'Kosugi Maru', 'Noto Sans TC', sans-serif;
+            -webkit-appearance: none;
+            appearance: none;
         }
-        #inlineDesktopCommentTextarea::placeholder {
+        #inlineDesktopCommentTextarea::placeholder,
+        #inlineMobileCommentTextarea::placeholder {
             color: rgba(42, 52, 140, 0.36);
+        }
+        /* 避免 iOS Safari 對包覆 foreignObject 的 SVG <g> 套用 3D GPU 合成層導致輸入框錯位 */
+        #ratingMainStage:not(.is-completed) #mobileInlineCommentGroup .mobile-scatter-left {
+            transform: none;
+            will-change: auto;
         }
         #inlineDesktopCommentSubmitBtn {
             transition: transform 0.15s ease, background-color 0.18s ease;
@@ -1281,13 +1290,13 @@
                         <text id="inlineMobileCommentSavedHint" x="366" y="1126" fill="#2A348C" opacity="0" font-size="12" font-weight="900" letter-spacing="1" text-anchor="end" style="transition: opacity 0.22s ease;">✓ 已儲存</text>
                         <foreignObject x="58" y="1138" width="314" height="138">
                             <div xmlns="http://www.w3.org/1999/xhtml" id="inlineMobileCommentBox"
-                                 style="width:100%; height:100%; background:#FFFFFF; border:1.2px solid #2A348C; border-radius:16px; padding:11px 13px 10px 14px; display:flex; flex-direction:column; justify-content:space-between; box-sizing:border-box;">
+                                 style="position:relative; width:314px; height:138px; background:#FFFFFF; border:1.2px solid #2A348C; border-radius:16px; box-sizing:border-box; overflow:hidden; cursor:text;">
                                 <textarea id="inlineMobileCommentTextarea" maxlength="100" placeholder="留下想說的話..."
-                                          style="width:100%; flex:1; resize:none; border:none; outline:none; background:transparent; color:#2A348C; font-size:14px; font-weight:700; letter-spacing:0.1em; line-height:1.5; padding:0; margin:0;"></textarea>
-                                <div style="display:flex; align-items:center; justify-content:space-between; padding-top:4px;">
+                                          style="position:absolute; top:11px; left:14px; width:286px; height:84px; display:block; resize:none; border:none; outline:none; background:transparent; color:#2A348C; font-size:15px; font-weight:700; letter-spacing:0.1em; line-height:1.5; padding:0; margin:0; box-sizing:border-box; vertical-align:top;"></textarea>
+                                <div style="position:absolute; left:14px; right:12px; bottom:10px; height:32px; display:flex; align-items:center; justify-content:space-between; pointer-events:none;">
                                     <span id="inlineMobileCommentCount" style="color:rgba(42,52,140,0.34); font-size:11.5px; font-weight:800; letter-spacing:0.08em;"></span>
                                     <button id="inlineMobileCommentSubmitBtn" type="button" aria-label="儲存留言"
-                                            style="width:32px; height:32px; border-radius:9999px; background:#2A348C; border:none; display:flex; align-items:center; justify-content:center; padding:0; flex-shrink:0;">
+                                            style="pointer-events:auto; width:32px; height:32px; border-radius:9999px; background:#2A348C; border:none; display:flex; align-items:center; justify-content:center; padding:0; flex-shrink:0;">
                                         <svg viewBox="0 0 24 24" style="width:16px; height:16px; display:block;" fill="#FFFFFF">
                                             <path d="M 3.2,11.2 L 20.2,4.2 L 14.4,20.4 L 11.1,13.6 L 16.4,7.8 L 9.8,12.5 Z" />
                                         </svg>
@@ -4780,6 +4789,8 @@ function clearLegacyDeviceReporterId() {
             modalEl.classList.remove('hidden');
         }
 
+        let hasAutoScrolledToCardForFirstMonster = false;
+
         function spawnPlacedMonsterOnCanvas(monsterItem, imgUrl) {
             if (placedMonstersState.length >= MAX_PLACED_MONSTERS) {
                 openMonsterLimitModal();
@@ -4821,6 +4832,31 @@ function clearLegacyDeviceReporterId() {
 
             renderPlacedMonstersLayer();
 
+            // 手機版第一次選擇小怪時，自動平滑捲動至上方圖卡區，讓使用者立即看到擺設效果
+            if (window.innerWidth < 768 && !hasAutoScrolledToCardForFirstMonster) {
+                hasAutoScrolledToCardForFirstMonster = true;
+                const activeSceneEl = document.getElementById(
+                    currentSceneType === 'urinal' ? 'mobileSceneUrinalGroup' : 'mobileSceneStallGroup'
+                );
+                const stageEl = document.getElementById('ratingMainStage');
+                requestAnimationFrame(() => {
+                    try {
+                        if (activeSceneEl) {
+                            const rect = activeSceneEl.getBoundingClientRect();
+                            const deltaY = rect.top - 56;
+                            if (stageEl && stageEl.scrollHeight > stageEl.clientHeight + 4) {
+                                stageEl.scrollTo({ top: Math.max(0, stageEl.scrollTop + deltaY), behavior: 'smooth' });
+                            } else {
+                                window.scrollTo({ top: Math.max(0, window.scrollY + deltaY), behavior: 'smooth' });
+                            }
+                        } else {
+                            if (stageEl) stageEl.scrollTo({ top: 0, behavior: 'smooth' });
+                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                        }
+                    } catch (e) {}
+                });
+            }
+
         }
 
         function renderMonstersIntoLayer(layerEl) {
@@ -4832,13 +4868,14 @@ function clearLegacyDeviceReporterId() {
             placedMonstersState.forEach((m) => {
                 const isSelected = (m.uid === selectedPlacedMonsterUid);
                 const rootG = document.createElementNS(svgNs, 'g');
+                rootG.setAttribute('data-monster-uid', m.uid);
                 rootG.setAttribute('transform', `translate(${m.x.toFixed(1)}, ${m.y.toFixed(1)}) rotate(${m.rotation.toFixed(1)})`);
                 rootG.style.cursor = 'grab';
                 rootG.style.touchAction = 'none';
 
                 const halfBox = MONSTER_HALF_BOX * m.scale;
-                // 手機版移動小怪時，點擊與拖曳感應範圍放大 1/3 倍 (乘以 4/3)，視覺框線維持原尺寸
-                const hitHalfBox = isMobileLayer ? (halfBox * (4 / 3)) : halfBox;
+                // 整體拖曳感應範圍完整涵蓋整個選取方框 (halfBox * 2 × halfBox * 2)
+                const hitHalfBox = halfBox;
                 const imgHalf = MONSTER_IMG_HALF * m.scale;
 
                 const monsterImg = document.createElementNS(svgNs, 'image');
@@ -4856,7 +4893,8 @@ function clearLegacyDeviceReporterId() {
                 dragHitRect.setAttribute('y', (-hitHalfBox).toFixed(1));
                 dragHitRect.setAttribute('width', (hitHalfBox * 2).toFixed(1));
                 dragHitRect.setAttribute('height', (hitHalfBox * 2).toFixed(1));
-                dragHitRect.setAttribute('fill', 'transparent');
+                dragHitRect.setAttribute('fill', 'rgba(255, 255, 255, 0.001)');
+                dragHitRect.setAttribute('pointer-events', 'all');
                 dragHitRect.style.touchAction = 'none';
                 rootG.appendChild(dragHitRect);
 
@@ -4864,18 +4902,24 @@ function clearLegacyDeviceReporterId() {
                     if (isRatingCompletedState) return;
                     e.stopPropagation();
                     e.preventDefault();
+                    const wasAlreadySelected = (selectedPlacedMonsterUid === m.uid);
                     selectedPlacedMonsterUid = m.uid;
                     const startPt = clientToCanvasPoint(e.clientX, e.clientY, layerEl);
                     activeTransformSession = {
                         mode: 'move',
                         monster: m,
                         layerEl,
+                        pointerId: e.pointerId,
                         startSvgX: startPt.x,
                         startSvgY: startPt.y,
                         initialX: m.x,
                         initialY: m.y
                     };
-                    renderPlacedMonstersLayer();
+                    if (wasAlreadySelected) {
+                        try { dragHitRect.setPointerCapture(e.pointerId); } catch (err) {}
+                    } else {
+                        renderPlacedMonstersLayer();
+                    }
                 });
 
                 dragHitRect.addEventListener('wheel', (e) => {
@@ -5000,8 +5044,15 @@ function clearLegacyDeviceReporterId() {
             renderMonstersIntoLayer(mobilePlacedMonstersLayerEl);
         }
 
+        window.addEventListener('touchmove', (e) => {
+            if (activeTransformSession) {
+                e.preventDefault();
+            }
+        }, { passive: false });
+
         window.addEventListener('pointermove', (e) => {
             if (!activeTransformSession) return;
+            e.preventDefault();
             const pt = clientToCanvasPoint(e.clientX, e.clientY, activeTransformSession.layerEl);
             const m = activeTransformSession.monster;
             if (!m) return;
@@ -5012,7 +5063,10 @@ function clearLegacyDeviceReporterId() {
                 const dy = pt.y - activeTransformSession.startSvgY;
                 m.x = clampMonsterX(activeTransformSession.initialX + dx, m.scale);
                 m.y = Math.min(720, Math.max(40, activeTransformSession.initialY + dy));
-                renderPlacedMonstersLayer();
+                const nextTransform = `translate(${m.x.toFixed(1)}, ${m.y.toFixed(1)}) rotate(${m.rotation.toFixed(1)})`;
+                document.querySelectorAll(`g[data-monster-uid="${m.uid}"]`).forEach((gEl) => {
+                    gEl.setAttribute('transform', nextTransform);
+                });
             } else if (activeTransformSession.mode === 'rotate-scale') {
                 hasCanvasUnsavedChanges = true;
                 const dx = pt.x - m.x;
@@ -5021,17 +5075,22 @@ function clearLegacyDeviceReporterId() {
                 const curAngleDeg = Math.atan2(dy, dx) * (180 / Math.PI);
 
                 const scaleRatio = curDist / activeTransformSession.startDist;
-                m.scale = Math.min(3.5, Math.max(0.5, activeTransformSession.initialScale * scaleRatio));                m.x = clampMonsterX(m.x, m.scale);
+                m.scale = Math.min(3.5, Math.max(0.5, activeTransformSession.initialScale * scaleRatio));
+                m.x = clampMonsterX(m.x, m.scale);
 
                 const deltaAngle = curAngleDeg - activeTransformSession.startAngleDeg;
                 m.rotation = activeTransformSession.initialRotation + deltaAngle;
                 renderPlacedMonstersLayer();
             }
-        });
+        }, { passive: false });
 
-        window.addEventListener('pointerup', () => {
+        const finishMonsterTransformSession = () => {
+            if (!activeTransformSession) return;
             activeTransformSession = null;
-        });
+            renderPlacedMonstersLayer();
+        };
+        window.addEventListener('pointerup', finishMonsterTransformSession);
+        window.addEventListener('pointercancel', finishMonsterTransformSession);
 
         function getFormattedTodayDate() {
             const now = new Date();
@@ -6535,6 +6594,9 @@ function clearLegacyDeviceReporterId() {
             });
             inlineMobileCommentBoxEl?.addEventListener('click', (e) => {
                 e.stopPropagation();
+                if (!e.target.closest('#inlineMobileCommentSubmitBtn')) {
+                    inlineMobileCommentTextareaEl?.focus();
+                }
             });
             inlineMobileCommentTextareaEl?.addEventListener('input', () => {
                 hasCanvasUnsavedChanges = true;
