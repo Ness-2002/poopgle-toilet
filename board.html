@@ -123,6 +123,9 @@
         /* ========================================================= */
         /* 標題遊戲機 Pop 登場、雲朵與文字依序彈出、過場對焦動畫樣式     */
         /* ========================================================= */
+        #boardFinalSceneSvg:not(.is-layout-ready) {
+            opacity: 0 !important;
+        }
         #boardFinalSceneSvg,
         #monsterBoardView {
             opacity: 0.45;
@@ -928,7 +931,7 @@
                 </g>
             </defs>
 
-            <g id="pinkBirdCornerGroup">
+            <g id="pinkBirdCornerGroup" transform="translate(555.90, 168.90) scale(1.05000)">
                 <!-- 粉紅小鳥（位於右下角待機打電動，點擊切換彈吉他／打瞌睡／打電動） -->
                 <g id="pinkBirdCharacterGroup" role="button" aria-label="粉紅小鳥" style="pointer-events: auto;">
                     <g transform="translate(748.5, 550)">
@@ -2579,6 +2582,7 @@
                     const monsterBoardViewEl = document.getElementById('monsterBoardView');
                     if (monsterBoardViewEl) monsterBoardViewEl.style.opacity = initOpacity;
                 }
+                boardFinalSceneSvg?.classList.add('is-layout-ready');
             }
 
             applyBoardResponsiveLayout();
