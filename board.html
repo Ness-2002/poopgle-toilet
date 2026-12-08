@@ -123,13 +123,15 @@
         /* ========================================================= */
         /* 標題遊戲機 Pop 登場、雲朵與文字依序彈出、過場對焦動畫樣式     */
         /* ========================================================= */
-        #boardFinalSceneSvg {
+        #boardFinalSceneSvg,
+        #monsterBoardView {
             opacity: 0.45;
             filter: blur(11px);
             -webkit-filter: blur(11px);
         }
         @media (max-width: 767px) {
-            #boardFinalSceneSvg {
+            #boardFinalSceneSvg,
+            #monsterBoardView {
                 opacity: 0.95;
                 filter: blur(10px);
                 -webkit-filter: blur(10px);
@@ -818,7 +820,7 @@
             </defs>
         </svg>
 
-        <!-- 轉場完成後淡入顯示的左上角 LOGO 與上方置中公廁名稱 -->
+        <!-- 轉場完成後淡入顯示的左上角 LOGO（手機版右側附帶「變更公廁」按鈕） -->
         <div id="boardStageTopBar" class="hidden absolute inset-x-0 top-0 pointer-events-none z-50">
             <div class="w-full relative">
                 <a href="./index.html" id="boardStageLogoBtn"
@@ -826,21 +828,11 @@
                    title="回到有所味主頁">
                     <img alt="有所味 Logo" class="poogle-logo-img w-[105px] md:w-[130px] h-auto object-contain block" />
                 </a>
-                <!-- 手機版主選單：Logo 右側「變更公廁」按鈕 -->
+                <!-- Logo 右側「變更公廁」按鈕（手機版與電腦版共用） -->
                 <button id="openChangeToiletFromMobileMainBtn" type="button"
-                        class="md:hidden pointer-events-auto absolute top-[29px] left-[136px] z-50 h-[30px] px-3.5 rounded-full bg-white hover:bg-[#E8FAFF] border-[1.5px] border-[#80E4FF] text-[#2A348C] text-[12.5px] font-extrabold tracking-[0.14em] flex items-center justify-center transition-transform active:scale-95">
+                        class="pointer-events-auto absolute top-[29px] left-[136px] md:top-[22px] md:left-[calc(1.4%+144px)] z-50 h-[30px] md:h-[36px] px-3.5 md:px-5 rounded-full bg-white hover:bg-[#E8FAFF] border-[1.5px] md:border-[1.8px] border-[#80E4FF] text-[#2A348C] text-[12.5px] md:text-[15px] font-extrabold tracking-[0.14em] md:tracking-[0.16em] flex items-center justify-center transition-transform active:scale-95">
                     變更公廁
                 </button>
-                <!-- 電腦版上方置中：左側「變更公廁」按鈕 ＋ 目前公廁名稱（手機版改由下方兩門與小鳥廁間之間顯示） -->
-                <div class="hidden md:flex w-full pt-5 px-[165px] items-center justify-center gap-4 text-center pointer-events-none">
-                    <button id="openChangeToiletFromMainBtn" type="button"
-                            class="pointer-events-auto shrink-0 w-[134px] h-[36px] rounded-full bg-white hover:bg-[#E8FAFF] border-[1.8px] border-[#80E4FF] text-[#2A348C] text-[15px] font-extrabold tracking-[0.16em] flex items-center justify-center transition-transform active:scale-95">
-                        變更公廁
-                    </button>
-                    <h1 class="text-[#2A348C] text-[32px] lg:text-[36px] font-black tracking-[0.12em] leading-snug max-w-[700px] break-words">
-                        <span id="boardMainCurrentToiletTitle">定位最近公廁中...</span>
-                    </h1>
-                </div>
             </div>
         </div>
     </header>
@@ -902,16 +894,12 @@
     <main id="boardSceneContainer" class="flex-1 min-h-0 w-full relative overflow-hidden">
 
         <!-- =============================================================== -->
-        <!-- 圖層 A：過場後的「公廁現況板」正式場景（1:1 還原 現況板-26.svg）  -->
-        <!-- 初始為模糊預覽，隨遊戲機轉向縮小同步對焦清晰                     -->
+        <!-- 圖層 A：右下角粉紅小鳥（打電動／彈吉他／打瞌睡）＋對話框浮層      -->
+        <!-- 初始為模糊預覽，隨開頭遊戲機翻面縮小無縫銜接落入小鳥手中         -->
         <!-- =============================================================== -->
         <svg id="boardFinalSceneSvg" viewBox="0 0 1440 780" preserveAspectRatio="xMidYMid meet"
-             class="absolute inset-0 w-full h-full block z-0">
+             class="absolute inset-0 w-full h-full block z-20 pointer-events-none">
             <defs>
-                <clipPath id="middleStallFloorClip">
-                    <path d="M901.1,741.1H612c-6.7,0-12.2-5.5-12.2-12.2V119.1c0-6.7,5.5-12.2,12.2-12.2h289c6.7,0,12.2,5.5,12.2,12.2v609.8C913.2,735.6,907.8,741.1,901.1,741.1z" />
-                </clipPath>
-
                 <!-- 粉紅小鳥手中的 Nintenpoo 遊戲機背面元件（供過場飛入與最終靜態共用，確保 0 誤差銜接） -->
                 <g id="nintenpooBackUnitPaths">
                     <!-- 機背上半蓋 -->
@@ -940,31 +928,9 @@
                 </g>
             </defs>
 
-            <!-- 中門門框裁切遮罩（確保關門時邊角完全貼齊無外露） -->
-            <defs>
-                <clipPath id="middleDoorwayClip">
-                    <rect x="564.2" y="101.3" width="349.0" height="639.8" rx="23.3" />
-                </clipPath>
-            </defs>
-
-            <g clip-path="url(#middleDoorwayClip)">
-                <!-- 1. 中間開啟的廁間（薄荷白牆面、綠地板、坐式馬桶） -->
-                <g id="middleOpenStallGroup">
-                    <path d="M901.1,741.1H612c-6.7,0-12.2-5.5-12.2-12.2V119.1c0-6.7,5.5-12.2,12.2-12.2h289c6.7,0,12.2,5.5,12.2,12.2v609.8C913.2,735.6,907.8,741.1,901.1,741.1z"
-                          fill="#DCF9F3" />
-                    <g clip-path="url(#middleStallFloorClip)">
-                        <polyline points="597.1,736.7 663,671.4 844.2,671.4 910.6,736.4 910.6,796.5 592.5,796.5 602.5,736.4"
-                                  fill="#45E5AC" />
-                    </g>
-                    <ellipse cx="746.7" cy="487.3" rx="112.7" ry="134.6" fill="#FFF9EC" />
-                    <path d="M689.4,718.5H804c7.8,0,15.3-3,20.8-8.5c25.1-24.7,40.9-61,40.9-101.6c0-5.2-0.3-10.2-0.8-15.2c-1.5-15.3-14.4-26.9-29.8-26.9h-177c-15.4,0-28.2,11.6-29.8,26.9c-0.5,5-0.8,10.1-0.8,15.2c0,40.5,15.9,76.9,40.9,101.6C674.1,715.5,681.7,718.5,689.4,718.5z"
-                          fill="#FFF9EC" />
-                    <ellipse cx="747.1" cy="587.2" rx="118.7" ry="34.7" fill="#FFF9EC" stroke="#2A348C" stroke-width="1" />
-                    <ellipse cx="746.7" cy="587.2" rx="78.2" ry="21.3" fill="#80E4FF" stroke="#2A348C" stroke-width="1" />
-                </g>
-
-                <!-- 2. 坐在馬桶上的粉紅小鳥（待機打電動微動，點擊掉遊戲機並生氣關門） -->
-                <g id="pinkBirdCharacterGroup" role="button" aria-label="粉紅小鳥">
+            <g id="pinkBirdCornerGroup">
+                <!-- 粉紅小鳥（位於右下角待機打電動，點擊切換彈吉他／打瞌睡／打電動） -->
+                <g id="pinkBirdCharacterGroup" role="button" aria-label="粉紅小鳥" style="pointer-events: auto;">
                     <g transform="translate(748.5, 550)">
                         <g id="pinkBirdCatchBounceGroup">
                             <g transform="translate(-748.5, -550)">
@@ -1061,233 +1027,10 @@
                             <text id="pinkBirdSpeechLine1" x="754" y="194" text-anchor="middle" dominant-baseline="central"
                                   fill="#F26559" font-size="16.5" font-weight="400" letter-spacing="1.4">這裡可以看不同公廁的</text>
                             <text id="pinkBirdSpeechLine2" x="754" y="222" text-anchor="middle" dominant-baseline="central"
-                                  fill="#F26559" font-size="16.5" font-weight="400" letter-spacing="1.4">留言和近期小怪喔</text>
+                                  fill="#F26559" font-size="16.5" font-weight="400" letter-spacing="1.4">近期小怪喔</text>
                         </g>
                     </g>
                 </g>
-            </g>
-
-            <!-- 3. 左側「留言版」廁門、中間可動式廁門、右側「小怪現況版」廁門 -->
-            <g id="threeStallDoorsGroup">
-
-                <!-- 中門：預設向側邊敞開，小鳥生氣時用力關上、稍後再緩緩打開 -->
-                <g id="middleOpenDoorLeaf">
-                    <g id="middleDoorSlamShakeGroup">
-                        <!-- 底層綠鉸鏈（敞開時位於門側後方） -->
-                        <path d="M577.5,277.2h-24.2c-3.5,0-6.3-2.8-6.3-6.3v-41.1c0-3.5,2.8-6.3,6.3-6.3h24.2c3.5,0,6.3,2.8,6.3,6.3v41.1C583.8,274.4,581,277.2,577.5,277.2z" fill="#45E5AC" />
-                        <path d="M577.5,618.8h-24.2c-3.5,0-6.3-2.8-6.3-6.3v-41.1c0-3.5,2.8-6.3,6.3-6.3h24.2c3.5,0,6.3,2.8,6.3,6.3v41.1C583.8,616,581,618.8,577.5,618.8z" fill="#45E5AC" />
-
-                        <!-- 敞開時的側面門把（關門時收合） -->
-                        <g id="middleDoorSideHandle">
-                            <path d="M559.8,481.9c-2.4,0-4.4-2-4.4-4.4V458c0-2.4,2-4.4,4.4-4.4c2.4,0,4.4,2,4.4,4.4v19.6C564.2,480,562.2,481.9,559.8,481.9z" fill="#FFF9EC" stroke="#80E4FF" stroke-width="1" />
-                            <path d="M555.6,464c-4.7,0-8.6-3.9-8.6-8.6v-25.7c0-4.7,3.9-8.6,8.6-8.6h2.8c3.2,0,5.8,2.6,5.8,5.8v28.5C564.2,460.2,560.3,464,555.6,464z" fill="#FFF9EC" stroke="#80E4FF" stroke-width="1" />
-                        </g>
-
-                        <!-- 中門 3D 側邊厚度層 (#4FC3EB) -->
-                        <path id="middleDoorThicknessPath"
-                              d="M595.2,741.1h-23c-4.4,0-8-3.6-8-8V109.3c0-4.4,3.6-8,8-8h23c4.4,0,8,3.6,8,8v623.8C603.2,737.5,599.6,741.1,595.2,741.1z"
-                              fill="#4FC3EB" />
-
-                        <!-- 中門正面主體 (#80E4FF) -->
-                        <path id="middleDoorFrontPath"
-                              d="M595.2,741.1h-23c-4.4,0-8-3.6-8-8V109.3c0-4.4,3.6-8,8-8h23c4.4,0,8,3.6,8,8v623.8C603.2,737.5,599.6,741.1,595.2,741.1z"
-                              fill="#80E4FF" />
-
-                        <!-- 中門關上時露出的正面坐式馬桶圓章 -->
-                        <g id="middleDoorFrontEmblem" opacity="0">
-                            <circle cx="738.7" cy="236.8" r="65.5" fill="#FF99D3" />
-                            <path d="M711.1,254.4c0,0.4,0,0.8,0,1.1c0,16.9,12.4,30.6,27.7,30.6c15.3,0,27.7-13.7,27.7-30.6c0-0.4,0-0.8,0-1.1H711.1z" fill="#FFF9EC" />
-                            <ellipse cx="738.7" cy="254.4" rx="27.7" ry="15.8" fill="#FFF9EC" />
-                            <ellipse cx="738.7" cy="227.4" rx="27.7" ry="34.4" fill="#FFF9EC" />
-                            <ellipse cx="738.7" cy="254.4" rx="19.6" ry="10.3" fill="#80E4FF" />
-                        </g>
-
-                        <!-- 中門關上時露出的正面門把與使用中鎖頭 -->
-                        <g id="middleDoorFrontKnob" opacity="0">
-                            <path d="M853.5,475.7v-10.2c0-3.5,2.8-6.3,6.3-6.3h20.7c3.5,0,6.3,2.8,6.3,6.3v10.2c0,3.5-2.8,6.3-6.3,6.3h-20.7C856.3,481.9,853.5,479.1,853.5,475.7z" fill="#FFF9EC" />
-                            <circle cx="870.2" cy="445.9" r="24.7" fill="#FFF9EC" />
-                            <path d="M861,438.5c0-2.6,2.1-4.7,4.7-4.7h8.9c2.6,0,4.7,2.1,4.7,4.7c0,2.6-2.1,4.7-4.7,4.7h-8.9C863.1,443.3,861,441.1,861,438.5z" fill="#45E5AC" />
-                            <path d="M861,438.5c0-2.6,2.1-4.7,4.7-4.7h4.4v9.5h-4.4C863.1,443.3,861,441.1,861,438.5z" fill="#F26559" />
-                        </g>
-
-                        <!-- 關門後浮現於門板前緣的綠鉸鏈 -->
-                        <g id="middleDoorFrontHinges" opacity="0">
-                            <path d="M577.5,277.2h-24.2c-3.5,0-6.3-2.8-6.3-6.3v-41.1c0-3.5,2.8-6.3,6.3-6.3h24.2c3.5,0,6.3,2.8,6.3,6.3v41.1C583.8,274.4,581,277.2,577.5,277.2z" fill="#45E5AC" />
-                            <path d="M577.5,618.8h-24.2c-3.5,0-6.3-2.8-6.3-6.3v-41.1c0-3.5,2.8-6.3,6.3-6.3h24.2c3.5,0,6.3,2.8,6.3,6.3v41.1C583.8,616,581,618.8,577.5,618.8z" fill="#45E5AC" />
-                        </g>
-                    </g>
-                </g>
-
-                <!-- 左門：留言版（立體厚度微開＋淡藍色門縫＋上下分開的 2 個空白對話框） -->
-                <g id="doorMessageBoardGroup" class="board-interactive-door">
-                    <!-- 門後淡藍色內部空間 -->
-                    <path class="door-interior-bg"
-                          d="M471.4,741.1H188c-12.8,0-23.3-10.4-23.3-23.3V124.6c0-12.8,10.4-23.3,23.3-23.3h283.5c12.8,0,23.3,10.4,23.3,23.3v593.3C494.7,730.7,484.3,741.1,471.4,741.1z"
-                          fill="#D8F5FF" />
-
-                    <!-- 門板側邊立體厚度層 (#4FC3EB) -->
-                    <path id="leftDoorThicknessPath"
-                          d="M471.4,741.1H188c-12.8,0-23.3-10.4-23.3-23.3V124.6c0-12.8,10.4-23.3,23.3-23.3h283.5c12.8,0,23.3,10.4,23.3,23.3v593.3C494.7,730.7,484.3,741.1,471.4,741.1z"
-                          fill="#4FC3EB" />
-
-                    <!-- 門板正面主體 (#80E4FF) -->
-                    <path id="leftDoorFrontPath"
-                          d="M471.4,741.1H188c-12.8,0-23.3-10.4-23.3-23.3V124.6c0-12.8,10.4-23.3,23.3-23.3h283.5c12.8,0,23.3,10.4,23.3,23.3v593.3C494.7,730.7,484.3,741.1,471.4,741.1z"
-                          fill="#80E4FF" />
-
-                    <!-- 門上圓章與「留言版」文字 -->
-                    <g id="leftDoorEmblemGroup">
-                        <circle cx="329.7" cy="236.8" r="65.5" fill="#FF99D3" />
-                        <path d="M302.1,254.4c0,0.4,0,0.8,0,1.1c0,16.9,12.4,30.6,27.7,30.6c15.3,0,27.7-13.7,27.7-30.6c0-0.4,0-0.8,0-1.1H302.1z" fill="#FFF9EC" />
-                        <ellipse cx="329.7" cy="254.4" rx="27.7" ry="15.8" fill="#FFF9EC" />
-                        <ellipse cx="329.7" cy="227.4" rx="27.7" ry="34.4" fill="#FFF9EC" />
-                        <ellipse cx="329.7" cy="254.4" rx="19.6" ry="10.3" fill="#80E4FF" />
-                        <text id="leftDoorTitleText" x="329.7" y="352" text-anchor="middle" fill="#2A348C" font-size="26.4" font-weight="900">
-                          <tspan>留</tspan><tspan dx="4.4">言</tspan><tspan dx="4.4">板</tspan>
-                      </text>
-                    </g>
-
-                    <!-- 門把與立體側面厚度 -->
-                    <g id="leftDoorKnobGroup">
-                        <g id="leftKnobSideRim">
-                            <path d="M435,475.7v-10.2c0-3.5,2.8-6.3,6.3-6.3H462c3.5,0,6.3,2.8,6.3,6.3v10.2c0,3.5-2.8,6.3-6.3,6.3h-20.7C437.8,481.9,435,479.1,435,475.7z" fill="#E3DAC6" />
-                            <circle cx="451.7" cy="445.9" r="24.7" fill="#E3DAC6" />
-                        </g>
-                        <path d="M435,475.7v-10.2c0-3.5,2.8-6.3,6.3-6.3H462c3.5,0,6.3,2.8,6.3,6.3v10.2c0,3.5-2.8,6.3-6.3,6.3h-20.7C437.8,481.9,435,479.1,435,475.7z" fill="#FFF9EC" />
-                        <circle cx="451.7" cy="445.9" r="24.7" fill="#FFF9EC" />
-                        <path d="M442.5,438.5c0-2.6,2.1-4.7,4.7-4.7h8.9c2.6,0,4.7,2.1,4.7,4.7c0,2.6-2.1,4.7-4.7,4.7h-8.9C444.6,443.3,442.5,441.1,442.5,438.5z" fill="#45E5AC" />
-                        <path d="M442.5,438.5c0-2.6,2.1-4.7,4.7-4.7h4.4v9.5h-4.4C444.6,443.3,442.5,441.1,442.5,438.5z" fill="#F26559" />
-                    </g>
-
-                    <!-- 固定於門框左側的薄荷綠鉸鏈 -->
-                    <path d="M176.8,277.2h-24.2c-3.5,0-6.3-2.8-6.3-6.3v-41.1c0-3.5,2.8-6.3,6.3-6.3h24.2c3.5,0,6.3,2.8,6.3,6.3v41.1C183.1,274.4,180.3,277.2,176.8,277.2z" fill="#45E5AC" />
-                    <path d="M176.8,618.8h-24.2c-3.5,0-6.3-2.8-6.3-6.3v-41.1c0-3.5,2.8-6.3,6.3-6.3h24.2c3.5,0,6.3,2.8,6.3,6.3v41.1C183.1,616,180.3,618.8,176.8,618.8z" fill="#45E5AC" />
-
-                    <!-- 空白對話框 1：圓角方框造型（門把上方 y=360，先彈出） -->
-                    <g transform="translate(455, 360)">
-                        <g id="leftDoorSpeechBubble1">
-                            <path d="M 28,-6
-                                     L 2,6
-                                     L 10,-9
-                                     A 15,15 0 0,1 4,-21
-                                     L 4,-50
-                                     A 15,15 0 0,1 19,-65
-                                     L 87,-65
-                                     A 15,15 0 0,1 102,-50
-                                     L 102,-21
-                                     A 15,15 0 0,1 87,-6
-                                     Z"
-                                  fill="#FFFFFF" stroke="#2A348C" stroke-width="1.8"
-                                  stroke-linejoin="round" stroke-linecap="round" />
-                        </g>
-                    </g>
-
-                    <!-- 空白對話框 2：蓬鬆雲朵造型（門把下方 y=514，稍稍延遲彈出） -->
-                    <g transform="translate(456, 514)">
-                        <g id="leftDoorSpeechBubble2">
-                            <path d="M 12.71,-5.75
-                                     A 16.5,16.5 0 0,1 31.73,-29.81
-                                     A 18.5,18.5 0 0,1 63.04,-31.78
-                                     A 17.0,17.0 0 0,1 89.56,-14.14
-                                     A 16.5,16.5 0 0,1 80.95,17.37
-                                     A 17.5,17.5 0 0,1 49.23,22.39
-                                     A 16.0,16.0 0 0,1 22.78,15.94
-                                     Q 13,17 1,10
-                                     Q 11,1 12.71,-5.75 Z"
-                                  fill="#FFFFFF" stroke="#2A348C" stroke-width="1.8"
-                                  stroke-linejoin="round" stroke-linecap="round" />
-                        </g>
-                    </g>
-
-                    <!-- 固定範圍透明感應層 -->
-                    <rect x="164.7" y="101.3" width="330" height="639.8" rx="23.3" fill="transparent" />
-                </g>
-                <!-- 右門：小怪現況版（立體厚度微開＋3 倍大小隨機小怪探頭至米色背景之上） -->
-                <g id="doorMonsterStatusGroup" class="board-interactive-door">
-                    <defs>
-                        <!-- 左側貼齊門內防止穿幫，右側完全開放讓小怪探頭在米色背景 (#FFF9EC) 之上 -->
-                        <clipPath id="rightMonsterPeekClip">
-                            <path d="M 975,118 L 1225,118 L 1225,-40 L 1650,-40 L 1650,820 L 1225,820 L 1225,724 L 975,724 Z" />
-                        </clipPath>
-                    </defs>
-
-                    <!-- 門後淡藍色內部空間 -->
-                    <path class="door-interior-bg"
-                          d="M1270.4,741.1H987c-12.8,0-23.3-10.4-23.3-23.3V124.6c0-12.8,10.4-23.3,23.3-23.3h283.5c12.8,0,23.3,10.4,23.3,23.3v593.3C1293.7,730.7,1283.3,741.1,1270.4,741.1z"
-                          fill="#D8F5FF" />
-
-                    <!-- 縮小三分之一 (240x240) 的隨機偷看小怪（探頭延伸於米色背景之上） -->
-                    <g class="door-peek-monster-wrap" clip-path="url(#rightMonsterPeekClip)">
-                        <g id="rightDoorPeekMonsterMover" transform="translate(1125, 560) rotate(0)">
-                            <image id="rightDoorPeekMonsterImg" x="-120" y="-240" width="240" height="240"
-                                   preserveAspectRatio="xMidYMid meet" class="hidden" />
-                            <!-- 同步縮小三分之一的離線備援小怪圖示 -->
-                            <g id="rightDoorPeekMonsterFallback" transform="translate(0, -120) scale(1.5)">
-                                <path d="M -30,-74 L 30,-74 Q 36,-74 36,-66 L 36,-54 L 46,-54 Q 56,-54 56,-42 L 56,64 Q 56,76 44,76 L -44,76 Q -56,76 -56,64 L -56,-42 Q -56,-54 -46,-54 L -36,-54 L -36,-66 Q -36,-74 -30,-74 Z"
-                                      fill="#FF8AD0" stroke="#2A348C" stroke-width="1.8" stroke-linejoin="round" />
-                                <rect x="-42" y="-34" width="84" height="96" rx="6" fill="#C9F7FF" stroke="#2A348C" stroke-width="1.8" />
-                                <ellipse cx="-10" cy="-58" rx="8.5" ry="7.5" fill="#FFFFFF" stroke="#2A348C" stroke-width="1.8" />
-                                <ellipse cx="10" cy="-58" rx="8.5" ry="7.5" fill="#FFFFFF" stroke="#2A348C" stroke-width="1.8" />
-                                <circle cx="-7" cy="-58" r="4" fill="#2A348C" />
-                                <circle cx="11" cy="-58" r="4" fill="#2A348C" />
-                                <path d="M -16,-43 Q 0,-49 16,-43 Q 12,-33 -12,-33 Z" fill="#F25C50" stroke="#2A348C" stroke-width="1.8" stroke-linejoin="round" />
-                            </g>
-                        </g>
-                    </g>
-
-                    <!-- 門板側邊立體厚度層 (#4FC3EB，自然遮住門內小怪下半身) -->
-                    <path id="rightDoorThicknessPath"
-                          d="M1270.4,741.1H987c-12.8,0-23.3-10.4-23.3-23.3V124.6c0-12.8,10.4-23.3,23.3-23.3h283.5c12.8,0,23.3,10.4,23.3,23.3v593.3C1293.7,730.7,1283.3,741.1,1270.4,741.1z"
-                          fill="#4FC3EB" />
-
-                    <!-- 門板正面主體 (#80E4FF) -->
-                    <path id="rightDoorFrontPath"
-                          d="M1270.4,741.1H987c-12.8,0-23.3-10.4-23.3-23.3V124.6c0-12.8,10.4-23.3,23.3-23.3h283.5c12.8,0,23.3,10.4,23.3,23.3v593.3C1293.7,730.7,1283.3,741.1,1270.4,741.1z"
-                          fill="#80E4FF" />
-
-                    <!-- 門上圓章與「小怪現況版」文字 -->
-                    <g id="rightDoorEmblemGroup">
-                        <circle cx="1128.7" cy="236.8" r="65.5" fill="#45E5AC" />
-                        <path d="M1126.5,241.9c0-0.3,0-0.6,0-0.9c0-12.9-9.4-23.3-21-23.3c-11.6,0-21,10.4-21,23.3c0,0.3,0,0.6,0,0.9H1126.5z" fill="#FFF9EC" />
-                        <path d="M1167.2,255.7H1092c-4.2,0-7.6-3.4-7.6-7.6v-7h82.8c3.2,0,5.7,2.6,5.7,5.7v3.1C1173,253.2,1170.4,255.7,1167.2,255.7z" fill="#FFF9EC" />
-                        <text id="rightDoorTitleText" x="1128.7" y="352" text-anchor="middle" fill="#2A348C" font-size="26.4" font-weight="900">
-                          <tspan>小</tspan><tspan dx="4.4">怪</tspan><tspan dx="4.4">現</tspan><tspan dx="4.4">況</tspan><tspan dx="4.4">板</tspan>
-                      </text>
-                    </g>
-
-                    <!-- 門把與立體側面厚度 -->
-                    <g id="rightDoorKnobGroup">
-                        <g id="rightKnobSideRim">
-                            <path d="M1234,475.7v-10.2c0-3.5,2.8-6.3,6.3-6.3h20.7c3.5,0,6.3,2.8,6.3,6.3v10.2c0,3.5-2.8,6.3-6.3,6.3h-20.7C1236.9,481.9,1234,479.1,1234,475.7z" fill="#E3DAC6" />
-                            <circle cx="1250.7" cy="445.9" r="24.7" fill="#E3DAC6" />
-                        </g>
-                        <path d="M1234,475.7v-10.2c0-3.5,2.8-6.3,6.3-6.3h20.7c3.5,0,6.3,2.8,6.3,6.3v10.2c0,3.5-2.8,6.3-6.3,6.3h-20.7C1236.9,481.9,1234,479.1,1234,475.7z" fill="#FFF9EC" />
-                        <circle cx="1250.7" cy="445.9" r="24.7" fill="#FFF9EC" />
-                        <path d="M1241.5,438.5c0-2.6,2.1-4.7,4.7-4.7h8.9c2.6,0,4.7,2.1,4.7,4.7c0,2.6-2.1,4.7-4.7,4.7h-8.9C1243.6,443.3,1241.5,441.1,1241.5,438.5z" fill="#45E5AC" />
-                    </g>
-
-                    <!-- 固定於門框左側的薄荷綠鉸鏈 -->
-                    <path d="M975.8,277.2h-24.2c-3.5,0-6.3-2.8-6.3-6.3v-41.1c0-3.5,2.8-6.3,6.3-6.3h24.2c3.5,0,6.3,2.8,6.3,6.3v41.1C982.1,274.4,979.3,277.2,975.8,277.2z" fill="#45E5AC" />
-                    <path d="M975.8,618.8h-24.2c-3.5,0-6.3-2.8-6.3-6.3v-41.1c0-3.5,2.8-6.3,6.3-6.3h24.2c3.5,0,6.3,2.8,6.3,6.3v41.1C982.1,616,979.3,618.8,975.8,618.8z" fill="#45E5AC" />
-
-                    <!-- 固定範圍透明感應層 -->
-                    <rect x="963.7" y="101.3" width="330" height="639.8" rx="23.3" fill="transparent" />
-                </g>
-
-            </g>
-
-            <!-- 手機版限定：兩扇上方小門與下方小鳥廁間之間的置中「公廁名稱」（點擊可開啟變更公廁） -->
-            <g id="mobileCenterToiletTitleGroup" class="hidden cursor-pointer" role="button" tabindex="0" aria-label="變更公廁">
-                <rect x="70" y="684" width="800" height="90" fill="transparent" />
-                <text id="mobileBoardMainToiletTitle" x="470" y="746" text-anchor="middle" fill="#2A348C" font-size="50" font-weight="900" letter-spacing="8">定位最近公廁中...</text>
-            </g>
-
-            <!-- 4. 右上角 LIVE 狀態膠囊 -->
-            <g id="liveBadgeGroup">
-                <path d="M1373,62.7H1319c-7.7,0-13.9-6.2-13.9-13.9v0c0-7.7,6.2-13.9,13.9-13.9h53.9c7.7,0,13.9,6.2,13.9,13.9v0C1386.9,56.4,1380.7,62.7,1373,62.7z"
-                      fill="#F26559" />
-                <circle id="liveStatusDot" cx="1319.1" cy="49" r="3.5" fill="#80E4FF" stroke="#FFFFFF" stroke-width="2" />
-                <text x="1328.6" y="55.6" fill="#FFFFFF" font-size="18.6" font-weight="900" letter-spacing="1">LIVE</text>
             </g>
         </svg>
 
@@ -1296,7 +1039,7 @@
         <!-- 依序播放：雲朵 Pop ➔ 公廁現況板依序 Pop ➔ START ➔ 轉向縮小入鳥手 -->
         <!-- =============================================================== -->
         <svg id="consoleTitleStage" viewBox="0 0 1440 780" preserveAspectRatio="xMidYMid meet"
-             class="absolute inset-0 w-full h-full block z-10 pointer-events-none">
+             class="absolute inset-0 w-full h-full block z-30 pointer-events-none">
             <defs>
                 <clipPath id="bottomScreenClip">
                     <rect x="273.6" y="468.6" width="398.5" height="283.0" rx="8" />
@@ -1593,183 +1336,10 @@
             </g>
         </svg>
 
-    <!-- =============================================================== -->
-        <!-- 圖層 C：點擊左門進入的「留言版」畫面（保留 Navbar、隱藏 Logo）   -->
         <!-- =============================================================== -->
-        <section id="messageBoardView" class="hidden absolute inset-0 z-20 w-full h-full flex flex-col overflow-hidden bg-[#FFF9EC]">
-
-            <!-- 背景模糊三扇門插畫層 -->
-            <div class="absolute inset-0 pointer-events-none select-none overflow-hidden" style="filter: blur(11px); -webkit-filter: blur(11px); opacity: 0.48;">
-                <svg viewBox="0 0 1440 780" preserveAspectRatio="xMidYMid meet" class="w-full h-full">
-                    <!-- 左門模糊底圖 -->
-                    <rect x="146" y="223" width="37" height="54" rx="6" fill="#45E5AC" />
-                    <rect x="146" y="565" width="37" height="54" rx="6" fill="#45E5AC" />
-                    <rect x="164.7" y="101.3" width="330" height="639.8" rx="23.3" fill="#80E4FF" />
-                    <circle cx="329.7" cy="236.8" r="65.5" fill="#FF99D3" />
-                    <ellipse cx="329.7" cy="227.4" rx="27.7" ry="34.4" fill="#FFF9EC" />
-                    <ellipse cx="329.7" cy="254.4" rx="27.7" ry="26" fill="#FFF9EC" />
-                    <ellipse cx="329.7" cy="254.4" rx="19.6" ry="10.3" fill="#80E4FF" />
-                    <circle cx="451.7" cy="445.9" r="24.7" fill="#FFF9EC" />
-
-                    <!-- 中門模糊底圖 -->
-                    <!-- 修改後：中門模糊底圖（與主頁面小雞廁間一致的粉色坐式馬桶標誌） -->
-                    <rect x="546" y="223" width="37" height="54" rx="6" fill="#45E5AC" />
-                    <rect x="546" y="565" width="37" height="54" rx="6" fill="#45E5AC" />
-                    <rect x="564.2" y="101.3" width="330" height="639.8" rx="23.3" fill="#80E4FF" />
-                    <circle cx="729.2" cy="236.8" r="65.5" fill="#FF99D3" />
-                    <path d="M701.6,254.4c0,0.4,0,0.8,0,1.1c0,16.9,12.4,30.6,27.7,30.6c15.3,0,27.7-13.7,27.7-30.6c0-0.4,0-0.8,0-1.1H701.6z" fill="#FFF9EC" />
-                    <ellipse cx="729.2" cy="254.4" rx="27.7" ry="15.8" fill="#FFF9EC" />
-                    <ellipse cx="729.2" cy="227.4" rx="27.7" ry="34.4" fill="#FFF9EC" />
-                    <ellipse cx="729.2" cy="254.4" rx="19.6" ry="10.3" fill="#80E4FF" />
-                    <rect x="834.5" y="459.2" width="33.3" height="22.7" rx="6.3" fill="#FFF9EC" />
-                    <circle cx="851.2" cy="445.9" r="24.7" fill="#FFF9EC" />
-                    <rect x="842" y="433.8" width="18.3" height="9.5" rx="4.7" fill="#45E5AC" />
-                    <path d="M842,438.5c0-2.6,2.1-4.7,4.7-4.7h4.4v9.5h-4.4C844.1,443.3,842,441.1,842,438.5z" fill="#F26559" />
-
-                    <!-- 修改後：右門模糊底圖（維持與主頁面一致的綠色蹲式馬桶標誌） -->
-                    <rect x="945" y="223" width="37" height="54" rx="6" fill="#45E5AC" />
-                    <rect x="945" y="565" width="37" height="54" rx="6" fill="#45E5AC" />
-                    <rect x="963.7" y="101.3" width="330" height="639.8" rx="23.3" fill="#80E4FF" />
-                    <circle cx="1128.7" cy="236.8" r="65.5" fill="#45E5AC" />
-                    <path d="M1126.5,241.9c0-0.3,0-0.6,0-0.9c0-12.9-9.4-23.3-21-23.3c-11.6,0-21,10.4-21,23.3c0,0.3,0,0.6,0,0.9H1126.5z" fill="#FFF9EC" />
-                    <path d="M1167.2,255.7H1092c-4.2,0-7.6-3.4-7.6-7.6v-7h82.8c3.2,0,5.7,2.6,5.7,5.7v3.1C1173,253.2,1170.4,255.7,1167.2,255.7z" fill="#FFF9EC" />
-                    <rect x="1234" y="459.2" width="33.3" height="22.7" rx="6.3" fill="#FFF9EC" />
-                    <circle cx="1250.7" cy="445.9" r="24.7" fill="#FFF9EC" />
-                    <rect x="1241.5" y="433.8" width="18.3" height="9.5" rx="4.7" fill="#45E5AC" />
-                </svg>
-            </div>
-
-            <!-- 頂部資訊列：左上「變更公廁＋返回」（手機橫排／電腦上下排列）＋ 中央公廁名稱與四顆星等 -->
-            <div class="relative z-10 w-full max-w-[1440px] mx-auto pt-4 sm:pt-6 px-4 sm:px-10 shrink-0">
-                <div class="flex items-start justify-start gap-2 md:pointer-events-none">
-                    <!-- 左上角：手機版左右並排，電腦版「返回」擺在「變更公廁」下方 -->
-                    <div class="relative flex flex-row md:flex-col items-center md:items-start gap-2 sm:gap-2.5 shrink-0 md:pointer-events-auto z-20">
-                        <button id="openChangeToiletModalBtn" type="button"
-                                class="w-[116px] sm:w-[150px] h-[34px] sm:h-[38px] rounded-full bg-white hover:bg-[#E8FAFF] border-[1.8px] border-[#80E4FF] text-[#2A348C] text-xs sm:text-[15px] font-extrabold tracking-[0.16em] flex items-center justify-center transition-transform active:scale-95">
-                            變更公廁
-                        </button>
-                        <button id="backFromMessageBoardBtn" type="button"
-                                class="w-[116px] sm:w-[150px] h-[34px] sm:h-[38px] rounded-full bg-white hover:bg-[#E8FAFF] border-[1.8px] border-[#80E4FF] text-[#2A348C] text-xs sm:text-[15px] font-extrabold tracking-[0.24em] flex items-center justify-center transition-transform active:scale-95">
-                            返回
-                        </button>
-                    </div>
-                </div>
-
-                <!-- 中央：目前公廁標題（後方加上 1/2 字型大小的 |留言板）＋ 四項圓潤星星評分 -->
-                <div class="mt-3 md:-mt-[86px] flex flex-col items-center text-center px-2 md:px-[165px]">
-                    <h1 class="text-[#2A348C] text-[22px] sm:text-[32px] lg:text-[36px] font-black tracking-[0.12em] leading-snug max-w-[92vw] sm:max-w-[780px] break-words">
-                        <span id="mbCurrentToiletTitle">定位最近公廁中...</span><span style="font-size: 0.5em;" class="font-black tracking-[0.12em] ml-1.5 align-middle whitespace-nowrap">|留言板</span>
-                    </h1>
-
-                    <!-- 四顆立體五角星（依星等數字動態顯示黃色填滿程度）：整潔衛生 / 環境明亮 / 設備完善 / 空間寬敞 -->
-                    <div class="mt-2.5 sm:mt-3 flex items-center justify-center gap-[13px] sm:gap-[22px]">
-                        <!-- 1. 整潔衛生 -->
-                        <div class="flex flex-col items-center">
-                            <svg viewBox="2.8 6.5 42 42.5" class="w-[58px] h-[58px] sm:w-[69px] sm:h-[69px] overflow-visible">
-                                <defs>
-                                    <clipPath id="mbStarInteriorClip" clipPathUnits="userSpaceOnUse">
-                                        <path d="M26.6,9.2l5.7,7.3l8.7,3.1c2.2,0.8,3,3.4,1.7,5.3l-5.2,7.6l-0.3,9.2c-0.1,2.3-2.3,3.9-4.5,3.3l-8.9-2.6l-8.9,2.6c-2.2,0.6-4.4-1-4.5-3.3l-0.3-9.2L4.9,25c-1.3-1.9-0.4-4.5,1.7-5.3l8.7-3.1L21,9.2C22.4,7.4,25.1,7.4,26.6,9.2z" />
-                                    </clipPath>
-                                </defs>
-                                <!-- 深藍立體底影 -->
-                                
-                                <!-- 未填滿處白色底星 -->
-                                <path d="M26.6,9.2l5.7,7.3l8.7,3.1c2.2,0.8,3,3.4,1.7,5.3l-5.2,7.6l-0.3,9.2c-0.1,2.3-2.3,3.9-4.5,3.3l-8.9-2.6l-8.9,2.6c-2.2,0.6-4.4-1-4.5-3.3l-0.3-9.2L4.9,25c-1.3-1.9-0.4-4.5,1.7-5.3l8.7-3.1L21,9.2C22.4,7.4,25.1,7.4,26.6,9.2z"
-                                      fill="#FFFFFF" />
-                                <!-- 依分數高低動態填滿的黃色圖層 -->
-                                <g clip-path="url(#mbStarInteriorClip)">
-                                    <rect id="mbStarFill_clean" x="2" y="44.2" width="45" height="0" fill="#F3EF84" />
-                                </g>
-                                <!-- 最上層深藍邊框與文字（不被填色壓線） -->
-                                <path d="M26.6,9.2l5.7,7.3l8.7,3.1c2.2,0.8,3,3.4,1.7,5.3l-5.2,7.6l-0.3,9.2c-0.1,2.3-2.3,3.9-4.5,3.3l-8.9-2.6l-8.9,2.6c-2.2,0.6-4.4-1-4.5-3.3l-0.3-9.2L4.9,25c-1.3-1.9-0.4-4.5,1.7-5.3l8.7-3.1L21,9.2C22.4,7.4,25.1,7.4,26.6,9.2z"
-                                      fill="none" stroke="#2A348C" stroke-width="1.8" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-miterlimit="10" />
-                                <text x="23.8" y="22.8" text-anchor="middle" dominant-baseline="central" fill="#2A348C" font-size="7.5" font-weight="900">
-                                    <tspan>整</tspan><tspan dx="0.8">潔</tspan>
-                                </text>
-                                <text x="23.8" y="31.8" text-anchor="middle" dominant-baseline="central" fill="#2A348C" font-size="7.5" font-weight="900">
-                                    <tspan>衛</tspan><tspan dx="0.8">生</tspan>
-                                </text>
-                            </svg>
-                            <span id="mbScoreClean" class="mt-1 text-[#2A348C] text-[15px] sm:text-[18px] font-black tracking-wider leading-none">--</span>
-                        </div>
-
-                        <!-- 2. 環境明亮 -->
-                        <div class="flex flex-col items-center">
-                            <svg viewBox="2.8 6.5 42 42.5" class="w-[58px] h-[58px] sm:w-[69px] sm:h-[69px] overflow-visible">
-                                
-                                <path d="M26.6,9.2l5.7,7.3l8.7,3.1c2.2,0.8,3,3.4,1.7,5.3l-5.2,7.6l-0.3,9.2c-0.1,2.3-2.3,3.9-4.5,3.3l-8.9-2.6l-8.9,2.6c-2.2,0.6-4.4-1-4.5-3.3l-0.3-9.2L4.9,25c-1.3-1.9-0.4-4.5,1.7-5.3l8.7-3.1L21,9.2C22.4,7.4,25.1,7.4,26.6,9.2z"
-                                      fill="#FFFFFF" />
-                                <g clip-path="url(#mbStarInteriorClip)">
-                                    <rect id="mbStarFill_light" x="2" y="44.2" width="45" height="0" fill="#F3EF84" />
-                                </g>
-                                <path d="M26.6,9.2l5.7,7.3l8.7,3.1c2.2,0.8,3,3.4,1.7,5.3l-5.2,7.6l-0.3,9.2c-0.1,2.3-2.3,3.9-4.5,3.3l-8.9-2.6l-8.9,2.6c-2.2,0.6-4.4-1-4.5-3.3l-0.3-9.2L4.9,25c-1.3-1.9-0.4-4.5,1.7-5.3l8.7-3.1L21,9.2C22.4,7.4,25.1,7.4,26.6,9.2z"
-                                      fill="none" stroke="#2A348C" stroke-width="1.8" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-miterlimit="10" />
-                                <text x="23.8" y="22.8" text-anchor="middle" dominant-baseline="central" fill="#2A348C" font-size="7.5" font-weight="900">
-                                    <tspan>環</tspan><tspan dx="0.8">境</tspan>
-                                </text>
-                                <text x="23.8" y="31.8" text-anchor="middle" dominant-baseline="central" fill="#2A348C" font-size="7.5" font-weight="900">
-                                    <tspan>明</tspan><tspan dx="0.8">亮</tspan>
-                                </text>
-                            </svg>
-                            <span id="mbScoreLight" class="mt-1 text-[#2A348C] text-[15px] sm:text-[18px] font-black tracking-wider leading-none">--</span>
-                        </div>
-
-                        <!-- 3. 設備完善 -->
-                        <div class="flex flex-col items-center">
-                            <svg viewBox="2.8 6.5 42 42.5" class="w-[58px] h-[58px] sm:w-[69px] sm:h-[69px] overflow-visible">
-                                
-                                <path d="M26.6,9.2l5.7,7.3l8.7,3.1c2.2,0.8,3,3.4,1.7,5.3l-5.2,7.6l-0.3,9.2c-0.1,2.3-2.3,3.9-4.5,3.3l-8.9-2.6l-8.9,2.6c-2.2,0.6-4.4-1-4.5-3.3l-0.3-9.2L4.9,25c-1.3-1.9-0.4-4.5,1.7-5.3l8.7-3.1L21,9.2C22.4,7.4,25.1,7.4,26.6,9.2z"
-                                      fill="#FFFFFF" />
-                                <g clip-path="url(#mbStarInteriorClip)">
-                                    <rect id="mbStarFill_equip" x="2" y="44.2" width="45" height="0" fill="#F3EF84" />
-                                </g>
-                                <path d="M26.6,9.2l5.7,7.3l8.7,3.1c2.2,0.8,3,3.4,1.7,5.3l-5.2,7.6l-0.3,9.2c-0.1,2.3-2.3,3.9-4.5,3.3l-8.9-2.6l-8.9,2.6c-2.2,0.6-4.4-1-4.5-3.3l-0.3-9.2L4.9,25c-1.3-1.9-0.4-4.5,1.7-5.3l8.7-3.1L21,9.2C22.4,7.4,25.1,7.4,26.6,9.2z"
-                                      fill="none" stroke="#2A348C" stroke-width="1.8" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-miterlimit="10" />
-                                <text x="23.8" y="22.8" text-anchor="middle" dominant-baseline="central" fill="#2A348C" font-size="7.5" font-weight="900">
-                                    <tspan>設</tspan><tspan dx="0.8">備</tspan>
-                                </text>
-                                <text x="23.8" y="31.8" text-anchor="middle" dominant-baseline="central" fill="#2A348C" font-size="7.5" font-weight="900">
-                                    <tspan>完</tspan><tspan dx="0.8">善</tspan>
-                                </text>
-                            </svg>
-                            <span id="mbScoreEquip" class="mt-1 text-[#2A348C] text-[15px] sm:text-[18px] font-black tracking-wider leading-none">--</span>
-                        </div>
-
-                        <!-- 4. 空間寬敞 -->
-                        <div class="flex flex-col items-center">
-                            <svg viewBox="2.8 6.5 42 42.5" class="w-[58px] h-[58px] sm:w-[69px] sm:h-[69px] overflow-visible">
-                                
-                                <path d="M26.6,9.2l5.7,7.3l8.7,3.1c2.2,0.8,3,3.4,1.7,5.3l-5.2,7.6l-0.3,9.2c-0.1,2.3-2.3,3.9-4.5,3.3l-8.9-2.6l-8.9,2.6c-2.2,0.6-4.4-1-4.5-3.3l-0.3-9.2L4.9,25c-1.3-1.9-0.4-4.5,1.7-5.3l8.7-3.1L21,9.2C22.4,7.4,25.1,7.4,26.6,9.2z"
-                                      fill="#FFFFFF" />
-                                <g clip-path="url(#mbStarInteriorClip)">
-                                    <rect id="mbStarFill_space" x="2" y="44.2" width="45" height="0" fill="#F3EF84" />
-                                </g>
-                                <path d="M26.6,9.2l5.7,7.3l8.7,3.1c2.2,0.8,3,3.4,1.7,5.3l-5.2,7.6l-0.3,9.2c-0.1,2.3-2.3,3.9-4.5,3.3l-8.9-2.6l-8.9,2.6c-2.2,0.6-4.4-1-4.5-3.3l-0.3-9.2L4.9,25c-1.3-1.9-0.4-4.5,1.7-5.3l8.7-3.1L21,9.2C22.4,7.4,25.1,7.4,26.6,9.2z"
-                                      fill="none" stroke="#2A348C" stroke-width="1.8" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-miterlimit="10" />
-                                <text x="23.8" y="22.8" text-anchor="middle" dominant-baseline="central" fill="#2A348C" font-size="7.5" font-weight="900">
-                                    <tspan>空</tspan><tspan dx="0.8">間</tspan>
-                                </text>
-                                <text x="23.8" y="31.8" text-anchor="middle" dominant-baseline="central" fill="#2A348C" font-size="7.5" font-weight="900">
-                                    <tspan>寬</tspan><tspan dx="0.8">敞</tspan>
-                                </text>
-                            </svg>
-                            <span id="mbScoreSpace" class="mt-1 text-[#2A348C] text-[15px] sm:text-[18px] font-black tracking-wider leading-none">--</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 下方聊天室動態留言區：新留言出現時，較早留言會慢慢往上移動覆蓋並降低透明度 -->
-            <div id="mbChatStreamStage" class="relative z-10 w-full max-w-[1440px] mx-auto flex-1 min-h-0 overflow-hidden">
-                <!-- 由 JS 動態渲染與推移對話框 -->
-            </div>
-
-        </section>
-
-    <!-- =============================================================== -->
-        <!-- 圖層 D：點擊右門進入的「小怪板」畫面（24 小時內出現小怪悠哉散步） -->
+        <!-- 圖層 C：公廁現況板主畫面「小怪板」（24 小時內出現小怪悠哉散步）    -->
         <!-- =============================================================== -->
-        <section id="monsterBoardView" class="hidden absolute inset-0 z-20 w-full h-full flex flex-col overflow-hidden bg-[#FFF9EC]">
+        <section id="monsterBoardView" class="absolute inset-0 z-10 w-full h-full flex flex-col overflow-hidden bg-[#FFF9EC]">
 
             <!-- 小怪專屬「白邊貼紙＋深藍細線」SVG 濾鏡 -->
             <svg class="fixed top-0 left-0 w-0 h-0 pointer-events-none overflow-hidden" aria-hidden="true">
@@ -1844,22 +1414,9 @@
                 <!-- 由 JS 動態生成 24 小時內出現的散步小怪 -->
             </div>
 
-            <!-- 頂部資訊列：左上「變更公廁＋返回」（手機橫排／電腦上下排列）＋ 中央「公廁名稱|小怪板」與四顆星等 -->
+            <!-- 頂部資訊列：中央「公廁名稱|小怪板」與四顆星等（左上 Logo 與「變更公廁」由上方 TopBar 顯示） -->
             <div class="relative z-20 w-full max-w-[1440px] mx-auto pt-4 sm:pt-6 px-4 sm:px-10 shrink-0 pointer-events-none">
-                <div class="flex items-start justify-start gap-2">
-                    <div id="mkTopLeftBtnsBox" class="relative flex flex-row md:flex-col items-center md:items-start gap-2 sm:gap-2.5 shrink-0 pointer-events-auto z-20">
-                        <button id="openChangeToiletFromMonsterBtn" type="button"
-                                class="w-[116px] sm:w-[150px] h-[34px] sm:h-[38px] rounded-full bg-white hover:bg-[#E8FAFF] border-[1.8px] border-[#80E4FF] text-[#2A348C] text-xs sm:text-[15px] font-extrabold tracking-[0.16em] flex items-center justify-center transition-transform active:scale-95">
-                            變更公廁
-                        </button>
-                        <button id="backFromMonsterBoardBtn" type="button"
-                                class="w-[116px] sm:w-[150px] h-[34px] sm:h-[38px] rounded-full bg-white hover:bg-[#E8FAFF] border-[1.8px] border-[#80E4FF] text-[#2A348C] text-xs sm:text-[15px] font-extrabold tracking-[0.24em] flex items-center justify-center transition-transform active:scale-95">
-                            返回
-                        </button>
-                    </div>
-                </div>
-
-                <div class="mt-3 md:-mt-[86px] flex flex-col items-center text-center px-2 md:px-[165px]">
+                <div class="mt-[58px] md:mt-0 flex flex-col items-center text-center px-2 md:px-[290px]">
                     <div id="mkTopCenterHeaderBox" class="inline-flex flex-col items-center">
                         <h1 class="text-[#2A348C] text-[22px] sm:text-[32px] lg:text-[36px] font-black tracking-[0.12em] leading-snug max-w-[92vw] sm:max-w-[780px] break-words">
                             <span id="mkCurrentToiletTitle">定位最近公廁中...</span><span style="font-size: 0.5em;" class="font-black tracking-[0.12em] ml-1.5 align-middle whitespace-nowrap">|小怪板</span>
@@ -2013,7 +1570,6 @@
                             <option value="dist_asc">由近到遠</option>
                             <option value="dist_desc">由遠到近</option>
                             <option value="rating_desc">星等最高</option>
-                            <option value="comments_desc">留言最多</option>
                         </select>
                     </div>
                 </div>
@@ -2354,9 +1910,14 @@
             introAssetsReadyPromise.then(startConsoleIntroSequence);
 
             const isMobileBoardLayout = () => window.innerWidth < 768;
-            const MOBILE_MID_SCALE = 724.0 / 349.0; // 2.0745（讓下方大廁間左右切齊上方兩扇門）
-            const MOBILE_MID_TX = 117.7 - 564.2 * MOBILE_MID_SCALE; // -1052.73
-            const MOBILE_MID_TY = 1865.0 - 741.1 * MOBILE_MID_SCALE; // 327.59（上方保留足夠空間放置公廁名稱）
+            // 右下角粉紅小鳥（放大並讓右肩與下半身自然超出畫面邊緣，雙手與遊戲機完整保留在角落）
+            const DESKTOP_BIRD_SCALE = 1.05;
+            const DESKTOP_BIRD_TX = 1440.0 - 842.0 * DESKTOP_BIRD_SCALE; // 555.90
+            const DESKTOP_BIRD_TY = 780.0 - 582.0 * DESKTOP_BIRD_SCALE;  // 168.90
+
+            const MOBILE_BIRD_SCALE = 1.65;
+            const MOBILE_BIRD_TX = 940.0 - 842.0 * MOBILE_BIRD_SCALE;    // -449.30
+            const MOBILE_BIRD_TY = 1920.0 - 582.0 * MOBILE_BIRD_SCALE;   // 959.70
             let hasConsoleFlipStarted = false;
 
             // 原生 SVG 接住微彈跳（不觸發 CSS 圖層重建閃爍）
@@ -2451,29 +2012,35 @@
                     el.classList.remove('pop-hidden', 'is-popped');
                 });
 
-                // 2. 背景模糊改用單次硬體加速 CSS transition 對焦，避免每幀重算高斯模糊造成手機掉幀
-                if (boardFinalSceneSvg) {
-                    void boardFinalSceneSvg.getBoundingClientRect();
-                    boardFinalSceneSvg.style.transition = 'filter 1.16s cubic-bezier(0.22, 1, 0.36, 1), -webkit-filter 1.16s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.16s ease-out';
-                    boardFinalSceneSvg.style.filter = 'blur(0px)';
-                    boardFinalSceneSvg.style.webkitFilter = 'blur(0px)';
-                    boardFinalSceneSvg.style.opacity = '1';
-                }
+                // 2. 背景（小怪板＋右下角粉紅小鳥）改用單次硬體加速 CSS transition 對焦
+                const monsterBoardViewEl = document.getElementById('monsterBoardView');
+                [boardFinalSceneSvg, monsterBoardViewEl].forEach((el) => {
+                    if (!el) return;
+                    void el.getBoundingClientRect();
+                    el.style.transition = 'filter 1.16s cubic-bezier(0.22, 1, 0.36, 1), -webkit-filter 1.16s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.16s ease-out';
+                    el.style.filter = 'blur(0px)';
+                    el.style.webkitFilter = 'blur(0px)';
+                    el.style.opacity = '1';
+                });
 
                 const mobile = isMobileBoardLayout();
                 const durationMs = 1260;
                 const startTime = performance.now();
 
+                const birdScale = mobile ? MOBILE_BIRD_SCALE : DESKTOP_BIRD_SCALE;
+                const birdTx = mobile ? MOBILE_BIRD_TX : DESKTOP_BIRD_TX;
+                const birdTy = mobile ? MOBILE_BIRD_TY : DESKTOP_BIRD_TY;
+
                 const BACK_TO_FRONT_RATIO = 746.9 / 68.6; // 10.8878
                 const START_SCALE = mobile ? 1.08 : 1.0;
-                const TARGET_BACK_SCALE = mobile ? MOBILE_MID_SCALE : 1.0;
+                const TARGET_BACK_SCALE = birdScale;
                 const END_SCALE = TARGET_BACK_SCALE / BACK_TO_FRONT_RATIO;
                 const MIN_EDGE_COS = 0.045;
 
                 const startX = mobile ? 470.0 : 720.0;
                 const startY = mobile ? 985.0 : 390.0;
-                const endX = mobile ? (MOBILE_MID_TX + 748.35 * MOBILE_MID_SCALE) : 748.35;
-                const endY = mobile ? (MOBILE_MID_TY + 546.0 * MOBILE_MID_SCALE) : 546.0;
+                const endX = birdTx + 748.35 * birdScale;
+                const endY = birdTy + 546.0 * birdScale;
 
                 console3dSideRim?.setAttribute('opacity', '1');
                 console3dSideRim?.classList.remove('hidden');
@@ -2568,6 +2135,9 @@
 
                             playBirdCatchBounceSvg(() => {
                                 enableBoardDoorInteractions();
+                                if (typeof updateMonsterStageObstacles === 'function') {
+                                    updateMonsterStageObstacles();
+                                }
                             });
                         });
                     }
@@ -2976,146 +2546,25 @@
                 boardFinalSceneSvg?.setAttribute('viewBox', targetViewBox);
                 consoleTitleStage?.setAttribute('viewBox', targetViewBox);
 
-                // 手機版主選單與起始畫面隱藏右上角 SVG LIVE 膠囊
-                const liveBadgeGroup = document.getElementById('liveBadgeGroup');
-                if (liveBadgeGroup) {
-                    liveBadgeGroup.style.display = mobile ? 'none' : '';
-                }
+                // 1. 右下角粉紅小鳥與接機雙手同步對齊（電腦版與手機版皆精準落於右下角）
+                const birdScale = mobile ? MOBILE_BIRD_SCALE : DESKTOP_BIRD_SCALE;
+                const birdTx = mobile ? MOBILE_BIRD_TX : DESKTOP_BIRD_TX;
+                const birdTy = mobile ? MOBILE_BIRD_TY : DESKTOP_BIRD_TY;
+                const birdCornerTransform = `translate(${birdTx.toFixed(2)}, ${birdTy.toFixed(2)}) scale(${birdScale.toFixed(5)})`;
 
-                // 1. 中間粉紅小鳥廁間與可開關中門（手機版移至下方並放大切齊上方兩門）
-                const middleStallFloorClipPath = document.querySelector('#middleStallFloorClip > path');
-                const middleDoorwayClipRect = document.querySelector('#middleDoorwayClip > rect');
-                const middleOpenStallGroup = document.getElementById('middleOpenStallGroup');
-                const middleOpenStallWrap = middleOpenStallGroup?.parentElement;
-                const middleStallWallPath = middleOpenStallGroup?.querySelector('path[fill="#DCF9F3"]');
-                const middleOpenDoorLeaf = document.getElementById('middleOpenDoorLeaf');
-                const midBackHinges = document.querySelectorAll('#middleDoorSlamShakeGroup > path[fill="#45E5AC"]');
-                const midFrontHinges = document.querySelectorAll('#middleDoorFrontHinges > path');
+                const pinkBirdCornerGroup = document.getElementById('pinkBirdCornerGroup');
                 const pinkBirdSpeechBubbleLayout = document.getElementById('pinkBirdSpeechBubbleLayout');
 
-                const DESKTOP_STALL_WALL_D = 'M901.1,741.1H612c-6.7,0-12.2-5.5-12.2-12.2V119.1c0-6.7,5.5-12.2,12.2-12.2h289c6.7,0,12.2,5.5,12.2,12.2v609.8C913.2,735.6,907.8,741.1,901.1,741.1z';
-                const MOBILE_STALL_WALL_D  = 'M901.1,741.1H612c-6.7,0-12.2-5.5-12.2-12.2V240.2c0-6.7,5.5-12.2,12.2-12.2h289c6.7,0,12.2,5.5,12.2,12.2v488.7C913.2,735.6,907.8,741.1,901.1,741.1z';
+                pinkBirdCornerGroup?.setAttribute('transform', birdCornerTransform);
+                birdCatchHandsOverlay?.setAttribute('transform', birdCornerTransform);
 
                 if (mobile) {
-                    const midTransform = `translate(${MOBILE_MID_TX.toFixed(2)}, ${MOBILE_MID_TY.toFixed(2)}) scale(${MOBILE_MID_SCALE.toFixed(5)})`;
-                    middleOpenStallWrap?.setAttribute('transform', midTransform);
-                    middleOpenDoorLeaf?.setAttribute('transform', midTransform);
-                    middleDoorwayClipRect?.setAttribute('y', '228.0');
-                    middleDoorwayClipRect?.setAttribute('height', '513.1');
-                    middleDoorwayClipRect?.setAttribute('rx', '12.2');
-                    middleStallWallPath?.setAttribute('d', MOBILE_STALL_WALL_D);
-                    middleStallFloorClipPath?.setAttribute('d', MOBILE_STALL_WALL_D);
-                    midBackHinges[0]?.setAttribute('transform', 'translate(0, 68)');
-                    midBackHinges[1]?.setAttribute('transform', 'translate(0, 28)');
-                    midFrontHinges[0]?.setAttribute('transform', 'translate(0, 68)');
-                    midFrontHinges[1]?.setAttribute('transform', 'translate(0, 28)');
-                    pinkBirdSpeechBubbleLayout?.setAttribute('transform', 'translate(754, 342) scale(0.78) translate(-754, -276)');
+                    pinkBirdSpeechBubbleLayout?.setAttribute('transform', 'translate(722, 336) scale(0.84) translate(-754, -276)');
                 } else {
-                    middleOpenStallWrap?.removeAttribute('transform');
-                    middleOpenDoorLeaf?.removeAttribute('transform');
-                    middleDoorwayClipRect?.setAttribute('y', '101.3');
-                    middleDoorwayClipRect?.setAttribute('height', '639.8');
-                    middleDoorwayClipRect?.setAttribute('rx', '23.3');
-                    middleStallWallPath?.setAttribute('d', DESKTOP_STALL_WALL_D);
-                    middleStallFloorClipPath?.setAttribute('d', DESKTOP_STALL_WALL_D);
-                    midBackHinges[0]?.removeAttribute('transform');
-                    midBackHinges[1]?.removeAttribute('transform');
-                    midFrontHinges[0]?.removeAttribute('transform');
-                    midFrontHinges[1]?.removeAttribute('transform');
-                    pinkBirdSpeechBubbleLayout?.setAttribute('transform', 'translate(0, 58)');
-                }
-                renderMiddleDoorProgress(currentMiddleDoorProgress);
-
-                // 2. 左門「留言板」與右門「小怪現況板」（手機版改為上方左右並排方形門）
-                const doorBotY = mobile ? 445.3 : 741.1;
-                const doorH = mobile ? '344' : '639.8';
-
-                if (doorMessageBoardGroup) {
-                    const leftInterior = doorMessageBoardGroup.querySelector('.door-interior-bg');
-                    const leftHinges = doorMessageBoardGroup.querySelectorAll(':scope > path[fill="#45E5AC"]');
-                    const leftHitRect = doorMessageBoardGroup.querySelector(':scope > rect[fill="transparent"]');
-                    const bubbleWrap1 = document.getElementById('leftDoorSpeechBubble1')?.parentElement;
-                    const bubbleWrap2 = document.getElementById('leftDoorSpeechBubble2')?.parentElement;
-
-                    if (mobile) {
-                        doorMessageBoardGroup.setAttribute('transform', 'translate(-47, 160)');
-                        leftHinges[0]?.setAttribute('transform', 'translate(0, -74)');
-                        leftHinges[1]?.setAttribute('transform', 'translate(0, -209)');
-                        bubbleWrap1?.setAttribute('transform', 'translate(455, 290)');
-                        bubbleWrap2?.setAttribute('transform', 'translate(456, 415)');
-                    } else {
-                        doorMessageBoardGroup.removeAttribute('transform');
-                        leftHinges[0]?.removeAttribute('transform');
-                        leftHinges[1]?.removeAttribute('transform');
-                        bubbleWrap1?.setAttribute('transform', 'translate(455, 360)');
-                        bubbleWrap2?.setAttribute('transform', 'translate(456, 514)');
-                    }
-                    leftInterior?.setAttribute('d', buildPerspectiveDoorPath(164.7, 330, 101.3, doorBotY, 101.3, doorBotY));
-                    leftHitRect?.setAttribute('height', doorH);
-                    leftDoorAnimator.refresh();
+                    pinkBirdSpeechBubbleLayout?.setAttribute('transform', 'translate(722, 336) scale(0.80) translate(-754, -276)');
                 }
 
-                if (doorMonsterStatusGroup) {
-                    const rightInterior = doorMonsterStatusGroup.querySelector('.door-interior-bg');
-                    const rightHinges = doorMonsterStatusGroup.querySelectorAll(':scope > path[fill="#45E5AC"]');
-                    const rightHitRect = doorMonsterStatusGroup.querySelector(':scope > rect[fill="transparent"]');
-                    const rightPeekClipPath = document.querySelector('#rightMonsterPeekClip > path');
-
-                    if (mobile) {
-                        doorMonsterStatusGroup.setAttribute('transform', 'translate(-452, 160)');
-                        rightHinges[0]?.setAttribute('transform', 'translate(0, -74)');
-                        rightHinges[1]?.setAttribute('transform', 'translate(0, -209)');
-                        rightPeekClipPath?.setAttribute('d', 'M 975,118 L 1225,118 L 1225,-40 L 1650,-40 L 1650,500 L 1225,500 L 1225,432 L 975,432 Z');
-                        rightDoorPeekMonsterImg?.setAttribute('x', '-90');
-                        rightDoorPeekMonsterImg?.setAttribute('y', '-180');
-                        rightDoorPeekMonsterImg?.setAttribute('width', '180');
-                        rightDoorPeekMonsterImg?.setAttribute('height', '180');
-                    } else {
-                        doorMonsterStatusGroup.removeAttribute('transform');
-                        rightHinges[0]?.removeAttribute('transform');
-                        rightHinges[1]?.removeAttribute('transform');
-                        rightPeekClipPath?.setAttribute('d', 'M 975,118 L 1225,118 L 1225,-40 L 1650,-40 L 1650,820 L 1225,820 L 1225,724 L 975,724 Z');
-                        rightDoorPeekMonsterImg?.setAttribute('x', '-120');
-                        rightDoorPeekMonsterImg?.setAttribute('y', '-240');
-                        rightDoorPeekMonsterImg?.setAttribute('width', '240');
-                        rightDoorPeekMonsterImg?.setAttribute('height', '240');
-                    }
-                    rightInterior?.setAttribute('d', buildPerspectiveDoorPath(963.7, 330, 101.3, doorBotY, 101.3, doorBotY));
-                    rightHitRect?.setAttribute('height', doorH);
-                    rightDoorAnimator.refresh();
-                }
-
-                // 2B. 手機版將兩扇門的標題放大，並顯示中央「公廁名稱」
-                const leftDoorTitleEl = document.getElementById('leftDoorTitleText');
-                const rightDoorTitleEl = document.getElementById('rightDoorTitleText');
-                const mobileCenterTitleG = document.getElementById('mobileCenterToiletTitleGroup');
-
-                [
-                    { el: leftDoorTitleEl, mobileDx: '4', desktopDx: '4.4' },
-                    { el: rightDoorTitleEl, mobileDx: '3.5', desktopDx: '4.4' }
-                ].forEach(({ el, mobileDx, desktopDx }) => {
-                    if (!el) return;
-                    el.setAttribute('font-size', mobile ? '35.1' : '26.4');
-                    el.setAttribute('y', '352');
-                    el.querySelectorAll('tspan[dx]').forEach((ts) => {
-                        ts.setAttribute('dx', mobile ? mobileDx : desktopDx);
-                    });
-                });
-
-                if (mobileCenterTitleG) {
-                    mobileCenterTitleG.classList.toggle('hidden', !mobile);
-                }
-
-                // 3. 起始畫面大掌機登場位置與小鳥接機雙手對齊（翻轉開始前同步更新）
-                if (mobile) {
-                    birdCatchHandsOverlay?.setAttribute(
-                        'transform',
-                        `translate(${MOBILE_MID_TX.toFixed(2)}, ${MOBILE_MID_TY.toFixed(2)}) scale(${MOBILE_MID_SCALE.toFixed(5)})`
-                    );
-                } else {
-                    birdCatchHandsOverlay?.removeAttribute('transform');
-                }
-
+                // 2. 起始畫面大掌機登場位置與背景模糊透明度
                 if (!hasConsoleFlipStarted) {
                     if (consoleEntranceMover) {
                         consoleEntranceMover.style.transformOrigin = mobile ? '470px 985px' : '720px 390px';
@@ -3125,9 +2574,10 @@
                         : 'translate(720, 390)';
                     consoleFrontFace?.setAttribute('transform', initConsoleTransform);
                     console3dSideRim?.setAttribute('transform', initConsoleTransform);
-                    if (boardFinalSceneSvg) {
-                        boardFinalSceneSvg.style.opacity = mobile ? '0.95' : '0.45';
-                    }
+                    const initOpacity = mobile ? '0.95' : '0.45';
+                    if (boardFinalSceneSvg) boardFinalSceneSvg.style.opacity = initOpacity;
+                    const monsterBoardViewEl = document.getElementById('monsterBoardView');
+                    if (monsterBoardViewEl) monsterBoardViewEl.style.opacity = initOpacity;
                 }
             }
 
@@ -3678,9 +3128,9 @@
             function updatePinkBirdSpeechBubble(activity, show = true) {
                 if (!pinkBirdSpeechBubbleEl || !pinkBirdSpeechLine1El || !pinkBirdSpeechLine2El) return;
                 if (activity === 'guitar') {
-                    pinkBirdSpeechLine1El.textContent = '🎵這裡~有留言~';
+                    pinkBirdSpeechLine1El.textContent = '🎵這裡~有近期的~';
                     pinkBirdSpeechLine1El.setAttribute('y', '194');
-                    pinkBirdSpeechLine2El.textContent = '和小怪可以看~🎵';
+                    pinkBirdSpeechLine2El.textContent = '小怪可以看~🎵';
                     pinkBirdSpeechLine2El.setAttribute('y', '222');
                     pinkBirdSpeechLine2El.classList.remove('hidden');
                 } else if (activity === 'sleeping') {
@@ -3691,7 +3141,7 @@
                 } else {
                     pinkBirdSpeechLine1El.textContent = '這裡可以看不同公廁的';
                     pinkBirdSpeechLine1El.setAttribute('y', '194');
-                    pinkBirdSpeechLine2El.textContent = '留言和近期小怪喔';
+                    pinkBirdSpeechLine2El.textContent = '近期小怪喔';
                     pinkBirdSpeechLine2El.setAttribute('y', '222');
                     pinkBirdSpeechLine2El.classList.remove('hidden');
                 }
@@ -3699,7 +3149,7 @@
             }
 
             // ===============================================================
-            // 🎮 -> 🎸 -> 😴 點擊粉紅小鳥：打電動、彈吉他、打瞌睡三模式循環
+            // 🎮 -> 🎸 -> 😴 點擊右下角粉紅小鳥：打電動、彈吉他、打瞌睡三模式循環
             // ===============================================================
             pinkBirdCharacterGroup?.addEventListener('click', () => {
                 if (!isBoardInteractive || isBirdSequencePlaying) return;
@@ -3708,7 +3158,7 @@
                 pinkBirdSpeechBubbleEl?.classList.remove('is-visible');
 
                 if (currentBirdActivity === 'gaming') {
-                    // 【階段 A：目前在打電動】-> 掉遊戲機生氣關門 -> 開門變成彈吉他
+                    // 【階段 A：目前在打電動】-> 掉遊戲機生氣 -> 彈跳切換為彈吉他
                     stopBirdGameLoop();
                     playBoardSfx(birdAngryAudio, BIRD_ANGRY_VOLUME);
                     pinkBirdCharacterGroup.classList.remove('is-gaming');
@@ -3718,87 +3168,45 @@
                     animateConsoleDropToFloor();
 
                     setTimeout(() => {
-                        const slamEase = (t) => 0.35 * t * t + 0.65 * t * t * t;
-                        animateMiddleDoor(0, 1, 250, slamEase, () => {
-                            playBoardSfx(doorSlamAudio, DOOR_SLAM_VOLUME);
-
-                            if (middleDoorSlamShakeGroup) {
-                                middleDoorSlamShakeGroup.classList.remove('is-slam-shaking');
-                                void middleDoorSlamShakeGroup.getBoundingClientRect();
-                                middleDoorSlamShakeGroup.classList.add('is-slam-shaking');
-                            }
-
-                            // 關門期間在門後換上吉他，復原掉落的遊戲機座標備用
-                            setTimeout(() => {
-                                pinkBirdCharacterGroup.classList.remove('is-angry', 'is-gaming', 'is-string-broke');
-                                if (birdConsoleMotionGroup) {
-                                    birdConsoleMotionGroup.style.transform = '';
-                                }
-                                currentBirdActivity = 'guitar';
-                                pinkBirdCharacterGroup.classList.add('is-guitar-mode', 'is-strumming');
-                                updatePinkBirdSpeechBubble('guitar', true);
-                            }, 420);
-
-                            // 廁門緩緩重新打開：伴隨 sfx/guitar.mp3 漸強循環，小鳥悠哉彈吉他
-                            setTimeout(() => {
-                                middleDoorSlamShakeGroup?.classList.remove('is-slam-shaking');
-                                startBirdGuitarLoop(true);
-                                const slowCreakEase = (t) => 0.5 - 0.5 * Math.cos(Math.PI * t);
-                                animateMiddleDoor(1, 0, 1450, slowCreakEase, () => {
-                                    pinkBirdCharacterGroup.classList.remove('is-busy');
-                                    isBirdSequencePlaying = false;
-                                });
-                            }, 900);
+                        pinkBirdCharacterGroup.classList.remove('is-angry', 'is-gaming', 'is-string-broke');
+                        if (birdConsoleMotionGroup) {
+                            birdConsoleMotionGroup.style.transform = '';
+                        }
+                        currentBirdActivity = 'guitar';
+                        pinkBirdCharacterGroup.classList.add('is-guitar-mode', 'is-strumming');
+                        playBirdCatchBounceSvg(() => {
+                            updatePinkBirdSpeechBubble('guitar', true);
+                            startBirdGuitarLoop(true);
+                            pinkBirdCharacterGroup.classList.remove('is-busy');
+                            isBirdSequencePlaying = false;
                         });
-                    }, 580);
+                    }, 820);
 
                 } else if (currentBirdActivity === 'guitar') {
-                    // 【階段 B：目前在彈吉他】-> 琴弦斷掉＋驚訝表情 -> 關門 -> 開門變成打瞌睡
+                    // 【階段 B：目前在彈吉他】-> 琴弦斷掉＋驚訝表情 -> 切換為打瞌睡
                     stopBirdGameLoop();
                     playBoardSfx(stringBrokeAudio, STRING_BROKE_VOLUME);
                     pinkBirdCharacterGroup.classList.remove('is-strumming');
                     pinkBirdCharacterGroup.classList.add('is-busy', 'is-string-broke');
 
-                    // 停留 620ms 讓玩家看清楚斷弦捲起與驚訝表情，接著驚慌關門
                     setTimeout(() => {
-                        const slamEase = (t) => 0.35 * t * t + 0.65 * t * t * t;
-                        animateMiddleDoor(0, 1, 250, slamEase, () => {
-                            playBoardSfx(doorSlamAudio, DOOR_SLAM_VOLUME);
-
-                            if (middleDoorSlamShakeGroup) {
-                                middleDoorSlamShakeGroup.classList.remove('is-slam-shaking');
-                                void middleDoorSlamShakeGroup.getBoundingClientRect();
-                                middleDoorSlamShakeGroup.classList.add('is-slam-shaking');
-                            }
-
-                            // 關門期間收起斷弦吉他，切換為托腮打瞌睡姿勢 (鳥-32)
-                            setTimeout(() => {
-                                pinkBirdCharacterGroup.classList.remove('is-string-broke', 'is-strumming', 'is-guitar-mode');
-                                currentBirdActivity = 'sleeping';
-                                pinkBirdCharacterGroup.classList.add('is-sleep-mode', 'is-dozing');
-                                updatePinkBirdSpeechBubble('sleeping', true);
-                            }, 420);
-
-                            // 廁門緩緩重新打開：小鳥正在安靜托腮打瞌睡
-                            setTimeout(() => {
-                                middleDoorSlamShakeGroup?.classList.remove('is-slam-shaking');
-                                startActiveBirdIdleLoop('sleeping', true);
-                                const slowCreakEase = (t) => 0.5 - 0.5 * Math.cos(Math.PI * t);
-                                animateMiddleDoor(1, 0, 1450, slowCreakEase, () => {
-                                    pinkBirdCharacterGroup.classList.remove('is-busy');
-                                    isBirdSequencePlaying = false;
-                                });
-                            }, 900);
+                        pinkBirdCharacterGroup.classList.remove('is-string-broke', 'is-strumming', 'is-guitar-mode');
+                        currentBirdActivity = 'sleeping';
+                        pinkBirdCharacterGroup.classList.add('is-sleep-mode', 'is-dozing');
+                        playBirdCatchBounceSvg(() => {
+                            updatePinkBirdSpeechBubble('sleeping', true);
+                            startActiveBirdIdleLoop('sleeping', true);
+                            pinkBirdCharacterGroup.classList.remove('is-busy');
+                            isBirdSequencePlaying = false;
                         });
-                    }, 620);
+                    }, 880);
 
                 } else {
-                    // 【階段 C：目前在打瞌睡】-> 眨眨眼 (blink.mp3) -> 露出很不耐煩表情 -> 關門 -> 開門變回打電動
+                    // 【階段 C：目前在打瞌睡】-> 眨眨眼＋不耐煩表情 -> 切換回打電動
                     stopBirdGameLoop();
                     pinkBirdCharacterGroup.classList.remove('is-dozing');
                     pinkBirdCharacterGroup.classList.add('is-busy', 'is-waking-annoyed');
 
-                    // 1. 配合兩次眨眼播放 sfx/blink.mp3
                     setTimeout(() => {
                         playBoardSfx(birdBlinkAudio, BIRD_BLINK_VOLUME);
                     }, 100);
@@ -3808,39 +3216,18 @@
                         }
                     }, 340);
 
-                    // 2. 眨完眼後維持不耐煩死魚眼瞪人，至 1550ms 用力關門
                     setTimeout(() => {
-                        const slamEase = (t) => 0.35 * t * t + 0.65 * t * t * t;
-                        animateMiddleDoor(0, 1, 250, slamEase, () => {
-                            playBoardSfx(doorSlamAudio, DOOR_SLAM_VOLUME);
-
-                            if (middleDoorSlamShakeGroup) {
-                                middleDoorSlamShakeGroup.classList.remove('is-slam-shaking');
-                                void middleDoorSlamShakeGroup.getBoundingClientRect();
-                                middleDoorSlamShakeGroup.classList.add('is-slam-shaking');
-                            }
-
-                            // 關門期間收起打瞌睡圖層，換回打電動待機姿勢
-                            setTimeout(() => {
-                                pinkBirdCharacterGroup.classList.remove('is-waking-annoyed', 'is-dozing', 'is-sleep-mode');
-                                if (birdConsoleMotionGroup) {
-                                    birdConsoleMotionGroup.style.transform = '';
-                                }
-                                currentBirdActivity = 'gaming';
-                                pinkBirdCharacterGroup.classList.add('is-gaming');
-                                updatePinkBirdSpeechBubble('gaming', true);
-                            }, 420);
-
-                            // 廁門緩緩重新打開：伴隨 sfx/game.mp3 漸強循環，又在玩電動
-                            setTimeout(() => {
-                                middleDoorSlamShakeGroup?.classList.remove('is-slam-shaking');
-                                startBirdGameLoop(true);
-                                const slowCreakEase = (t) => 0.5 - 0.5 * Math.cos(Math.PI * t);
-                                animateMiddleDoor(1, 0, 1450, slowCreakEase, () => {
-                                    pinkBirdCharacterGroup.classList.remove('is-busy');
-                                    isBirdSequencePlaying = false;
-                                });
-                            }, 900);
+                        pinkBirdCharacterGroup.classList.remove('is-waking-annoyed', 'is-dozing', 'is-sleep-mode');
+                        if (birdConsoleMotionGroup) {
+                            birdConsoleMotionGroup.style.transform = '';
+                        }
+                        currentBirdActivity = 'gaming';
+                        pinkBirdCharacterGroup.classList.add('is-gaming');
+                        playBirdCatchBounceSvg(() => {
+                            updatePinkBirdSpeechBubble('gaming', true);
+                            startBirdGameLoop(true);
+                            pinkBirdCharacterGroup.classList.remove('is-busy');
+                            isBirdSequencePlaying = false;
                         });
                     }, 1550);
                 }
@@ -5227,8 +4614,8 @@
                         mbState.selectedToilet = matched[0];
                         boardToiletNameInput.value = '';
                         mbState.keyword = '';
-                        renderCurrentToiletHeaderAndStars();
-                        resetAndPlayChatCommentsForSelectedToilet();
+                        renderMonsterBoardHeaderAndStars();
+                        syncMonsterBoardWalkers(true);
                         closeChangeToiletModal();
                     } else {
                         setBoardDropdownOpen(true);
@@ -5255,8 +4642,8 @@
                 if (boardToiletNameInput) boardToiletNameInput.value = '';
                 mbState.keyword = '';
 
-                renderCurrentToiletHeaderAndStars();
-                resetAndPlayChatCommentsForSelectedToilet();
+                renderMonsterBoardHeaderAndStars();
+                syncMonsterBoardWalkers(true);
                 closeChangeToiletModal();
             });
 
@@ -5509,7 +4896,7 @@
                 if (stageRect.width <= 0 || stageRect.height <= 0) return;
 
                 const obs = [];
-                ['mkTopLeftBtnsBox', 'mkTopCenterHeaderBox', 'mkTopRightLiveBox'].forEach((id) => {
+                ['mkTopLeftBtnsBox', 'mkTopCenterHeaderBox', 'mkTopRightLiveBox', 'pinkBirdCornerGroup'].forEach((id) => {
                     const el = document.getElementById(id);
                     if (!el) return;
                     const r = el.getBoundingClientRect();
@@ -5973,13 +5360,18 @@
                         if (w.x > ex0 && w.x < ex1 && w.y > ey0 && w.y < ey1) {
                             const dLeft  = (ob.x0 > 60) ? (w.x - ex0) : 9999;
                             const dRight = (ob.x1 < W - 60) ? (ex1 - w.x) : 9999;
-                            const dDown  = ey1 - w.y;
-                            const minExit = Math.min(dLeft, dRight, dDown);
+                            const dUp    = (ob.y0 > 60) ? (w.y - ey0) : 9999;
+                            const dDown  = (ob.y1 < H - 60) ? (ey1 - w.y) : 9999;
+                            const minExit = Math.min(dLeft, dRight, dUp, dDown);
 
                             if (minExit === dDown) {
                                 w.y += Math.min(dDown, 95 * dt);
                                 if (w.vy < 12) w.vy = 16;
                                 if (w.targetVy < 8) w.targetVy = Math.abs(w.targetVy) + 12;
+                            } else if (minExit === dUp) {
+                                w.y -= Math.min(dUp, 95 * dt);
+                                if (w.vy > -12) w.vy = -16;
+                                if (w.targetVy > -8) w.targetVy = -Math.abs(w.targetVy) - 12;
                             } else if (minExit === dLeft) {
                                 w.x -= Math.min(dLeft, 95 * dt);
                                 w.vx = -Math.abs(w.vx) - 10;
@@ -6035,28 +5427,13 @@
                 mkState.rafId = requestAnimationFrame(tickMonsterStrollLoop);
             }
 
-            // 進入右門「小怪板」與返回三扇門主畫面
-            function enterRightDoorMonsterBoard() {
-                if (!isBoardInteractive || mkState.isOpen) return;
+            // 直接啟動「小怪板」主畫面（開頭動畫播放同時在背景渲染散步小怪，對焦後即刻互動）
+            function initDirectMonsterBoard() {
                 mkState.isOpen = true;
                 mbState.isOpen = false;
 
                 rebuildBoardReviewIndex();
                 recomputeDistancesAndPickNearestIfNeeded();
-
-                boardStageTopBarEl?.classList.add('hidden');
-                boardStageTopBarEl?.classList.remove('is-fading-in');
-                stopBirdGameLoop();
-                closeRightDoorAndRetractMonster();
-
-                messageBoardView?.classList.add('hidden');
-                boardFinalSceneSvg?.classList.add('hidden');
-
-                if (monsterBoardView) {
-                    monsterBoardView.classList.remove('hidden', 'is-entering');
-                    void monsterBoardView.offsetWidth;
-                    monsterBoardView.classList.add('is-entering');
-                }
 
                 mkState.lastToiletKey = mbState.selectedToilet?.key || '';
                 mkState.lastDataSig = computeCurrentMonsterDataSignature();
@@ -6072,56 +5449,14 @@
                 });
             }
 
-            function exitMonsterBoardToThreeDoors() {
-                if (!mkState.isOpen) return;
-                mkState.isOpen = false;
-                if (mkState.rafId) {
-                    cancelAnimationFrame(mkState.rafId);
-                    mkState.rafId = null;
-                }
-                closeChangeToiletModal();
-
-                monsterBoardView?.classList.add('hidden');
-                boardFinalSceneSvg?.classList.remove('hidden');
-
-                if (boardStageTopBarEl) {
-                    boardStageTopBarEl.classList.remove('hidden', 'is-fading-in');
-                    void boardStageTopBarEl.offsetWidth;
-                    boardStageTopBarEl.classList.add('is-fading-in');
-                }
-                if (!isBirdSequencePlaying) {
-                    startBirdGameLoop(false);
-                }
-            }
-
-            // 綁定右門點擊進入小怪板、左上變更公廁與返回按鈕
-            doorMonsterStatusGroup?.addEventListener('click', (e) => {
-                e.stopPropagation();
-                enterRightDoorMonsterBoard();
-            });
+            initDirectMonsterBoard();
 
             document.getElementById('openChangeToiletFromMonsterBtn')?.addEventListener('click', (e) => {
                 e.stopPropagation();
                 openChangeToiletModal();
             });
 
-            document.getElementById('backFromMonsterBoardBtn')?.addEventListener('click', (e) => {
-                e.stopPropagation();
-                exitMonsterBoardToThreeDoors();
-            });
-
-            // 在小怪板內點擊導覽列「公廁現況板」同樣可直接返回三扇門畫面
-            document.querySelectorAll('a[href="./board.html"]').forEach((linkEl) => {
-                linkEl.addEventListener('click', (e) => {
-                    if (mkState.isOpen) {
-                        e.preventDefault();
-                        closeTpDropdownMenu();
-                        exitMonsterBoardToThreeDoors();
-                    }
-                });
-            });
-
-            // 視窗尺寸變動時更新 UI 避讓範圍與小怪基準比例
+            // 視窗尺寸變動時更新 UI 與右下角小鳥避讓範圍及小怪基準比例
             window.addEventListener('resize', () => {
                 if (mkState.isOpen) {
                     updateMonsterStageObstacles();
