@@ -659,7 +659,7 @@
                 </div>
 
                 <!-- 商店本體 (對應 個人空間配件-17.svg，底部貼齊下緣) -->
-                <div class="w-full h-[320px] relative select-none">
+                <div id="exchangeShopCard" class="w-full h-[320px] relative select-none cursor-pointer">
                     <svg viewBox="0 0 320 300" preserveAspectRatio="none" class="w-full h-full block">
                         <defs>
                             <!-- 右側稱號櫥窗裁切範圍 -->
@@ -1360,6 +1360,38 @@
             <div class="text-2xl sm:text-3xl font-extrabold text-[#1E2470] tracking-wider py-2">
                 ⚠️施工中⚠️
             </div>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- POPUP 3-2: 兌換商店「尚未開放」彈窗 (測試階段暫時隱藏商店功能)         -->
+    <!-- =================================================================== -->
+    <div id="shopNotOpenModal"
+         onclick="if(event.target === this) this.classList.add('hidden')"
+         class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="poogle-modal-card relative w-full max-w-[380px] bg-[#FCF5E5] rounded-[34px] border-[1.4px] border-[#1E2470] pt-11 pb-9 px-7 flex flex-col items-center justify-center text-center">
+            <!-- 頂部置中深藍膠囊標題 -->
+            <div class="absolute -top-[19px] left-1/2 -translate-x-1/2 bg-[#1E2470] text-white rounded-full h-[38px] px-9 flex items-center justify-center text-sm sm:text-[17px] font-extrabold tracking-[0.16em] whitespace-nowrap">
+                兌換商店
+            </div>
+
+            <!-- 右上角深藍圓形關閉按鈕 -->
+            <button id="closeShopNotOpenModalBtn"
+                    type="button"
+                    aria-label="關閉視窗"
+                    onclick="document.getElementById('shopNotOpenModal').classList.add('hidden')"
+                    class="absolute -top-2.5 -right-2.5 w-[42px] h-[42px] sm:w-[46px] sm:h-[46px] rounded-full bg-[#1E2470] hover:bg-[#2a3394] text-white flex items-center justify-center transition-transform hover:scale-105 cursor-pointer">
+                <svg viewBox="0 0 32 32" class="w-4 h-4 sm:w-5 sm:h-5">
+                    <path d="M 8 8 L 24 24 M 24 8 L 8 24" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" />
+                </svg>
+            </button>
+
+            <div class="text-2xl sm:text-[26px] font-black text-[#1E2470] tracking-[0.16em]">
+                尚未開放
+            </div>
+            <p class="mt-2.5 text-xs sm:text-sm font-bold text-[#1E2470]/75 tracking-[0.12em]">
+                目前處於測試階段，敬請期待！
+            </p>
         </div>
     </div>
     <!-- =================================================================== -->
@@ -2896,7 +2928,18 @@ document.getElementById('profileTpMenuMonsterDexBtn')?.addEventListener('click',
                     closeConfirmDeleteEvalModal();
                 }
             });
-            // 4. 「獎品窗戶」Hover 粉紅店員探頭動畫 & 點擊開啟「兌換商店 - 獎品專區」Popup
+            // 4. 兌換商店（測試階段暫時隱藏商店功能：改為顯示「尚未開放」Popup；之後將 IS_SHOP_OPEN 改為 true 即可恢復）
+            const IS_SHOP_OPEN = false;
+            const shopNotOpenModal = document.getElementById('shopNotOpenModal');
+            const exchangeShopCard = document.getElementById('exchangeShopCard');
+            const openShopNotOpenModal = (e) => {
+                if (e) e.stopPropagation();
+                if (shopNotOpenModal) shopNotOpenModal.classList.remove('hidden');
+            };
+            if (!IS_SHOP_OPEN && exchangeShopCard) {
+                exchangeShopCard.addEventListener('click', openShopNotOpenModal);
+            }
+
             const prizeWindowHitBtn = document.getElementById('prizeWindowHitBtn');
             const prizeLabelBtn = document.getElementById('prizeLabelBtn');
             const pinkClerkPeekInner = document.getElementById('pinkClerkPeekInner');
@@ -2910,7 +2953,11 @@ document.getElementById('profileTpMenuMonsterDexBtn')?.addEventListener('click',
             const hidePinkClerk = () => {
                 if (pinkClerkPeekInner) pinkClerkPeekInner.classList.remove('is-peeking');
             };
-            const openPrizeModal = () => {
+            const openPrizeModal = (e) => {
+                if (!IS_SHOP_OPEN) {
+                    openShopNotOpenModal(e);
+                    return;
+                }
                 if (prizeShopModal) prizeShopModal.classList.remove('hidden');
             };
 
@@ -2950,7 +2997,8 @@ document.getElementById('profileTpMenuMonsterDexBtn')?.addEventListener('click',
             const hideYellowClerk = () => {
                 if (yellowClerkPeekInner) yellowClerkPeekInner.classList.remove('is-peeking');
             };
-            const openTitleModal = () => {
+            const openTitleModal = (e) => {
+                if (e) e.stopPropagation();
                 const { currentTier } = getLevelProgression(profileState.totalReports);
                 updateTitleTierModalHighlight(currentTier.level);
                 if (titleTierModal) titleTierModal.classList.remove('hidden');
